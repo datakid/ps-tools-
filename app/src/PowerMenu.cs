@@ -104,7 +104,7 @@ namespace PSTools
 
             Shown += (s, e) =>
             {
-                if (!options.Harness) TakeForeground();
+                if (!options.Harness) { TakeForeground(); RetryForeground(); }
                 search.Input.Focus();
                 search.Input.SelectionStart = search.Input.TextLength;
             };
@@ -178,6 +178,20 @@ namespace PSTools
 
         [DllImport("kernel32.dll")]
         static extern uint GetCurrentThreadId();
+
+        void RetryForeground()
+        {
+            var timer = new Timer { Interval = 120 };
+            int tries = 0;
+            timer.Tick += (s, e) =>
+            {
+                tries++;
+                if (IsDisposed || finished || ActiveForm == this || tries > 8) { timer.Stop(); timer.Dispose(); return; }
+                TakeForeground();
+                search.Input.Focus();
+            };
+            timer.Start();
+        }
 
         void TakeForeground()
         {

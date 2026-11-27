@@ -286,11 +286,19 @@ namespace PSTools
             };
             using (var p = Process.Start(psi))
             {
-                var err = p.StandardError.ReadToEndAsync();
-                string o = p.StandardOutput.ReadToEnd();
-                p.WaitForExit(timeoutMs);
-                exit = p.HasExited ? p.ExitCode : -1;
-                return (o + err.Result).Trim();
+                var outTask = p.StandardOutput.ReadToEndAsync();
+                var errTask = p.StandardError.ReadToEndAsync();
+                bool done = p.WaitForExit(timeoutMs);
+                if (!done) { try { p.Kill(); } catch { } }
+                string o = "", err = "";
+                try
+                {
+                    if (outTask.Wait(2000)) o = outTask.Result;
+                    if (errTask.Wait(2000)) err = errTask.Result;
+                }
+                catch { }
+                exit = done ? p.ExitCode : -1;
+                return (o + err).Trim();
             }
         }
 
@@ -298,18 +306,30 @@ namespace PSTools
         {
             try
             {
-                int exit;
-                string o = Cmd("where " + exe, 6000, out exit);
-                if (exit == 0)
-                {
-                    foreach (var line in o.Split('\n'))
+                if (string.IsNullOrWhiteSpace(exe)) return null;
+                string name = exe.Trim();
+                var exts = new List<string>();
+                if (Path.HasExtension(name)) exts.Add("");
+                string pathExt = Environment.GetEnvironmentVariable("PATHEXT");
+                foreach (string e in (string.IsNullOrEmpty(pathExt) ? ".COM;.EXE;.BAT;.CMD" : pathExt).Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+                    exts.Add(e.Trim());
+                if (exts.Count == 0) exts.Add("");
+                var dirs = new List<string>();
+                string path = Environment.GetEnvironmentVariable("PATH");
+                if (!string.IsNullOrEmpty(path))
+                    foreach (string d in path.Split(';')) { string t = d.Trim().Trim('"'); if (t.Length > 0) dirs.Add(t); }
+                string local = Environment.GetEnvironmentVariable("LOCALAPPDATA");
+                if (!string.IsNullOrEmpty(local)) dirs.Add(Path.Combine(local, "Microsoft", "WindowsApps"));
+                foreach (string dir in dirs)
+                    foreach (string ext in exts)
                     {
-                        string l = line.Trim();
-                        if (l.Length > 0 && File.Exists(l)) return l;
+                        try
+                        {
+                            string candidate = Path.Combine(dir, name + ext);
+                            if (File.Exists(candidate)) return candidate;
+                        }
+                        catch { }
                     }
-                    var first = o.Split('\n').Select(x => x.Trim()).FirstOrDefault(x => x.Length > 0);
-                    if (first != null) return first;
-                }
             }
             catch { }
             return null;

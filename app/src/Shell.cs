@@ -72,6 +72,7 @@ namespace PSTools
         class RegEntry
         {
             public string Key;
+            public bool Optional;
             public List<RegValue> Values = new List<RegValue>();
 
             public RegEntry Set(string name, object value)
@@ -123,14 +124,14 @@ namespace PSTools
                     if (s == null || !seen.Add(s.Id) || s.AppOnly || s.UserHidden || !s.AppliesTo(ctx)) continue;
                     if (s.Legacy == null && !s.IsScript) continue;
                     string key = shell + @"\" + (10 + n).ToString("D2") + s.Id;
-                    var e = new RegEntry { Key = key }.Set("MUIVerb", s.Title);
+                    var e = new RegEntry { Key = key, Optional = true }.Set("MUIVerb", string.IsNullOrEmpty(s.Title) ? s.Id : s.Title);
                     if (n == 0) e.Set("CommandFlags", 0x20);
                     if (s.MatchExt.Count > 0) e.Set("AppliesTo", ExtQuery(s.MatchExt));
                     else if (s.Legacy != null && !string.IsNullOrEmpty(s.Legacy.AppliesTo)) e.Set("AppliesTo", s.Legacy.AppliesTo);
                     if (s.Extended) e.Set("Extended", "");
                     e.Set("MultiSelectModel", "Player");
                     plan.Add(e);
-                    plan.Add(new RegEntry { Key = key + @"\command" }.Set("", "\"" + exe + "\" " + s.Id + " \"" + arg + "\""));
+                    plan.Add(new RegEntry { Key = key + @"\command", Optional = true }.Set("", "\"" + exe + "\" " + s.Id + " \"" + arg + "\""));
                     n++;
                 }
                 if (t != Target.File)
@@ -162,14 +163,29 @@ namespace PSTools
 
         static void Write()
         {
-            RemoveMenu();
             Settings.EnsureLoaded();
             var state = Settings.Snapshot();
             string exe = System.Windows.Forms.Application.ExecutablePath;
-            foreach (var e in BuildPlan(state, exe))
-                using (var k = Registry.CurrentUser.CreateSubKey(e.Key))
-                    foreach (var v in e.Values)
-                        k.SetValue(v.Name, v.Value, v.Value is int ? RegistryValueKind.DWord : RegistryValueKind.String);
+            var plan = BuildPlan(state, exe);
+            RemoveMenu();
+            foreach (var e in plan)
+            {
+                try
+                {
+                    using (var k = Registry.CurrentUser.CreateSubKey(e.Key))
+                        foreach (var v in e.Values)
+                        {
+                            if (v.Value == null) continue;
+                            k.SetValue(v.Name, v.Value, v.Value is int ? RegistryValueKind.DWord : RegistryValueKind.String);
+                        }
+                }
+                catch
+                {
+                    if (!e.Optional) throw;
+                    string broken = e.Key.EndsWith(@"\command") ? e.Key.Substring(0, e.Key.Length - 8) : e.Key;
+                    try { Registry.CurrentUser.DeleteSubKeyTree(broken, false); } catch { }
+                }
+            }
         }
 
         public static void RemoveMenu()

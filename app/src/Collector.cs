@@ -22,7 +22,7 @@ namespace PSTools
                 {
                     try
                     {
-                        if ((DateTime.UtcNow - File.GetLastWriteTimeUtc(gate)).TotalSeconds > 15) { File.Delete(gate); continue; }
+                        if ((DateTime.UtcNow - File.GetLastWriteTimeUtc(gate)).TotalSeconds > 8) { File.Delete(gate); continue; }
                     }
                     catch { }
                     return false;
@@ -57,21 +57,27 @@ namespace PSTools
             string gate = Path.Combine(dir, "lead-" + id + ".lock");
             if (!TryLead(gate)) return null;
 
-            if (!settle) Thread.Sleep(waitMs);
-            if (settle)
+            try
             {
-                int last = -1, stable = 0;
-                var watch = System.Diagnostics.Stopwatch.StartNew();
-                string exeName = System.Diagnostics.Process.GetCurrentProcess().ProcessName;
-                while (watch.ElapsedMilliseconds < maxMs)
+                if (!settle) Thread.Sleep(waitMs);
+                if (settle)
                 {
-                    int n = Directory.GetFiles(dir, "p-" + id + "-*.txt").Length;
-                    if (n == last) { stable += 40; if (stable >= waitMs && RecentPeers(exeName, 8) == 0) break; }
-                    else { stable = 0; last = n; }
-                    Thread.Sleep(40);
+                    int last = -1, stable = 0;
+                    var watch = System.Diagnostics.Stopwatch.StartNew();
+                    string exeName = System.Diagnostics.Process.GetCurrentProcess().ProcessName;
+                    while (watch.ElapsedMilliseconds < maxMs)
+                    {
+                        int n = Directory.GetFiles(dir, "p-" + id + "-*.txt").Length;
+                        if (n == last) { stable += 40; if (stable >= waitMs && RecentPeers(exeName, 3) == 0) break; }
+                        else { stable = 0; last = n; }
+                        Thread.Sleep(40);
+                    }
                 }
             }
-            try { File.Delete(gate); } catch { }
+            finally
+            {
+                try { File.Delete(gate); } catch { }
+            }
 
             var list = new List<string>();
             foreach (var f in Directory.GetFiles(dir, "p-" + id + "-*.txt"))

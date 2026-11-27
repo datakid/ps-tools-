@@ -18,6 +18,7 @@ namespace PSTools
         readonly FButton undo = new FButton { Text = "Undo last", Glyph = Fx.Undo, AccessibleName = "Undo last" };
         readonly Timer statusTimer = new Timer { Interval = 7000 };
         readonly Timer scanTimer = new Timer { Interval = 400 };
+        readonly ToolTip undoTip = new ToolTip();
         readonly BPanel bottom = new BPanel { Dock = DockStyle.Bottom };
         readonly HomePage home;
         readonly ActionsPage actions;
@@ -279,7 +280,7 @@ namespace PSTools
         {
             string last = Journal.LastTitle();
             undo.Enabled = last != null;
-            new ToolTip().SetToolTip(undo, last ?? "");
+            undoTip.SetToolTip(undo, last ?? "");
         }
 
         protected override void OnActivated(EventArgs e)
