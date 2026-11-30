@@ -9,6 +9,8 @@ namespace PSTools
 {
     static class Collector
     {
+        const int StallMs = 4000;
+
         static bool TryLead(string gate)
         {
             for (int i = 0; i < 2; i++)
@@ -48,7 +50,7 @@ namespace PSTools
             return count;
         }
 
-        public static string[] Gather(string id, string path, int waitMs = 320, bool settle = false, int maxMs = 3000)
+        public static string[] Gather(string id, string path, int waitMs = 320, bool settle = false, int maxMs = 10000)
         {
             string dir = Path.Combine(Journal.Dir, "tmp");
             Directory.CreateDirectory(dir);
@@ -67,8 +69,14 @@ namespace PSTools
                     string exeName = System.Diagnostics.Process.GetCurrentProcess().ProcessName;
                     while (watch.ElapsedMilliseconds < maxMs)
                     {
+                        try { File.SetLastWriteTimeUtc(gate, DateTime.UtcNow); } catch { }
                         int n = Directory.GetFiles(dir, "p-" + id + "-*.txt").Length;
-                        if (n == last) { stable += 40; if (stable >= waitMs && RecentPeers(exeName, 3) == 0) break; }
+                        if (n == last)
+                        {
+                            stable += 40;
+                            if (stable >= waitMs && RecentPeers(exeName, 8) == 0) break;
+                            if (stable >= StallMs) break;
+                        }
                         else { stable = 0; last = n; }
                         Thread.Sleep(40);
                     }

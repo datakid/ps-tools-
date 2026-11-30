@@ -20,6 +20,10 @@ $results = New-Object System.Collections.ArrayList
 function Add-Result([string]$name, [bool]$ok, [string]$detail) {
     [void]$results.Add([pscustomobject]@{ Name = $name; Ok = $ok; Detail = $detail })
     Write-Host ('{0,-5} {1}  {2}' -f $(if ($ok) { 'PASS' } else { 'FAIL' }), $name, $detail)
+    if (-not $ok) {
+        $msg = (([string]$detail) -replace '%', '%25') -replace "`r", '%0D' -replace "`n", '%0A'
+        Write-Host ('::error title=scenario {0}::{1}' -f $name, $msg)
+    }
 }
 
 function Find-Popup([int]$timeoutMs) {

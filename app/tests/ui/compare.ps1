@@ -39,6 +39,7 @@ foreach ($i in $report.Issues) { [void]$html.AppendLine(('<li>{0} [{1}] {2}</li>
 Write-Host ('Images checked: {0}' -f $report.Images)
 foreach ($i in $report.Issues) { Write-Host ('LINT {0,-15} {1}: {2}' -f $i.Rule, $i.Image, $i.Message) }
 foreach ($d in $report.Diffs) { if ($d.Status -ne 'same') { Write-Host ('DIFF {0,-12} {1} ({2:P2})' -f $d.Status, $d.Image, $d.Ratio) } }
+foreach ($d in $report.Diffs) { if ($d.Status -in 'changed', 'size-differs') { Write-Host ('::error title=ui-diff {0}::{1} {2:P2}' -f $d.Image, $d.Status, $d.Ratio) } }
 Write-Host ('{0} lint issues, {1} images differ from baseline, {2} new' -f $report.Issues.Count, @($report.Diffs | Where-Object { $_.Status -in 'changed', 'size-differs' }).Count, @($report.Diffs | Where-Object { $_.Status -eq 'new' }).Count)
 
 $fail = $false
@@ -47,7 +48,11 @@ $legacyIssues = $report.Issues.Count - $strictIssues.Count
 if ($legacyIssues -gt 0) { Write-Host ('::warning title=ui-lint::{0} lint issues on v3 dialogs that v4 does not redesign (listed above)' -f $legacyIssues) }
 if ($strictIssues.Count -gt 0) {
     if ($LintWarnOnly) { Write-Host '::warning title=ui-lint::pixel/layout lint reported issues (warn-only)' }
-    else { $fail = $true; Write-Host ('{0} lint issues on v4 screens' -f $strictIssues.Count) }
+    else {
+        $fail = $true
+        Write-Host ('{0} lint issues on v4 screens' -f $strictIssues.Count)
+        foreach ($i in $strictIssues) { Write-Host ('::error title=ui-lint {0}::{1} {2}' -f $i.Image, $i.Rule, (([string]$i.Message -replace '%', '%25') -replace "`r", '%0D' -replace "`n", '%0A')) }
+    }
 }
 $changed = @($report.Diffs | Where-Object { $_.Status -in 'changed', 'size-differs' }).Count
 if ($changed -gt 0) {
