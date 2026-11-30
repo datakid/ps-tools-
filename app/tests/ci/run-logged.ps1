@@ -24,6 +24,8 @@ catch {
     $text = 'EXCEPTION: ' + ($_ | Out-String)
     $lines.Add($text)
     Write-Host $text
+    $msg = ($text -replace '%', '%25') -replace "`r", '%0D' -replace "`n", '%0A'
+    Write-Host ('::error title=exception in {0}::{1}' -f (Split-Path -Leaf $Script), $msg)
     $code = 1
 }
 $lines.Add('exit code ' + $code)
