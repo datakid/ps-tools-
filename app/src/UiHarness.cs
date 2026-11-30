@@ -250,6 +250,27 @@ namespace PSTools
             var corner = Screen.PrimaryScreen.Bounds;
             Cursor.Position = new Point(corner.Right - 1, corner.Top);
             Pump();
+            Bitmap previous = null;
+            for (int attempt = 0; ; attempt++)
+            {
+                f.Invalidate(true);
+                f.Update();
+                Pump();
+                string used;
+                var current = Capture(f, out used);
+                bool stable = previous != null && previous.Size == current.Size && SamePixels(previous, current);
+                if (previous != null) previous.Dispose();
+                if (stable || attempt >= 3)
+                {
+                    method = used;
+                    return current;
+                }
+                previous = current;
+            }
+        }
+
+        static Bitmap Capture(Form f, out string method)
+        {
             int w = Math.Max(1, f.Width), h = Math.Max(1, f.Height);
             var bmp = new Bitmap(w, h, PixelFormat.Format32bppArgb);
             using (var g = Graphics.FromImage(bmp))
@@ -267,6 +288,24 @@ namespace PSTools
                 method = "drawtobitmap";
             }
             return bmp;
+        }
+
+        static bool SamePixels(Bitmap a, Bitmap b)
+        {
+            var ra = new Rectangle(0, 0, a.Width, a.Height);
+            var da = a.LockBits(ra, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            var db = b.LockBits(ra, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            try
+            {
+                int count = a.Width * a.Height;
+                var pa = new int[count];
+                var pb = new int[count];
+                Marshal.Copy(da.Scan0, pa, 0, count);
+                Marshal.Copy(db.Scan0, pb, 0, count);
+                for (int i = 0; i < count; i++) if (pa[i] != pb[i]) return false;
+                return true;
+            }
+            finally { a.UnlockBits(da); b.UnlockBits(db); }
         }
 
         static bool MostlyUniform(Bitmap bmp)
