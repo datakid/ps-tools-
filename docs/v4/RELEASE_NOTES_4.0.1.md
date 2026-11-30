@@ -1,6 +1,6 @@
 # PS Tools 4.0.1
 
-Patch release on top of 4.0.0. It fixes the popup freezing and the slow right-click, restores the missing Explorer menu entry handling, and ships a new icon.
+Patch release on top of 4.0.0. It fixes the popup freezing and the slow right-click, makes the Explorer menu registration safer, and ships a new icon.
 
 ## What is fixed since 4.0.0
 - **Faster right-click.** Tool checks (git, code, winget and the like) no longer start a `cmd /c where` process before every popup. PATH and PATHEXT are searched inside the app instead.
