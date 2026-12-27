@@ -90,6 +90,7 @@ namespace PSTools
             var fav = ActionLauncher.ResolveIds(Settings.Favorites).Select(s => ActionLauncher.RowFor(s, true, "")).ToList();
             favorites.MaxRows = 8;
             favorites.SetRows(fav);
+            favorites.Visible = fav.Count > 0;
 
             var rec = new List<PmRow>();
             var seen = new HashSet<string>();

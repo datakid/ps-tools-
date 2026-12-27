@@ -78,6 +78,8 @@ namespace PSTools
             foreach (var c in new Control[] { menuState, install, remove, favCount, favList, favUp, favDown, favRemove, previewSeg, preview }) menu.Controls.Add(c);
             previewSeg.Items.AddRange(new[] { "Folder", "Empty space", "File" });
             preview.ReadOnly = true;
+            preview.ScrollBars = RichTextBoxScrollBars.None;
+            preview.WordWrap = false;
             foreach (var c in new Control[] { folderPath, openFolder, reload, unhide, problemsHead, problems }) folderCard.Controls.Add(c);
             problems.ReadOnly = true;
             foreach (var c in new Control[] { shellLabel, shellSeg, confirm, historyNote, importHistory, clearHistory }) runCard.Controls.Add(c);
@@ -97,7 +99,7 @@ namespace PSTools
             favUp.Click += (s, e) => MoveFav(-1);
             favDown.Click += (s, e) => MoveFav(1);
             favRemove.Click += (s, e) => RemoveFav();
-            previewSeg.SelectedChanged += (s, e) => { if (!loading) FillPreview(); };
+            previewSeg.SelectedChanged += (s, e) => { if (!loading) { FillPreview(); DoLayout(); } };
             openFolder.Click += (s, e) => OpenDir(Path.Combine(Journal.Dir, "actions"), true);
             reload.Click += (s, e) => { ActionCatalog.Reset(); main.FavoritesChanged(); Refresh2(); main.SetStatus("Actions reloaded."); };
             unhide.Click += (s, e) => { foreach (string id in Settings.HiddenIds) Settings.SetHidden(id, false); Shell.RefreshIfInstalled(); main.FavoritesChanged(); Refresh2(); main.SetStatus("Hidden actions are visible again."); };
@@ -296,14 +298,15 @@ namespace PSTools
 
             int favRows = Math.Max(1, Math.Min(Shell.MaxFavoritesPerContext, favList.Rows.Count));
             int favH = favList.Rows.Count == 0 ? 0 : favRows * Tok.RowHeight;
-            int previewH = UI.S(190);
+            int previewH = (preview.Text.Split('\n').Length + 1) * preview.Font.Height;
             int ym = hh;
             ym += Fit(menuState, pad, ym, inner) + Tok.S1;
             ym += Line(pad, ym, Tok.S2, right, install, remove) + Tok.S3;
             ym += Fit(favCount, pad, ym, inner) + Tok.S1;
             favList.Visible = favH > 0;
             if (favH > 0) { favList.SetBounds(pad, ym, inner, favH); ym += favH + Tok.S2; }
-            ym += Line(pad, ym, Tok.S2, right, favUp, favDown, favRemove) + Tok.S3;
+            favUp.Visible = favDown.Visible = favRemove.Visible = favH > 0;
+            if (favH > 0) ym += Line(pad, ym, Tok.S2, right, favUp, favDown, favRemove) + Tok.S3;
             previewSeg.SetBounds(pad, ym, Math.Min(inner, UI.S(360)), row);
             ym += row + Tok.S2;
             preview.SetBounds(pad, ym, inner, previewH);
