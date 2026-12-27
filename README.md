@@ -12,7 +12,7 @@ One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already ha
 
 ![Home](docs/img/home.png)
 
-**Right-click menu.** Real Explorer submenus, no popup and nothing to start until you click an entry. Images get an Image menu, zips get Extract, text files get contents and line endings, programs and downloads get Unblock. Drives never offer zip or paste. Entries that need git, VS Code, Node, Python or FFmpeg appear only when the tool is installed. Starred actions move to the top, hidden actions disappear, and your recipes and script actions get their own submenus. Inside the app, Ctrl+K searches every action.
+**Right-click menu.** Real Explorer menus, no popup and nothing to start until you click an entry: PS Tools for daily actions, PS Tools: Copy and PS Tools: More for the rest. Images get convert and resize, zips get Extract, text files get contents and line endings, programs and downloads get Unblock. Drives never offer zip or paste. Entries that need git, VS Code, Node, Python or FFmpeg appear only when the tool is installed. Starred actions move to the top of PS Tools, hidden actions disappear, and your recipes and script actions appear under PS Tools: Mine. Explorer shows at most 16 entries per menu. Inside the app, Ctrl+K searches every action.
 
 **Actions.** The whole tree with search and a details card: what the action does, where its result goes, what it changes, and the PowerShell behind it. Run it, star it, copy the command, open it in the Run console, duplicate it as your own, or hide it.
 
@@ -35,6 +35,7 @@ One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already ha
 - It runs on Windows only. It uses WinForms, the registry and Explorer.
 - It has no installer and no background process. The app itself needs no administrator rights. Administrator actions show the exact script first and need UAC.
 - The Explorer menu filters by what you clicked (file type, folder, empty space, drive, number of items) and by installed tools. Native menus cannot look inside a folder, so Git entries also show in folders that are not repositories.
+- Explorer cannot hide single-item actions when several items are selected; PS Tools tells you instead of running them.
 - After installing a new tool such as git, open PS Tools once to refresh the menu.
 - Undo covers actions that change files: moves, renames, new folders, pasted and downloaded files, zips, extractions, converted images, links, timestamps, attributes and text rewrites. The history keeps the last 10 operations and at most 1 GB of backups. Scripts you run from the Run console or your own actions folder are not covered by Undo.
 - Deletions use the Recycle Bin, except force delete and build-folder delete, which say so.
@@ -102,7 +103,7 @@ PSTools.exe --selftest              internal checks, exit code 0 when all pass
 
 ## Footprint and clean uninstall
 Writes only:
-- `HKCU\Software\Classes\Directory\shell\PSTools`, `...\Directory\Background\shell\PSTools`, `...\Drive\shell\PSTools`, `...\*\shell\PSTools`
+- `HKCU\Software\Classes\Directory\shell\PSTools*`, `...\Directory\Background\shell\PSTools*`, `...\Drive\shell\PSTools*`, `...\*\shell\PSTools*`
 - `%LOCALAPPDATA%\PSTools\` (settings, run history, undo data, your actions folder, temporary files)
 - only if you use them: the Explorer hidden-files and extensions values and the classic-menu key, tracked in `changes.txt` and restored by Full uninstall
 

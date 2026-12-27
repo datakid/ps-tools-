@@ -109,9 +109,9 @@ public static class ShellMenu
         {
             string text; IntPtr sub;
             Item(menu, i, out text, out sub);
-            if (text != "PS Tools" || sub == IntPtr.Zero) continue;
+            if (!text.StartsWith("PS Tools") || sub == IntPtr.Zero) continue;
             cm.HandleMenuMsg(0x117, sub, (IntPtr)i);
-            Walk(cm, sub, "", lines);
+            Walk(cm, sub, text + " > ", lines);
         }
         DestroyMenu(menu);
         return lines.ToArray();
@@ -191,19 +191,28 @@ try {
     Show 'drive' $drive
 
     Check 'text file has Copy path and Zip' ((Has $txt 'Path (quoted)') -and (Has $txt 'Zip (skip build folders)'))
-    Check 'text file has no image or extract entries' (-not (Has $txt 'Image') -and -not (Has $txt 'Extract here (smart)'))
+    Check 'text file has no image or extract entries' (-not (Has $txt 'Convert to JPEG') -and -not (Has $txt 'Extract here (smart)'))
     Check 'text file offers file contents and line endings' ((Has $txt 'File contents') -and (Has $txt 'Line endings to LF'))
     Check 'image offers Convert to JPEG but not PNG to PNG' ((Has $png 'Convert to JPEG') -and -not (Has $png 'Convert to PNG'))
     Check 'image hides text entries' (-not (Has $png 'File contents') -and -not (Has $png 'Line endings to LF'))
     Check 'zip offers Extract here' (Has $zip 'Extract here (smart)')
     Check 'program offers Unblock' (Has $bin 'Unblock selected files')
-    Check 'two files hide single-file actions' ((Has $two 'SHA-256') -and -not (Has $two 'Verify hash from clipboard') -and -not (Has $two 'Who is locking this?'))
-    Check 'folder has the daily entries on top' (($dir -contains 'Open in PS Tools') -and ($dir -contains 'Paste image as PNG') -and ($dir -contains 'Copy'))
-    Check 'background has Undo last' ($back -contains 'Undo last action')
+    Check 'two files keep the menu' (Has $two 'SHA-256')
+    Check 'folder has the daily entries' ((Has $dir 'Open in PS Tools') -and (Has $dir 'Paste image as PNG') -and (Has $dir 'Tree (ASCII)'))
+    Check 'background has Undo last' (Has $back 'Undo last action')
     Check 'drive offers no zip or paste' ((@($drive).Count -gt 0) -and -not (@($drive) -match 'Zip|Paste'))
-    foreach ($pair in @(@('folder', $dir), @('background', $back))) {
-        $missing = @('Command Prompt here', 'Git Bash here', 'Compare with marked', 'Unblock all files below' | Where-Object { -not (Has $pair[1] $_) })
-        Check ($pair[0] + ' keeps the last submenus complete ' + ($missing -join ', ')) ($missing.Count -eq 0)
+
+    $shown = @{ 'Directory\shell' = $dir; 'Directory\Background\shell' = $back; 'Drive\shell' = $drive; '*\shell' = $txt }
+    foreach ($base in $shown.Keys) {
+        $missing = @()
+        foreach ($menu in Get-ChildItem -LiteralPath ('Registry::HKEY_CURRENT_USER\Software\Classes\' + $base) | Where-Object { $_.PSChildName -like 'PSTools*' }) {
+            foreach ($item in Get-ChildItem -LiteralPath ($menu.PSPath + '\shell')) {
+                if (($null -ne $item.GetValue('AppliesTo')) -or ($null -ne $item.GetValue('Extended'))) { continue }
+                $want = $menu.GetValue('MUIVerb') + ' > ' + $item.GetValue('MUIVerb')
+                if (-not (@($shown[$base]) -contains $want)) { $missing += $want }
+            }
+        }
+        Check ("$base shows every registered entry " + ($missing -join ', ')) ($missing.Count -eq 0)
     }
 }
 finally {

@@ -390,15 +390,16 @@ namespace PSTools
             if (!dump.Contains("image.png")) problems.Add("image favorite missing");
             int imageAt = Array.FindIndex(lines, l => l.Contains("\\*\\shell\\PSTools\\shell\\") && l.EndsWith("image.png"));
             if (imageAt < 0 || !lines.Skip(imageAt).Take(6).Any(l => l.Contains("AppliesTo = System.FileExtension"))) problems.Add("image favorite must carry an AppliesTo filter");
-            var plain = new SettingsData { Schema = SettingsData.SchemaVersion, Configured = true };
-            var back = MenuLayout.For(ContextKind.Background, plain.Favorites, ActionCatalog.Current);
-            var drive = MenuLayout.For(ContextKind.Drive, plain.Favorites, ActionCatalog.Current);
-            var file = MenuLayout.For(ContextKind.File, plain.Favorites, ActionCatalog.Current);
-            if (!back.Any(i => i.Key == "system.undo-last")) problems.Add("Undo last must be in the default background menu");
+            var none = new string[0];
+            var back = MenuLayout.For(ContextKind.Background, none, ActionCatalog.Current);
+            var drive = MenuLayout.For(ContextKind.Drive, none, ActionCatalog.Current);
+            var file = MenuLayout.For(ContextKind.File, none, ActionCatalog.Current);
+            var folder = MenuLayout.For(ContextKind.Folder, none, ActionCatalog.Current);
+            if (!back[0].Children.Any(i => i.Key == "system.undo-last")) problems.Add("Undo last must be in the default background menu");
             if (MenuLayout.Describe(drive).Contains("Zip") || MenuLayout.Describe(drive).Contains("Paste")) problems.Add("drive menu must not offer zip or paste");
-            if (file.Any(i => i.Open) || !file.Any(i => i.IsGroup && i.Title == "Copy")) problems.Add("file menu layout is wrong");
-            foreach (var items in new[] { back, drive, file })
-                if (items.Any(i => i.Children.Count > MenuLayout.MaxPerGroup)) problems.Add("a submenu is over the limit");
+            if (file.Any(m => m.Children.Any(i => i.Open))) problems.Add("file menus must not offer Open in PS Tools");
+            foreach (var menu in back.Concat(drive).Concat(folder))
+                if (menu.Children.Count(i => !i.Extended) > MenuLayout.MaxPerMenu) problems.Add(menu.Title + " is over the Explorer limit");
             Report("Explorer menu: native layout (favorites, submenus, filters)", problems, "");
         }
 

@@ -5,6 +5,7 @@ HKCU\Software\Classes\Directory\shell\PSTools
   MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\00open
   MUIVerb = Open in PS Tools
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\00open\command
   (default) = "<EXE>" open "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\01copy.path.quoted
@@ -14,7 +15,7 @@ HKCU\Software\Classes\Directory\shell\PSTools\shell\01copy.path.quoted\command
   (default) = "<EXE>" copy.path.quoted "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\02copy.tree.ascii
   MUIVerb = Tree (ASCII)
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\02copy.tree.ascii\command
   (default) = "<EXE>" copy.tree.ascii "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\03archive.zip-smart
@@ -24,357 +25,250 @@ HKCU\Software\Classes\Directory\shell\PSTools\shell\03archive.zip-smart\command
   (default) = "<EXE>" archive.zip-smart "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\04new.paste-image
   MUIVerb = Paste image as PNG
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\04new.paste-image\command
   (default) = "<EXE>" new.paste-image "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\05inspect.space-map
   MUIVerb = Folder space map
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\05inspect.space-map\command
   (default) = "<EXE>" inspect.space-map "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\06search.here
   MUIVerb = Search here…
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\06search.here\command
   (default) = "<EXE>" search.here "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\07open.ps
   MUIVerb = Windows PowerShell here
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\07open.ps\command
   (default) = "<EXE>" open.ps "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\08new.paste-text
   MUIVerb = Paste text as file
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\08new.paste-text\command
   (default) = "<EXE>" new.paste-text "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\09copy.names.selected
   MUIVerb = Names of selected
-  CommandFlags = 0x20
   MultiSelectModel = Player
+  CommandFlags = 0x20
 HKCU\Software\Classes\Directory\shell\PSTools\shell\09copy.names.selected\command
   (default) = "<EXE>" copy.names.selected "%1"
 HKCU\Software\Classes\Directory\shell\PSTools\shell\10new.download-clip
   MUIVerb = Download link from clipboard
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\shell\PSTools\shell\10new.download-clip\command
   (default) = "<EXE>" new.download-clip "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy
-  MUIVerb = Copy
-  CommandFlags = 0x20
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\00copy.path
-  MUIVerb = Path
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\00copy.path\command
-  (default) = "<EXE>" copy.path "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\01copy.path.fwd
-  MUIVerb = Path with /
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\01copy.path.fwd\command
-  (default) = "<EXE>" copy.path.fwd "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\02copy.path.parent
-  MUIVerb = Parent folder path
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\02copy.path.parent\command
-  (default) = "<EXE>" copy.path.parent "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\03copy.tree.folders
-  MUIVerb = Tree, folders only
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\03copy.tree.folders\command
-  (default) = "<EXE>" copy.tree.folders "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\04copy.tree.markdown
-  MUIVerb = Tree as Markdown
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\04copy.tree.markdown\command
-  (default) = "<EXE>" copy.tree.markdown "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\05copy.list.subfolder-paths-rel
-  MUIVerb = All subfolder paths (relative)
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\05copy.list.subfolder-paths-rel\command
-  (default) = "<EXE>" copy.list.subfolder-paths-rel "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\06copy.list.names-inside
-  MUIVerb = Names of items inside
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\06copy.list.names-inside\command
-  (default) = "<EXE>" copy.list.names-inside "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\07copy.ai.folder
-  MUIVerb = Copy folder for AI
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\07copy.ai.folder\command
-  (default) = "<EXE>" copy.ai.folder "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\08copy.size
-  MUIVerb = Size
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\08copy.size\command
-  (default) = "<EXE>" copy.size "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\09copy.tree.window
-  MUIVerb = Folder structure…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\11m-copy\shell\09copy.tree.window\command
-  (default) = "<EXE>" copy.tree.window "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new
-  MUIVerb = New
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\00new.dated-folder
+HKCU\Software\Classes\Directory\shell\PSTools\shell\11new.dated-folder
   MUIVerb = Dated folder
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\00new.dated-folder\command
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\shell\PSTools\shell\11new.dated-folder\command
   (default) = "<EXE>" new.dated-folder "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\01new.file
-  MUIVerb = New file…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\01new.file\command
-  (default) = "<EXE>" new.file "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\02new.folder-from-clip
-  MUIVerb = Folder named from clipboard
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\02new.folder-from-clip\command
-  (default) = "<EXE>" new.folder-from-clip "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\03new.from-clip-tree
-  MUIVerb = Folders from clipboard tree
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\03new.from-clip-tree\command
-  (default) = "<EXE>" new.from-clip-tree "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\04new.group-selected
+HKCU\Software\Classes\Directory\shell\PSTools\shell\12new.group-selected
   MUIVerb = Move selection into new folder
   MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\04new.group-selected\command
+HKCU\Software\Classes\Directory\shell\PSTools\shell\12new.group-selected\command
   (default) = "<EXE>" new.group-selected "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\05new.snapshot
-  MUIVerb = Dated snapshot copy
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\05new.snapshot\command
-  (default) = "<EXE>" new.snapshot "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\06new.unwrap
-  MUIVerb = Unwrap folder
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\12m-new\shell\06new.unwrap\command
-  (default) = "<EXE>" new.unwrap "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize
-  MUIVerb = Organize
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\00rename.batch
-  MUIVerb = Batch rename…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\00rename.batch\command
-  (default) = "<EXE>" rename.batch "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\01organize.by-type
-  MUIVerb = Sort into folders by type
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\01organize.by-type\command
-  (default) = "<EXE>" organize.by-type "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\02organize.by-ext
-  MUIVerb = Sort by extension
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\02organize.by-ext\command
-  (default) = "<EXE>" organize.by-ext "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\03organize.by-month
-  MUIVerb = Sort by month
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\03organize.by-month\command
-  (default) = "<EXE>" organize.by-month "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\04organize.flatten
-  MUIVerb = Flatten
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\04organize.flatten\command
-  (default) = "<EXE>" organize.flatten "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\05rename.lower
-  MUIVerb = lower case names
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\05rename.lower\command
-  (default) = "<EXE>" rename.lower "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\06rename.kebab
-  MUIVerb = kebab-case names
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\13m-organize\shell\06rename.kebab\command
-  (default) = "<EXE>" rename.kebab "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up
-  MUIVerb = Clean up
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\00search.duplicates
-  MUIVerb = Duplicate files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\00search.duplicates\command
-  (default) = "<EXE>" search.duplicates "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\01search.empty
-  MUIVerb = Empty folders
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\01search.empty\command
-  (default) = "<EXE>" search.empty "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\02clean.empty-folders-delete
-  MUIVerb = Remove empty folders
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\02clean.empty-folders-delete\command
-  (default) = "<EXE>" clean.empty-folders-delete "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\03dev.clean-build
-  MUIVerb = Find removable build folders
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\03dev.clean-build\command
-  (default) = "<EXE>" dev.clean-build "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\04fix.unblock-recursive
-  MUIVerb = Unblock all files below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\04fix.unblock-recursive\command
-  (default) = "<EXE>" fix.unblock-recursive "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\05fix.force-delete
-  MUIVerb = Force delete
-  Extended = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\05fix.force-delete\command
-  (default) = "<EXE>" fix.force-delete "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\06fix.take-ownership
-  MUIVerb = Take ownership
-  Extended = 
-  HasLUAShield = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\14m-clean-up\shell\06fix.take-ownership\command
-  (default) = "<EXE>" fix.take-ownership "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect
-  MUIVerb = Inspect
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\00inspect.sizes
-  MUIVerb = Subfolder sizes
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\00inspect.sizes\command
-  (default) = "<EXE>" inspect.sizes "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\01inspect.types
-  MUIVerb = File types
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\01inspect.types\command
-  (default) = "<EXE>" inspect.types "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\02search.large
-  MUIVerb = Largest files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\02search.large\command
-  (default) = "<EXE>" search.large "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\03search.recent
-  MUIVerb = Recently changed files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\03search.recent\command
-  (default) = "<EXE>" search.recent "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\04search.long-paths
-  MUIVerb = Long paths
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\04search.long-paths\command
-  (default) = "<EXE>" search.long-paths "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\05search.text
-  MUIVerb = Find text in files…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\05search.text\command
-  (default) = "<EXE>" search.text "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\06inspect.locking
-  MUIVerb = Who is locking this?
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\06inspect.locking\command
-  (default) = "<EXE>" inspect.locking "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\07compare.mark
-  MUIVerb = Mark for compare
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\07compare.mark\command
-  (default) = "<EXE>" compare.mark "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\08compare.with-marked
-  MUIVerb = Compare with marked
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\15m-inspect\shell\08compare.with-marked\command
-  (default) = "<EXE>" compare.with-marked "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git
-  MUIVerb = Git
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\00git.status.repos
-  MUIVerb = Git status of all repos below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\00git.status.repos\command
-  (default) = "<EXE>" git.status.repos "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\01git.pull.repos
-  MUIVerb = Pull all repos below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\01git.pull.repos\command
-  (default) = "<EXE>" git.pull.repos "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\02git.fetch.repos
-  MUIVerb = Fetch all repos below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\02git.fetch.repos\command
-  (default) = "<EXE>" git.fetch.repos "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\03git.open.web
-  MUIVerb = Open repo in browser
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\03git.open.web\command
-  (default) = "<EXE>" git.open.web "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\04git.copy.branch
-  MUIVerb = Branch name
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\04git.copy.branch\command
-  (default) = "<EXE>" git.copy.branch "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\05git.copy.remote
-  MUIVerb = Remote URL
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16m-git\shell\05git.copy.remote\command
-  (default) = "<EXE>" git.copy.remote "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev
-  MUIVerb = Dev
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\00dev.serve
-  MUIVerb = Serve folder on localhost
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\00dev.serve\command
-  (default) = "<EXE>" dev.serve "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\01links.junction
-  MUIVerb = Junction to marked here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\01links.junction\command
-  (default) = "<EXE>" links.junction "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\02links.symlink
-  MUIVerb = Symbolic link to marked here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\02links.symlink\command
-  (default) = "<EXE>" links.symlink "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\03links.hard
-  MUIVerb = Hard link to marked here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17m-dev\shell\03links.hard\command
-  (default) = "<EXE>" links.hard "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open
-  MUIVerb = Open
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\00open.terminal
+HKCU\Software\Classes\Directory\shell\PSTools\shell\13open.terminal
   MUIVerb = Terminal here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\00open.terminal\command
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\shell\PSTools\shell\13open.terminal\command
   (default) = "<EXE>" open.terminal "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\01open.cmd
+HKCU\Software\Classes\Directory\shell\PSTools\shell\14open.cmd
   MUIVerb = Command Prompt here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\01open.cmd\command
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools\shell\14open.cmd\command
   (default) = "<EXE>" open.cmd "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\02open.wsl
-  MUIVerb = WSL here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\02open.wsl\command
-  (default) = "<EXE>" open.wsl "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\03open.vscode
+HKCU\Software\Classes\Directory\shell\PSTools\shell\15open.vscode
   MUIVerb = Open in VS Code
   MultiSelectModel = Player
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\03open.vscode\command
+HKCU\Software\Classes\Directory\shell\PSTools\shell\15open.vscode\command
   (default) = "<EXE>" open.vscode "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\04open.gitbash
-  MUIVerb = Git Bash here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\04open.gitbash\command
-  (default) = "<EXE>" open.gitbash "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\05open.admin
-  MUIVerb = Admin terminal here
+HKCU\Software\Classes\Directory\shell\PSTools\shell\16fix.force-delete
+  MUIVerb = Force delete
+  MultiSelectModel = Player
   Extended = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\shell\PSTools\shell\18m-open\shell\05open.admin\command
-  (default) = "<EXE>" open.admin "%1"
+HKCU\Software\Classes\Directory\shell\PSTools\shell\16fix.force-delete\command
+  (default) = "<EXE>" fix.force-delete "%1"
+HKCU\Software\Classes\Directory\shell\PSTools\shell\17fix.take-ownership
+  MUIVerb = Take ownership
+  MultiSelectModel = Player
+  Extended = 
+  HasLUAShield = 
+HKCU\Software\Classes\Directory\shell\PSTools\shell\17fix.take-ownership\command
+  (default) = "<EXE>" fix.take-ownership "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy
+  MUIVerb = PS Tools: Copy
+  Icon = "<EXE>",0
+  SubCommands = 
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\00copy.path.quoted
+  MUIVerb = Path (quoted)
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\00copy.path.quoted\command
+  (default) = "<EXE>" copy.path.quoted "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\01copy.path
+  MUIVerb = Path
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\01copy.path\command
+  (default) = "<EXE>" copy.path "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\02copy.path.fwd
+  MUIVerb = Path with /
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\02copy.path.fwd\command
+  (default) = "<EXE>" copy.path.fwd "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\03copy.path.parent
+  MUIVerb = Parent folder path
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\03copy.path.parent\command
+  (default) = "<EXE>" copy.path.parent "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\04copy.path.wsl
+  MUIVerb = WSL path
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\04copy.path.wsl\command
+  (default) = "<EXE>" copy.path.wsl "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\05copy.size
+  MUIVerb = Size
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\05copy.size\command
+  (default) = "<EXE>" copy.size "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\06copy.tree.ascii
+  MUIVerb = Tree (ASCII)
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\06copy.tree.ascii\command
+  (default) = "<EXE>" copy.tree.ascii "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\07copy.tree.folders
+  MUIVerb = Tree, folders only
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\07copy.tree.folders\command
+  (default) = "<EXE>" copy.tree.folders "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\08copy.tree.markdown
+  MUIVerb = Tree as Markdown
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\08copy.tree.markdown\command
+  (default) = "<EXE>" copy.tree.markdown "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\09copy.tree.window
+  MUIVerb = Folder structure…
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\09copy.tree.window\command
+  (default) = "<EXE>" copy.tree.window "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\10copy.list.subfolder-paths-rel
+  MUIVerb = All subfolder paths (relative)
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\10copy.list.subfolder-paths-rel\command
+  (default) = "<EXE>" copy.list.subfolder-paths-rel "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\11copy.list.names-inside
+  MUIVerb = Names of items inside
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\11copy.list.names-inside\command
+  (default) = "<EXE>" copy.list.names-inside "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\12copy.ai.folder
+  MUIVerb = Copy folder for AI
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\12copy.ai.folder\command
+  (default) = "<EXE>" copy.ai.folder "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\13git.copy.branch
+  MUIVerb = Branch name
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\13git.copy.branch\command
+  (default) = "<EXE>" git.copy.branch "%1"
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\14git.copy.remote
+  MUIVerb = Remote URL
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\14git.copy.remote\command
+  (default) = "<EXE>" git.copy.remote "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More
+  MUIVerb = PS Tools: More
+  Icon = "<EXE>",0
+  SubCommands = 
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\00rename.batch
+  MUIVerb = Batch rename…
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\00rename.batch\command
+  (default) = "<EXE>" rename.batch "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\01organize.by-type
+  MUIVerb = Sort into folders by type
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\01organize.by-type\command
+  (default) = "<EXE>" organize.by-type "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\02organize.by-month
+  MUIVerb = Sort by month
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\02organize.by-month\command
+  (default) = "<EXE>" organize.by-month "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\03organize.flatten
+  MUIVerb = Flatten
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\03organize.flatten\command
+  (default) = "<EXE>" organize.flatten "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\04search.duplicates
+  MUIVerb = Duplicate files
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\04search.duplicates\command
+  (default) = "<EXE>" search.duplicates "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\05clean.empty-folders-delete
+  MUIVerb = Remove empty folders
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\05clean.empty-folders-delete\command
+  (default) = "<EXE>" clean.empty-folders-delete "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\06dev.clean-build
+  MUIVerb = Find removable build folders
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\06dev.clean-build\command
+  (default) = "<EXE>" dev.clean-build "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\07fix.unblock-recursive
+  MUIVerb = Unblock all files below
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\07fix.unblock-recursive\command
+  (default) = "<EXE>" fix.unblock-recursive "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\08inspect.sizes
+  MUIVerb = Subfolder sizes
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\08inspect.sizes\command
+  (default) = "<EXE>" inspect.sizes "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\09inspect.space-map
+  MUIVerb = Folder space map
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\09inspect.space-map\command
+  (default) = "<EXE>" inspect.space-map "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\10search.large
+  MUIVerb = Largest files
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\10search.large\command
+  (default) = "<EXE>" search.large "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\11search.recent
+  MUIVerb = Recently changed files
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\11search.recent\command
+  (default) = "<EXE>" search.recent "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\12search.text
+  MUIVerb = Find text in files…
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\12search.text\command
+  (default) = "<EXE>" search.text "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\13git.status.repos
+  MUIVerb = Git status of all repos below
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\13git.status.repos\command
+  (default) = "<EXE>" git.status.repos "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\14git.pull.repos
+  MUIVerb = Pull all repos below
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\14git.pull.repos\command
+  (default) = "<EXE>" git.pull.repos "%1"
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\15dev.serve
+  MUIVerb = Serve folder on localhost
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\shell\PSTools2More\shell\15dev.serve\command
+  (default) = "<EXE>" dev.serve "%1"
 HKCU\Software\Classes\Directory\Background\shell\PSTools
   MUIVerb = PS Tools
   Icon = "<EXE>",0
@@ -382,6 +276,7 @@ HKCU\Software\Classes\Directory\Background\shell\PSTools
   MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\00open
   MUIVerb = Open in PS Tools
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\00open\command
   (default) = "<EXE>" open "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\01copy.path.quoted
@@ -391,7 +286,7 @@ HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\01copy.path.quote
   (default) = "<EXE>" copy.path.quoted "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\02copy.tree.ascii
   MUIVerb = Tree (ASCII)
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\02copy.tree.ascii\command
   (default) = "<EXE>" copy.tree.ascii "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\03archive.zip-smart
@@ -401,324 +296,247 @@ HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\03archive.zip-sma
   (default) = "<EXE>" archive.zip-smart "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\04new.paste-image
   MUIVerb = Paste image as PNG
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\04new.paste-image\command
   (default) = "<EXE>" new.paste-image "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\05inspect.space-map
   MUIVerb = Folder space map
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\05inspect.space-map\command
   (default) = "<EXE>" inspect.space-map "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\06search.here
   MUIVerb = Search here…
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\06search.here\command
   (default) = "<EXE>" search.here "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\07open.ps
   MUIVerb = Windows PowerShell here
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\07open.ps\command
   (default) = "<EXE>" open.ps "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\08new.paste-text
   MUIVerb = Paste text as file
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\08new.paste-text\command
   (default) = "<EXE>" new.paste-text "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\09copy.names.selected
-  MUIVerb = Names of selected
-  CommandFlags = 0x20
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\09copy.names.selected\command
-  (default) = "<EXE>" copy.names.selected "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\10system.undo-last
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\09system.undo-last
   MUIVerb = Undo last action
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\10system.undo-last\command
-  (default) = "<EXE>" system.undo-last "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\11new.download-clip
-  MUIVerb = Download link from clipboard
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\11new.download-clip\command
-  (default) = "<EXE>" new.download-clip "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy
-  MUIVerb = Copy
+  MultiSelectModel = Player
   CommandFlags = 0x20
-  SubCommands = 
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\09system.undo-last\command
+  (default) = "<EXE>" system.undo-last "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\10new.download-clip
+  MUIVerb = Download link from clipboard
   MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\00copy.path
-  MUIVerb = Path
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\10new.download-clip\command
+  (default) = "<EXE>" new.download-clip "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\11copy.names.selected
+  MUIVerb = Names of selected
   MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\00copy.path\command
-  (default) = "<EXE>" copy.path "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\01copy.path.fwd
-  MUIVerb = Path with /
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\01copy.path.fwd\command
-  (default) = "<EXE>" copy.path.fwd "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\02copy.path.parent
-  MUIVerb = Parent folder path
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\02copy.path.parent\command
-  (default) = "<EXE>" copy.path.parent "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\03copy.tree.folders
-  MUIVerb = Tree, folders only
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\03copy.tree.folders\command
-  (default) = "<EXE>" copy.tree.folders "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\04copy.tree.markdown
-  MUIVerb = Tree as Markdown
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\04copy.tree.markdown\command
-  (default) = "<EXE>" copy.tree.markdown "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\05copy.list.subfolder-paths-rel
-  MUIVerb = All subfolder paths (relative)
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\05copy.list.subfolder-paths-rel\command
-  (default) = "<EXE>" copy.list.subfolder-paths-rel "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\06copy.list.names-inside
-  MUIVerb = Names of items inside
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\06copy.list.names-inside\command
-  (default) = "<EXE>" copy.list.names-inside "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\07copy.ai.folder
-  MUIVerb = Copy folder for AI
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\07copy.ai.folder\command
-  (default) = "<EXE>" copy.ai.folder "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\08copy.size
-  MUIVerb = Size
-  MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\08copy.size\command
-  (default) = "<EXE>" copy.size "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\09copy.tree.window
-  MUIVerb = Folder structure…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12m-copy\shell\09copy.tree.window\command
-  (default) = "<EXE>" copy.tree.window "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new
-  MUIVerb = New
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\00new.dated-folder
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\11copy.names.selected\command
+  (default) = "<EXE>" copy.names.selected "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12new.dated-folder
   MUIVerb = Dated folder
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\00new.dated-folder\command
-  (default) = "<EXE>" new.dated-folder "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\01new.file
-  MUIVerb = New file…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\01new.file\command
-  (default) = "<EXE>" new.file "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\02new.folder-from-clip
-  MUIVerb = Folder named from clipboard
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\02new.folder-from-clip\command
-  (default) = "<EXE>" new.folder-from-clip "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\03new.from-clip-tree
-  MUIVerb = Folders from clipboard tree
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\03new.from-clip-tree\command
-  (default) = "<EXE>" new.from-clip-tree "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\04new.snapshot
-  MUIVerb = Dated snapshot copy
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\04new.snapshot\command
-  (default) = "<EXE>" new.snapshot "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\05system.undo-history
-  MUIVerb = Undo history…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13m-new\shell\05system.undo-history\command
-  (default) = "<EXE>" system.undo-history "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize
-  MUIVerb = Organize
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\00rename.batch
-  MUIVerb = Batch rename…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\00rename.batch\command
-  (default) = "<EXE>" rename.batch "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\01organize.by-type
-  MUIVerb = Sort into folders by type
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\01organize.by-type\command
-  (default) = "<EXE>" organize.by-type "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\02organize.by-ext
-  MUIVerb = Sort by extension
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\02organize.by-ext\command
-  (default) = "<EXE>" organize.by-ext "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\03organize.by-month
-  MUIVerb = Sort by month
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\03organize.by-month\command
-  (default) = "<EXE>" organize.by-month "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\04organize.flatten
-  MUIVerb = Flatten
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14m-organize\shell\04organize.flatten\command
-  (default) = "<EXE>" organize.flatten "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up
-  MUIVerb = Clean up
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\00search.duplicates
-  MUIVerb = Duplicate files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\00search.duplicates\command
-  (default) = "<EXE>" search.duplicates "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\01search.empty
-  MUIVerb = Empty folders
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\01search.empty\command
-  (default) = "<EXE>" search.empty "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\02clean.empty-folders-delete
-  MUIVerb = Remove empty folders
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\02clean.empty-folders-delete\command
-  (default) = "<EXE>" clean.empty-folders-delete "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\03dev.clean-build
-  MUIVerb = Find removable build folders
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\03dev.clean-build\command
-  (default) = "<EXE>" dev.clean-build "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\04fix.unblock-recursive
-  MUIVerb = Unblock all files below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15m-clean-up\shell\04fix.unblock-recursive\command
-  (default) = "<EXE>" fix.unblock-recursive "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect
-  MUIVerb = Inspect
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\00inspect.sizes
-  MUIVerb = Subfolder sizes
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\00inspect.sizes\command
-  (default) = "<EXE>" inspect.sizes "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\01inspect.types
-  MUIVerb = File types
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\01inspect.types\command
-  (default) = "<EXE>" inspect.types "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\02search.large
-  MUIVerb = Largest files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\02search.large\command
-  (default) = "<EXE>" search.large "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\03search.recent
-  MUIVerb = Recently changed files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\03search.recent\command
-  (default) = "<EXE>" search.recent "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\04search.long-paths
-  MUIVerb = Long paths
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\04search.long-paths\command
-  (default) = "<EXE>" search.long-paths "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\05search.text
-  MUIVerb = Find text in files…
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\05search.text\command
-  (default) = "<EXE>" search.text "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\06compare.with-marked
-  MUIVerb = Compare with marked
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16m-inspect\shell\06compare.with-marked\command
-  (default) = "<EXE>" compare.with-marked "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git
-  MUIVerb = Git
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\00git.status.repos
-  MUIVerb = Git status of all repos below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\00git.status.repos\command
-  (default) = "<EXE>" git.status.repos "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\01git.pull.repos
-  MUIVerb = Pull all repos below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\01git.pull.repos\command
-  (default) = "<EXE>" git.pull.repos "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\02git.fetch.repos
-  MUIVerb = Fetch all repos below
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\02git.fetch.repos\command
-  (default) = "<EXE>" git.fetch.repos "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\03git.open.web
-  MUIVerb = Open repo in browser
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\03git.open.web\command
-  (default) = "<EXE>" git.open.web "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\04git.copy.branch
-  MUIVerb = Branch name
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\04git.copy.branch\command
-  (default) = "<EXE>" git.copy.branch "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\05git.copy.remote
-  MUIVerb = Remote URL
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17m-git\shell\05git.copy.remote\command
-  (default) = "<EXE>" git.copy.remote "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev
-  MUIVerb = Dev
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\00dev.serve
-  MUIVerb = Serve folder on localhost
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\00dev.serve\command
-  (default) = "<EXE>" dev.serve "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\01links.junction
-  MUIVerb = Junction to marked here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\01links.junction\command
-  (default) = "<EXE>" links.junction "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\02links.symlink
-  MUIVerb = Symbolic link to marked here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\02links.symlink\command
-  (default) = "<EXE>" links.symlink "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\03links.hard
-  MUIVerb = Hard link to marked here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\18m-dev\shell\03links.hard\command
-  (default) = "<EXE>" links.hard "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open
-  MUIVerb = Open
-  SubCommands = 
   MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\00open.terminal
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\12new.dated-folder\command
+  (default) = "<EXE>" new.dated-folder "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13new.file
+  MUIVerb = New file…
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\13new.file\command
+  (default) = "<EXE>" new.file "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14new.folder-from-clip
+  MUIVerb = Folder named from clipboard
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\14new.folder-from-clip\command
+  (default) = "<EXE>" new.folder-from-clip "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15open.terminal
   MUIVerb = Terminal here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\00open.terminal\command
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\15open.terminal\command
   (default) = "<EXE>" open.terminal "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\01open.cmd
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16open.cmd
   MUIVerb = Command Prompt here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\01open.cmd\command
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\16open.cmd\command
   (default) = "<EXE>" open.cmd "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\02open.wsl
-  MUIVerb = WSL here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\02open.wsl\command
-  (default) = "<EXE>" open.wsl "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\03open.vscode
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17open.vscode
   MUIVerb = Open in VS Code
   MultiSelectModel = Player
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\03open.vscode\command
+HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\17open.vscode\command
   (default) = "<EXE>" open.vscode "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\04open.gitbash
-  MUIVerb = Git Bash here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\04open.gitbash\command
-  (default) = "<EXE>" open.gitbash "%V"
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\05open.admin
-  MUIVerb = Admin terminal here
-  Extended = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Directory\Background\shell\PSTools\shell\19m-open\shell\05open.admin\command
-  (default) = "<EXE>" open.admin "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy
+  MUIVerb = PS Tools: Copy
+  Icon = "<EXE>",0
+  SubCommands = 
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\00copy.path.quoted
+  MUIVerb = Path (quoted)
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\00copy.path.quoted\command
+  (default) = "<EXE>" copy.path.quoted "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\01copy.path
+  MUIVerb = Path
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\01copy.path\command
+  (default) = "<EXE>" copy.path "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\02copy.path.fwd
+  MUIVerb = Path with /
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\02copy.path.fwd\command
+  (default) = "<EXE>" copy.path.fwd "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\03copy.path.parent
+  MUIVerb = Parent folder path
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\03copy.path.parent\command
+  (default) = "<EXE>" copy.path.parent "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\04copy.path.wsl
+  MUIVerb = WSL path
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\04copy.path.wsl\command
+  (default) = "<EXE>" copy.path.wsl "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\05copy.size
+  MUIVerb = Size
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\05copy.size\command
+  (default) = "<EXE>" copy.size "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\06copy.tree.ascii
+  MUIVerb = Tree (ASCII)
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\06copy.tree.ascii\command
+  (default) = "<EXE>" copy.tree.ascii "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\07copy.tree.folders
+  MUIVerb = Tree, folders only
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\07copy.tree.folders\command
+  (default) = "<EXE>" copy.tree.folders "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\08copy.tree.markdown
+  MUIVerb = Tree as Markdown
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\08copy.tree.markdown\command
+  (default) = "<EXE>" copy.tree.markdown "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\09copy.tree.window
+  MUIVerb = Folder structure…
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\09copy.tree.window\command
+  (default) = "<EXE>" copy.tree.window "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\10copy.list.subfolder-paths-rel
+  MUIVerb = All subfolder paths (relative)
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\10copy.list.subfolder-paths-rel\command
+  (default) = "<EXE>" copy.list.subfolder-paths-rel "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\11copy.list.names-inside
+  MUIVerb = Names of items inside
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\11copy.list.names-inside\command
+  (default) = "<EXE>" copy.list.names-inside "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\12copy.ai.folder
+  MUIVerb = Copy folder for AI
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\12copy.ai.folder\command
+  (default) = "<EXE>" copy.ai.folder "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\13git.copy.branch
+  MUIVerb = Branch name
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\13git.copy.branch\command
+  (default) = "<EXE>" git.copy.branch "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\14git.copy.remote
+  MUIVerb = Remote URL
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\14git.copy.remote\command
+  (default) = "<EXE>" git.copy.remote "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More
+  MUIVerb = PS Tools: More
+  Icon = "<EXE>",0
+  SubCommands = 
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\00rename.batch
+  MUIVerb = Batch rename…
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\00rename.batch\command
+  (default) = "<EXE>" rename.batch "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\01organize.by-type
+  MUIVerb = Sort into folders by type
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\01organize.by-type\command
+  (default) = "<EXE>" organize.by-type "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\02organize.by-month
+  MUIVerb = Sort by month
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\02organize.by-month\command
+  (default) = "<EXE>" organize.by-month "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\03organize.flatten
+  MUIVerb = Flatten
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\03organize.flatten\command
+  (default) = "<EXE>" organize.flatten "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\04search.duplicates
+  MUIVerb = Duplicate files
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\04search.duplicates\command
+  (default) = "<EXE>" search.duplicates "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\05clean.empty-folders-delete
+  MUIVerb = Remove empty folders
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\05clean.empty-folders-delete\command
+  (default) = "<EXE>" clean.empty-folders-delete "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\06dev.clean-build
+  MUIVerb = Find removable build folders
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\06dev.clean-build\command
+  (default) = "<EXE>" dev.clean-build "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\07fix.unblock-recursive
+  MUIVerb = Unblock all files below
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\07fix.unblock-recursive\command
+  (default) = "<EXE>" fix.unblock-recursive "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\08inspect.sizes
+  MUIVerb = Subfolder sizes
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\08inspect.sizes\command
+  (default) = "<EXE>" inspect.sizes "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\09inspect.space-map
+  MUIVerb = Folder space map
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\09inspect.space-map\command
+  (default) = "<EXE>" inspect.space-map "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\10search.large
+  MUIVerb = Largest files
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\10search.large\command
+  (default) = "<EXE>" search.large "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\11search.recent
+  MUIVerb = Recently changed files
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\11search.recent\command
+  (default) = "<EXE>" search.recent "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\12search.text
+  MUIVerb = Find text in files…
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\12search.text\command
+  (default) = "<EXE>" search.text "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\13git.status.repos
+  MUIVerb = Git status of all repos below
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\13git.status.repos\command
+  (default) = "<EXE>" git.status.repos "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\14git.pull.repos
+  MUIVerb = Pull all repos below
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\14git.pull.repos\command
+  (default) = "<EXE>" git.pull.repos "%V"
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\15dev.serve
+  MUIVerb = Serve folder on localhost
+  MultiSelectModel = Player
+HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\15dev.serve\command
+  (default) = "<EXE>" dev.serve "%V"
 HKCU\Software\Classes\Drive\shell\PSTools
   MUIVerb = PS Tools
   Icon = "<EXE>",0
@@ -726,6 +544,7 @@ HKCU\Software\Classes\Drive\shell\PSTools
   MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\00open
   MUIVerb = Open in PS Tools
+  MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\00open\command
   (default) = "<EXE>" open "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\01copy.path.quoted
@@ -735,7 +554,7 @@ HKCU\Software\Classes\Drive\shell\PSTools\shell\01copy.path.quoted\command
   (default) = "<EXE>" copy.path.quoted "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\02copy.tree.ascii
   MUIVerb = Tree (ASCII)
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\02copy.tree.ascii\command
   (default) = "<EXE>" copy.tree.ascii "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\03archive.zip-smart
@@ -745,124 +564,72 @@ HKCU\Software\Classes\Drive\shell\PSTools\shell\03archive.zip-smart\command
   (default) = "<EXE>" archive.zip-smart "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\04new.paste-image
   MUIVerb = Paste image as PNG
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\04new.paste-image\command
   (default) = "<EXE>" new.paste-image "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\05inspect.space-map
   MUIVerb = Folder space map
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\05inspect.space-map\command
   (default) = "<EXE>" inspect.space-map "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\06search.here
   MUIVerb = Search here…
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\06search.here\command
   (default) = "<EXE>" search.here "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\07open.ps
   MUIVerb = Windows PowerShell here
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\07open.ps\command
   (default) = "<EXE>" open.ps "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\08new.paste-text
   MUIVerb = Paste text as file
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\Drive\shell\PSTools\shell\08new.paste-text\command
   (default) = "<EXE>" new.paste-text "%1"
 HKCU\Software\Classes\Drive\shell\PSTools\shell\09copy.path
   MUIVerb = Path
-  CommandFlags = 0x20
   MultiSelectModel = Player
+  CommandFlags = 0x20
 HKCU\Software\Classes\Drive\shell\PSTools\shell\09copy.path\command
   (default) = "<EXE>" copy.path "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy
-  MUIVerb = Copy
-  CommandFlags = 0x20
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\00copy.tree.folders
-  MUIVerb = Tree, folders only
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\00copy.tree.folders\command
-  (default) = "<EXE>" copy.tree.folders "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\01copy.list.subfolder-paths
-  MUIVerb = All subfolder paths
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\01copy.list.subfolder-paths\command
-  (default) = "<EXE>" copy.list.subfolder-paths "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\02copy.list.names-inside
-  MUIVerb = Names of items inside
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\02copy.list.names-inside\command
-  (default) = "<EXE>" copy.list.names-inside "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\03copy.size
-  MUIVerb = Size
-  MultiSelectModel = Player
-HKCU\Software\Classes\Drive\shell\PSTools\shell\10m-copy\shell\03copy.size\command
-  (default) = "<EXE>" copy.size "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect
-  MUIVerb = Inspect
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\00inspect.sizes
+HKCU\Software\Classes\Drive\shell\PSTools\shell\10inspect.sizes
   MUIVerb = Subfolder sizes
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\00inspect.sizes\command
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\Drive\shell\PSTools\shell\10inspect.sizes\command
   (default) = "<EXE>" inspect.sizes "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\01inspect.types
-  MUIVerb = File types
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\01inspect.types\command
-  (default) = "<EXE>" inspect.types "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\02search.large
+HKCU\Software\Classes\Drive\shell\PSTools\shell\11search.large
   MUIVerb = Largest files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\02search.large\command
+  MultiSelectModel = Player
+HKCU\Software\Classes\Drive\shell\PSTools\shell\11search.large\command
   (default) = "<EXE>" search.large "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\03search.recent
-  MUIVerb = Recently changed files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\03search.recent\command
-  (default) = "<EXE>" search.recent "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\04search.long-paths
-  MUIVerb = Long paths
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\04search.long-paths\command
-  (default) = "<EXE>" search.long-paths "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\05search.duplicates
+HKCU\Software\Classes\Drive\shell\PSTools\shell\12search.duplicates
   MUIVerb = Duplicate files
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\11m-inspect\shell\05search.duplicates\command
+  MultiSelectModel = Player
+HKCU\Software\Classes\Drive\shell\PSTools\shell\12search.duplicates\command
   (default) = "<EXE>" search.duplicates "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open
-  MUIVerb = Open
-  SubCommands = 
+HKCU\Software\Classes\Drive\shell\PSTools\shell\13copy.tree.folders
+  MUIVerb = Tree, folders only
   MultiSelectModel = Player
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\00open.terminal
+HKCU\Software\Classes\Drive\shell\PSTools\shell\13copy.tree.folders\command
+  (default) = "<EXE>" copy.tree.folders "%1"
+HKCU\Software\Classes\Drive\shell\PSTools\shell\14open.terminal
   MUIVerb = Terminal here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\00open.terminal\command
-  (default) = "<EXE>" open.terminal "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\01open.cmd
-  MUIVerb = Command Prompt here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\01open.cmd\command
-  (default) = "<EXE>" open.cmd "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\02open.wsl
-  MUIVerb = WSL here
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\02open.wsl\command
-  (default) = "<EXE>" open.wsl "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\03open.vscode
-  MUIVerb = Open in VS Code
   MultiSelectModel = Player
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\03open.vscode\command
-  (default) = "<EXE>" open.vscode "%1"
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\04open.admin
-  MUIVerb = Admin terminal here
-  Extended = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\Drive\shell\PSTools\shell\12m-open\shell\04open.admin\command
-  (default) = "<EXE>" open.admin "%1"
+  CommandFlags = 0x20
+HKCU\Software\Classes\Drive\shell\PSTools\shell\14open.terminal\command
+  (default) = "<EXE>" open.terminal "%1"
+HKCU\Software\Classes\Drive\shell\PSTools\shell\15open.cmd
+  MUIVerb = Command Prompt here
+  MultiSelectModel = Player
+HKCU\Software\Classes\Drive\shell\PSTools\shell\15open.cmd\command
+  (default) = "<EXE>" open.cmd "%1"
+HKCU\Software\Classes\Drive\shell\PSTools\shell\16open.wsl
+  MUIVerb = WSL here
+  MultiSelectModel = Player
+HKCU\Software\Classes\Drive\shell\PSTools\shell\16open.wsl\command
+  (default) = "<EXE>" open.wsl "%1"
 HKCU\Software\Classes\*\shell\PSTools
   MUIVerb = PS Tools
   Icon = "<EXE>",0
@@ -880,333 +647,289 @@ HKCU\Software\Classes\*\shell\PSTools\shell\01archive.zip-smart\command
   (default) = "<EXE>" archive.zip-smart "%1"
 HKCU\Software\Classes\*\shell\PSTools\shell\02image.png
   MUIVerb = Convert to PNG
-  AppliesTo = System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
   MultiSelectModel = Player
+  AppliesTo = System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
 HKCU\Software\Classes\*\shell\PSTools\shell\02image.png\command
   (default) = "<EXE>" image.png "%1"
 HKCU\Software\Classes\*\shell\PSTools\shell\03open.ps
   MUIVerb = Windows PowerShell here
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\*\shell\PSTools\shell\03open.ps\command
   (default) = "<EXE>" open.ps "%1"
 HKCU\Software\Classes\*\shell\PSTools\shell\04git.copy.branch
   MUIVerb = Branch name
-  MultiSelectModel = Single
+  MultiSelectModel = Player
 HKCU\Software\Classes\*\shell\PSTools\shell\04git.copy.branch\command
   (default) = "<EXE>" git.copy.branch "%1"
 HKCU\Software\Classes\*\shell\PSTools\shell\05copy.names.selected
   MUIVerb = Names of selected
-  CommandFlags = 0x20
   MultiSelectModel = Player
+  CommandFlags = 0x20
 HKCU\Software\Classes\*\shell\PSTools\shell\05copy.names.selected\command
   (default) = "<EXE>" copy.names.selected "%1"
 HKCU\Software\Classes\*\shell\PSTools\shell\06archive.extract
   MUIVerb = Extract here (smart)
-  AppliesTo = System.FileExtension:=".zip"
   MultiSelectModel = Player
+  AppliesTo = System.FileExtension:=".zip"
 HKCU\Software\Classes\*\shell\PSTools\shell\06archive.extract\command
   (default) = "<EXE>" archive.extract "%1"
 HKCU\Software\Classes\*\shell\PSTools\shell\07archive.extract-tar
   MUIVerb = Extract (tar/7z/gz)
+  MultiSelectModel = Player
   AppliesTo = System.FileExtension:=".tar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar"
-  MultiSelectModel = Single
 HKCU\Software\Classes\*\shell\PSTools\shell\07archive.extract-tar\command
   (default) = "<EXE>" archive.extract-tar "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image
-  MUIVerb = Image
-  CommandFlags = 0x20
-  SubCommands = 
-  AppliesTo = (System.FileExtension:=".png" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff") OR (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff") OR (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp")
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\00image.jpg
+HKCU\Software\Classes\*\shell\PSTools\shell\08image.jpg
   MUIVerb = Convert to JPEG
+  MultiSelectModel = Player
+  CommandFlags = 0x20
   AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\00image.jpg\command
+HKCU\Software\Classes\*\shell\PSTools\shell\08image.jpg\command
   (default) = "<EXE>" image.jpg "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\01image.resize-1600
+HKCU\Software\Classes\*\shell\PSTools\shell\09image.resize-1600
   MUIVerb = Shrink to 1600 px
-  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
   MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\01image.resize-1600\command
+  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
+HKCU\Software\Classes\*\shell\PSTools\shell\09image.resize-1600\command
   (default) = "<EXE>" image.resize-1600 "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\02image.resize-800
+HKCU\Software\Classes\*\shell\PSTools\shell\10image.resize-800
   MUIVerb = Shrink to 800 px
-  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
   MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\02image.resize-800\command
+  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
+HKCU\Software\Classes\*\shell\PSTools\shell\10image.resize-800\command
   (default) = "<EXE>" image.resize-800 "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\03image.strip
+HKCU\Software\Classes\*\shell\PSTools\shell\11image.strip
   MUIVerb = Strip metadata
-  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
   MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\03image.strip\command
+  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
+HKCU\Software\Classes\*\shell\PSTools\shell\11image.strip\command
   (default) = "<EXE>" image.strip "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\04copy.image.clipboard
-  MUIVerb = Copy image to clipboard
-  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\04copy.image.clipboard\command
-  (default) = "<EXE>" copy.image.clipboard "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\05image.dimensions
-  MUIVerb = Copy dimensions
-  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp"
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\08m-image\shell\05image.dimensions\command
-  (default) = "<EXE>" image.dimensions "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy
-  MUIVerb = Copy
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\00copy.path
-  MUIVerb = Path
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\00copy.path\command
-  (default) = "<EXE>" copy.path "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\01copy.path.fwd
-  MUIVerb = Path with /
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\01copy.path.fwd\command
-  (default) = "<EXE>" copy.path.fwd "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\02copy.path.parent
-  MUIVerb = Parent folder path
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\02copy.path.parent\command
-  (default) = "<EXE>" copy.path.parent "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\03copy.path.wsl
-  MUIVerb = WSL path
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\03copy.path.wsl\command
-  (default) = "<EXE>" copy.path.wsl "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\04copy.path.uri
-  MUIVerb = file:// URL
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\04copy.path.uri\command
-  (default) = "<EXE>" copy.path.uri "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\05copy.names.stem
-  MUIVerb = Names without extension
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\05copy.names.stem\command
-  (default) = "<EXE>" copy.names.stem "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\06copy.size
-  MUIVerb = Size
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\06copy.size\command
-  (default) = "<EXE>" copy.size "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\07copy.hash.sha256
-  MUIVerb = SHA-256
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\07copy.hash.sha256\command
-  (default) = "<EXE>" copy.hash.sha256 "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\08copy.hash.verify
-  MUIVerb = Verify hash from clipboard
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\08copy.hash.verify\command
-  (default) = "<EXE>" copy.hash.verify "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\09copy.contents
-  MUIVerb = File contents
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\09copy.contents\command
-  (default) = "<EXE>" copy.contents "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\10copy.contents.fenced
-  MUIVerb = Contents as code block
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\10copy.contents.fenced\command
-  (default) = "<EXE>" copy.contents.fenced "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\11copy.file.clipboard
-  MUIVerb = Copy as file for pasting
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\11copy.file.clipboard\command
-  (default) = "<EXE>" copy.file.clipboard "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\12copy.datauri
-  MUIVerb = Data URI
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\09m-copy\shell\12copy.datauri\command
-  (default) = "<EXE>" copy.datauri "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize
-  MUIVerb = Organize
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\00new.group-selected
-  MUIVerb = Move selection into new folder
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\00new.group-selected\command
-  (default) = "<EXE>" new.group-selected "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\01rename.lower
-  MUIVerb = lower case names
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\01rename.lower\command
-  (default) = "<EXE>" rename.lower "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\02rename.title
-  MUIVerb = Title Case Names
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\02rename.title\command
-  (default) = "<EXE>" rename.title "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\03rename.kebab
-  MUIVerb = kebab-case names
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\03rename.kebab\command
-  (default) = "<EXE>" rename.kebab "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\04rename.snake
-  MUIVerb = snake_case names
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\04rename.snake\command
-  (default) = "<EXE>" rename.snake "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\05rename.ext-lower
-  MUIVerb = Lower-case extensions
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\05rename.ext-lower\command
-  (default) = "<EXE>" rename.ext-lower "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\06rename.number
-  MUIVerb = Number sequentially
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\06rename.number\command
-  (default) = "<EXE>" rename.number "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\07rename.date-prefix
-  MUIVerb = Prefix with date taken/modified
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\10m-organize\shell\07rename.date-prefix\command
-  (default) = "<EXE>" rename.date-prefix "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix
-  MUIVerb = Fix
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\00fix.unblock
+HKCU\Software\Classes\*\shell\PSTools\shell\12fix.unblock
   MUIVerb = Unblock selected files
+  MultiSelectModel = Player
   AppliesTo = System.FileExtension:=".exe" OR System.FileExtension:=".msi" OR System.FileExtension:=".dll" OR System.FileExtension:=".ps1" OR System.FileExtension:=".psm1" OR System.FileExtension:=".psd1" OR System.FileExtension:=".bat" OR System.FileExtension:=".cmd" OR System.FileExtension:=".vbs" OR System.FileExtension:=".js" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".xlsm" OR System.FileExtension:=".pptx" OR System.FileExtension:=".pdf" OR System.FileExtension:=".chm" OR System.FileExtension:=".iso"
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\00fix.unblock\command
+HKCU\Software\Classes\*\shell\PSTools\shell\12fix.unblock\command
   (default) = "<EXE>" fix.unblock "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\01fix.touch
-  MUIVerb = Set dates to now
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\01fix.touch\command
-  (default) = "<EXE>" fix.touch "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\02fix.attr.readonly-on
-  MUIVerb = Make read-only
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\02fix.attr.readonly-on\command
-  (default) = "<EXE>" fix.attr.readonly-on "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\03fix.attr.readonly-off
-  MUIVerb = Clear read-only
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\03fix.attr.readonly-off\command
-  (default) = "<EXE>" fix.attr.readonly-off "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\04fix.attr.hide
-  MUIVerb = Hide
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\04fix.attr.hide\command
-  (default) = "<EXE>" fix.attr.hide "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\05fix.attr.unhide
-  MUIVerb = Unhide
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\05fix.attr.unhide\command
-  (default) = "<EXE>" fix.attr.unhide "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\06fix.eol.lf
-  MUIVerb = Line endings to LF
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\06fix.eol.lf\command
-  (default) = "<EXE>" fix.eol.lf "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\07fix.eol.crlf
-  MUIVerb = Line endings to CRLF
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\07fix.eol.crlf\command
-  (default) = "<EXE>" fix.eol.crlf "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\08fix.bom.add
-  MUIVerb = Add UTF-8 BOM
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\08fix.bom.add\command
-  (default) = "<EXE>" fix.bom.add "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\09fix.bom.remove
-  MUIVerb = Remove UTF-8 BOM
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\09fix.bom.remove\command
-  (default) = "<EXE>" fix.bom.remove "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\10fix.force-delete
-  MUIVerb = Force delete
-  Extended = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\10fix.force-delete\command
-  (default) = "<EXE>" fix.force-delete "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\11fix.take-ownership
-  MUIVerb = Take ownership
-  Extended = 
-  HasLUAShield = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\11m-fix\shell\11fix.take-ownership\command
-  (default) = "<EXE>" fix.take-ownership "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect
-  MUIVerb = Inspect
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\00inspect.locking
-  MUIVerb = Who is locking this?
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\00inspect.locking\command
-  (default) = "<EXE>" inspect.locking "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\01inspect.facts
-  MUIVerb = File facts
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\01inspect.facts\command
-  (default) = "<EXE>" inspect.facts "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\02inspect.origin
-  MUIVerb = Where did this come from?
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\02inspect.origin\command
-  (default) = "<EXE>" inspect.origin "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\03compare.mark
-  MUIVerb = Mark for compare
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\12m-inspect\shell\03compare.mark\command
-  (default) = "<EXE>" compare.mark "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\13m-git
-  MUIVerb = Git
-  SubCommands = 
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\13m-git\shell\00git.log.file
-  MUIVerb = History of this file
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\13m-git\shell\00git.log.file\command
-  (default) = "<EXE>" git.log.file "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\13m-git\shell\01git.blame.file
-  MUIVerb = Who changed this file?
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\13m-git\shell\01git.blame.file\command
-  (default) = "<EXE>" git.blame.file "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\13m-git\shell\02git.copy.permalink
-  MUIVerb = Permalink to this file
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\13m-git\shell\02git.copy.permalink\command
-  (default) = "<EXE>" git.copy.permalink "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with
-  MUIVerb = Open with
-  SubCommands = 
-  MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\00open.notepad
+HKCU\Software\Classes\*\shell\PSTools\shell\13open.notepad
   MUIVerb = Open in Notepad
-  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
   MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\00open.notepad\command
+  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
+HKCU\Software\Classes\*\shell\PSTools\shell\13open.notepad\command
   (default) = "<EXE>" open.notepad "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\01open.vscode
+HKCU\Software\Classes\*\shell\PSTools\shell\14open.vscode
   MUIVerb = Open in VS Code
   MultiSelectModel = Player
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\01open.vscode\command
+HKCU\Software\Classes\*\shell\PSTools\shell\14open.vscode\command
   (default) = "<EXE>" open.vscode "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\02open.terminal
-  MUIVerb = Terminal here
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\02open.terminal\command
-  (default) = "<EXE>" open.terminal "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\03open.cmd
-  MUIVerb = Command Prompt here
-  MultiSelectModel = Single
-HKCU\Software\Classes\*\shell\PSTools\shell\14m-open-with\shell\03open.cmd\command
-  (default) = "<EXE>" open.cmd "%1"
+HKCU\Software\Classes\*\shell\PSTools\shell\15new.group-selected
+  MUIVerb = Move selection into new folder
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\*\shell\PSTools\shell\15new.group-selected\command
+  (default) = "<EXE>" new.group-selected "%1"
+HKCU\Software\Classes\*\shell\PSTools\shell\16inspect.locking
+  MUIVerb = Who is locking this?
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools\shell\16inspect.locking\command
+  (default) = "<EXE>" inspect.locking "%1"
+HKCU\Software\Classes\*\shell\PSTools\shell\17fix.force-delete
+  MUIVerb = Force delete
+  MultiSelectModel = Player
+  Extended = 
+HKCU\Software\Classes\*\shell\PSTools\shell\17fix.force-delete\command
+  (default) = "<EXE>" fix.force-delete "%1"
+HKCU\Software\Classes\*\shell\PSTools\shell\18fix.take-ownership
+  MUIVerb = Take ownership
+  MultiSelectModel = Player
+  Extended = 
+  HasLUAShield = 
+HKCU\Software\Classes\*\shell\PSTools\shell\18fix.take-ownership\command
+  (default) = "<EXE>" fix.take-ownership "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy
+  MUIVerb = PS Tools: Copy
+  Icon = "<EXE>",0
+  SubCommands = 
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\00copy.path
+  MUIVerb = Path
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\00copy.path\command
+  (default) = "<EXE>" copy.path "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\01copy.path.fwd
+  MUIVerb = Path with /
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\01copy.path.fwd\command
+  (default) = "<EXE>" copy.path.fwd "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\02copy.path.parent
+  MUIVerb = Parent folder path
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\02copy.path.parent\command
+  (default) = "<EXE>" copy.path.parent "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\03copy.path.wsl
+  MUIVerb = WSL path
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\03copy.path.wsl\command
+  (default) = "<EXE>" copy.path.wsl "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\04copy.path.uri
+  MUIVerb = file:// URL
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\04copy.path.uri\command
+  (default) = "<EXE>" copy.path.uri "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\05copy.names.stem
+  MUIVerb = Names without extension
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\05copy.names.stem\command
+  (default) = "<EXE>" copy.names.stem "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\06copy.size
+  MUIVerb = Size
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\06copy.size\command
+  (default) = "<EXE>" copy.size "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\07copy.hash.sha256
+  MUIVerb = SHA-256
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\07copy.hash.sha256\command
+  (default) = "<EXE>" copy.hash.sha256 "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\08copy.hash.verify
+  MUIVerb = Verify hash from clipboard
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\08copy.hash.verify\command
+  (default) = "<EXE>" copy.hash.verify "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\09copy.contents
+  MUIVerb = File contents
+  MultiSelectModel = Player
+  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\09copy.contents\command
+  (default) = "<EXE>" copy.contents "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\10copy.contents.fenced
+  MUIVerb = Contents as code block
+  MultiSelectModel = Player
+  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\10copy.contents.fenced\command
+  (default) = "<EXE>" copy.contents.fenced "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\11copy.file.clipboard
+  MUIVerb = Copy as file for pasting
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\11copy.file.clipboard\command
+  (default) = "<EXE>" copy.file.clipboard "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\12copy.datauri
+  MUIVerb = Data URI
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\12copy.datauri\command
+  (default) = "<EXE>" copy.datauri "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\13copy.image.clipboard
+  MUIVerb = Copy image to clipboard
+  MultiSelectModel = Player
+  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\13copy.image.clipboard\command
+  (default) = "<EXE>" copy.image.clipboard "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\14image.dimensions
+  MUIVerb = Copy dimensions
+  MultiSelectModel = Player
+  AppliesTo = System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\14image.dimensions\command
+  (default) = "<EXE>" image.dimensions "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\15git.copy.permalink
+  MUIVerb = Permalink to this file
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\15git.copy.permalink\command
+  (default) = "<EXE>" git.copy.permalink "%1"
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\16git.copy.branch
+  MUIVerb = Branch name
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools1Copy\shell\16git.copy.branch\command
+  (default) = "<EXE>" git.copy.branch "%1"
+HKCU\Software\Classes\*\shell\PSTools2More
+  MUIVerb = PS Tools: More
+  Icon = "<EXE>",0
+  SubCommands = 
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\00rename.lower
+  MUIVerb = lower case names
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\00rename.lower\command
+  (default) = "<EXE>" rename.lower "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\01rename.kebab
+  MUIVerb = kebab-case names
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\01rename.kebab\command
+  (default) = "<EXE>" rename.kebab "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\02rename.snake
+  MUIVerb = snake_case names
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\02rename.snake\command
+  (default) = "<EXE>" rename.snake "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\03rename.number
+  MUIVerb = Number sequentially
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\03rename.number\command
+  (default) = "<EXE>" rename.number "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\04rename.date-prefix
+  MUIVerb = Prefix with date taken/modified
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\04rename.date-prefix\command
+  (default) = "<EXE>" rename.date-prefix "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\05fix.touch
+  MUIVerb = Set dates to now
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\*\shell\PSTools2More\shell\05fix.touch\command
+  (default) = "<EXE>" fix.touch "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\06fix.attr.readonly-on
+  MUIVerb = Make read-only
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\06fix.attr.readonly-on\command
+  (default) = "<EXE>" fix.attr.readonly-on "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\07fix.attr.readonly-off
+  MUIVerb = Clear read-only
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\07fix.attr.readonly-off\command
+  (default) = "<EXE>" fix.attr.readonly-off "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\08fix.eol.lf
+  MUIVerb = Line endings to LF
+  MultiSelectModel = Player
+  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
+HKCU\Software\Classes\*\shell\PSTools2More\shell\08fix.eol.lf\command
+  (default) = "<EXE>" fix.eol.lf "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\09fix.eol.crlf
+  MUIVerb = Line endings to CRLF
+  MultiSelectModel = Player
+  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
+HKCU\Software\Classes\*\shell\PSTools2More\shell\09fix.eol.crlf\command
+  (default) = "<EXE>" fix.eol.crlf "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\10fix.bom.remove
+  MUIVerb = Remove UTF-8 BOM
+  MultiSelectModel = Player
+  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
+HKCU\Software\Classes\*\shell\PSTools2More\shell\10fix.bom.remove\command
+  (default) = "<EXE>" fix.bom.remove "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\11inspect.facts
+  MUIVerb = File facts
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\*\shell\PSTools2More\shell\11inspect.facts\command
+  (default) = "<EXE>" inspect.facts "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\12inspect.origin
+  MUIVerb = Where did this come from?
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\12inspect.origin\command
+  (default) = "<EXE>" inspect.origin "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\13compare.mark
+  MUIVerb = Mark for compare
+  MultiSelectModel = Player
+HKCU\Software\Classes\*\shell\PSTools2More\shell\13compare.mark\command
+  (default) = "<EXE>" compare.mark "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\14git.log.file
+  MUIVerb = History of this file
+  MultiSelectModel = Player
+  CommandFlags = 0x20
+HKCU\Software\Classes\*\shell\PSTools2More\shell\14git.log.file\command
+  (default) = "<EXE>" git.log.file "%1"
+HKCU\Software\Classes\*\shell\PSTools2More\shell\15git.blame.file
+  MUIVerb = Who changed this file?
+  MultiSelectModel = Player
+  AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
+HKCU\Software\Classes\*\shell\PSTools2More\shell\15git.blame.file\command
+  (default) = "<EXE>" git.blame.file "%1"

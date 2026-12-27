@@ -109,17 +109,14 @@ namespace PSTools
                 }
                 var spec = ActionCatalog.Current.Find(args[0]);
                 if (spec == null) { Msg("Unknown action: " + args[0]); return 1; }
-                Action a = spec.Legacy;
-                if (a == null)
-                {
-                    string[] scriptPaths = spec.Multi == MultiMode.Single ? new[] { path } : Collector.Gather(spec.Id, path, 150, true);
-                    if (scriptPaths == null) return 0;
-                    using (Collector.Busy()) Executor.Run(spec, scriptPaths);
-                    return 0;
-                }
-                string[] paths = a.Multi ? Collector.Gather(a.Id, path, 150, true) : new[] { path };
+                string[] paths = Collector.Gather(spec.Id, path, 150, true);
                 if (paths == null) return 0;
-                using (Collector.Busy()) Runner.Execute(a, paths, null);
+                if (spec.Multi == MultiMode.Single && paths.Length > 1) { Msg(spec.Title.TrimEnd('.', '\u2026') + " works on one item at a time.\n\nSelect a single item and try again."); return 0; }
+                using (Collector.Busy())
+                {
+                    if (spec.Legacy == null) Executor.Run(spec, paths);
+                    else Runner.Execute(spec.Legacy, paths, null);
+                }
                 return 0;
             }
 

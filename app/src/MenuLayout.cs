@@ -9,31 +9,22 @@ namespace PSTools
     {
         public string Key = "", Title = "", AppliesTo, Only = "";
         public ActionSpec Spec;
-        public bool Open, Extended, Single, Shield, SeparatorBefore;
+        public bool Open, Extended, Shield, SeparatorBefore;
         public List<ShellItem> Children = new List<ShellItem>();
-
-        public bool IsGroup { get { return Spec == null && !Open; } }
     }
 
     static class MenuLayout
     {
-        public const int MaxPerGroup = 16;
+        public const int MaxPerMenu = 16;
 
-        class Group
+        class Menu
         {
-            public string Name;
-            public string[] Ids;
+            public string Suffix, Title, Ids;
         }
 
-        class Layout
+        static Menu M(string suffix, string title, string ids)
         {
-            public string[] Flat;
-            public Group[] Groups;
-        }
-
-        static Group G(string name, string ids)
-        {
-            return new Group { Name = name, Ids = Split(ids) };
+            return new Menu { Suffix = suffix, Title = title, Ids = ids };
         }
 
         static string[] Split(string ids)
@@ -41,54 +32,39 @@ namespace PSTools
             return ids.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
         }
 
-        static readonly Layout FileLayout = new Layout
+        const string Main = "", CopyMenu = "1Copy", MoreMenu = "2More", MineMenu = "3Mine";
+
+        const string FolderCopy = "copy.path.quoted copy.path copy.path.fwd copy.path.parent copy.path.wsl copy.size | copy.tree.ascii copy.tree.folders copy.tree.markdown copy.tree.window copy.list.subfolder-paths-rel copy.list.names-inside copy.ai.folder | git.copy.branch git.copy.remote";
+
+        const string FolderMore = "rename.batch organize.by-type organize.by-month organize.flatten | search.duplicates clean.empty-folders-delete dev.clean-build fix.unblock-recursive | inspect.sizes inspect.space-map search.large search.recent search.text | git.status.repos git.pull.repos dev.serve";
+
+        static readonly Menu[] FileMenus =
         {
-            Flat = Split("copy.names.selected copy.path.quoted archive.zip-smart archive.extract archive.extract-tar"),
-            Groups = new[]
-            {
-                G("Image", "image.png image.jpg image.resize-1600 image.resize-800 image.strip copy.image.clipboard image.dimensions"),
-                G("Media", "media.compress-video media.gif media.to-mp3"),
-                G("Copy", "copy.path copy.path.fwd copy.path.parent copy.path.wsl copy.path.uri copy.names.stem copy.size copy.hash.sha256 copy.hash.verify copy.contents copy.contents.fenced copy.file.clipboard copy.datauri"),
-                G("Organize", "new.group-selected rename.lower rename.title rename.kebab rename.snake rename.ext-lower rename.number rename.date-prefix"),
-                G("Fix", "fix.unblock fix.touch fix.attr.readonly-on fix.attr.readonly-off fix.attr.hide fix.attr.unhide fix.eol.lf fix.eol.crlf fix.bom.add fix.bom.remove fix.force-delete fix.take-ownership"),
-                G("Inspect", "inspect.locking inspect.facts inspect.origin compare.mark"),
-                G("Git", "git.log.file git.blame.file git.copy.permalink git.copy.branch"),
-                G("Open with", "open.notepad open.vscode open.ps open.terminal open.cmd")
-            }
+            M(Main, "PS Tools", "copy.names.selected copy.path.quoted archive.zip-smart archive.extract archive.extract-tar | image.png image.jpg image.resize-1600 image.resize-800 image.strip media.compress-video media.to-mp3 media.gif fix.unblock open.notepad open.vscode | new.group-selected inspect.locking fix.force-delete fix.take-ownership"),
+            M(CopyMenu, "PS Tools: Copy", "copy.path copy.path.fwd copy.path.parent copy.path.wsl copy.path.uri copy.names.stem copy.size | copy.hash.sha256 copy.hash.verify copy.contents copy.contents.fenced copy.file.clipboard copy.datauri copy.image.clipboard image.dimensions | git.copy.permalink git.copy.branch"),
+            M(MoreMenu, "PS Tools: More", "rename.lower rename.kebab rename.snake rename.number rename.date-prefix | fix.touch fix.attr.readonly-on fix.attr.readonly-off fix.eol.lf fix.eol.crlf fix.bom.remove | inspect.facts inspect.origin compare.mark | git.log.file git.blame.file")
         };
 
-        static readonly Layout FolderLayout = new Layout
+        static readonly Menu[] FolderMenus =
         {
-            Flat = Split("copy.names.selected new.download-clip new.paste-image new.paste-text archive.zip-smart search.here"),
-            Groups = new[]
-            {
-                G("Copy", "copy.path.quoted copy.path copy.path.fwd copy.path.parent copy.tree.ascii copy.tree.folders copy.tree.markdown copy.list.subfolder-paths-rel copy.list.names-inside copy.ai.folder copy.size copy.tree.window"),
-                G("New", "new.dated-folder new.file new.folder-from-clip new.from-clip-tree new.group-selected new.snapshot new.unwrap system.undo-history"),
-                G("Organize", "rename.batch organize.by-type organize.by-ext organize.by-month organize.flatten rename.lower rename.kebab"),
-                G("Clean up", "search.duplicates search.empty clean.empty-folders-delete dev.clean-build fix.unblock-recursive fix.force-delete fix.take-ownership"),
-                G("Inspect", "inspect.sizes inspect.space-map inspect.types search.large search.recent search.long-paths search.text inspect.locking compare.mark compare.with-marked"),
-                G("Git", "git.status.repos git.pull.repos git.fetch.repos git.open.web git.copy.branch git.copy.remote"),
-                G("Dev", "dev.serve dev.npm-install dev.pip-venv links.junction links.symlink links.hard"),
-                G("Open", "open.ps open.pwsh open.terminal open.cmd open.wsl open.vscode open.gitbash open.admin")
-            }
+            M(Main, "PS Tools", "copy.names.selected new.download-clip new.paste-image new.paste-text archive.zip-smart search.here | new.dated-folder new.group-selected | open.ps open.terminal open.cmd open.vscode fix.force-delete fix.take-ownership"),
+            M(CopyMenu, "PS Tools: Copy", FolderCopy),
+            M(MoreMenu, "PS Tools: More", FolderMore)
         };
 
-        static readonly Layout BackgroundLayout = new Layout
+        static readonly Menu[] BackgroundMenus =
         {
-            Flat = Split("copy.names.selected system.undo-last new.download-clip new.paste-image new.paste-text archive.zip-smart search.here"),
-            Groups = FolderLayout.Groups
+            M(Main, "PS Tools", "system.undo-last new.download-clip new.paste-image new.paste-text archive.zip-smart search.here copy.names.selected | new.dated-folder new.file new.folder-from-clip | open.ps open.terminal open.cmd open.vscode"),
+            M(CopyMenu, "PS Tools: Copy", FolderCopy),
+            M(MoreMenu, "PS Tools: More", FolderMore)
         };
 
-        static readonly Layout DriveLayout = new Layout
+        static readonly Menu[] DriveMenus =
         {
-            Flat = Split("copy.path inspect.space-map search.here open.ps"),
-            Groups = new[]
-            {
-                G("Copy", "copy.tree.ascii copy.tree.folders copy.list.subfolder-paths copy.list.names-inside copy.size"),
-                G("Inspect", "inspect.sizes inspect.types search.large search.recent search.long-paths search.duplicates"),
-                G("Open", "open.pwsh open.terminal open.cmd open.wsl open.vscode open.admin")
-            }
+            M(Main, "PS Tools", "copy.path search.here | inspect.space-map inspect.sizes search.large search.duplicates copy.tree.folders | open.ps open.terminal open.cmd open.wsl")
         };
+
+        public static readonly string[] Suffixes = { Main, CopyMenu, MoreMenu, MineMenu };
 
         static readonly string[] Images = { "png", "jpg", "jpeg", "bmp", "gif", "tif", "tiff" };
         static readonly string[] Binary = Split("png jpg jpeg bmp gif tif tiff webp ico zip 7z rar gz tgz tar exe dll msi iso mp3 mp4 mkv mov avi webm wmv flv m4v wav flac pdf docx xlsx pptx doc xls ppt bin sys");
@@ -135,67 +111,48 @@ namespace PSTools
 
         static ShellItem Leaf(ActionSpec s, ContextKind ctx)
         {
-            var i = new ShellItem { Key = s.Id, Title = string.IsNullOrEmpty(s.Title) ? s.Id : s.Title, Spec = s, Extended = s.Extended, Single = s.Multi == MultiMode.Single, Shield = s.Admin };
+            var i = new ShellItem { Key = s.Id, Title = string.IsNullOrEmpty(s.Title) ? s.Id : s.Title, Spec = s, Extended = s.Extended, Shield = s.Admin };
             Filter(s, ctx, out i.AppliesTo, out i.Only);
             return i;
         }
 
-        static ShellItem Folder(string name, List<ShellItem> children)
-        {
-            var g = new ShellItem { Key = "m-" + RecipeData.Slug(name), Title = name, Children = children };
-            g.Extended = children.All(c => c.Extended);
-            g.Single = children.All(c => c.Single);
-            if (children.All(c => c.AppliesTo != null))
-            {
-                var parts = children.Select(c => c.AppliesTo).Distinct().ToList();
-                g.AppliesTo = parts.Count == 1 ? parts[0] : string.Join(" OR ", parts.Select(p => "(" + p + ")").ToArray());
-                g.Only = children.Select(c => c.Only).Distinct().Count() == 1 ? children[0].Only : "matching files";
-            }
-            return g;
-        }
-
         public static List<ShellItem> For(ContextKind ctx, IList<string> favorites, ActionCatalog cat)
         {
-            var layout = ctx == ContextKind.File ? FileLayout : ctx == ContextKind.Background ? BackgroundLayout : ctx == ContextKind.Drive ? DriveLayout : FolderLayout;
-            var items = new List<ShellItem>();
-            var top = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (ctx != ContextKind.File) items.Add(new ShellItem { Key = "open", Title = "Open in PS Tools", Open = true });
-
-            int favs = 0;
+            var layout = ctx == ContextKind.File ? FileMenus : ctx == ContextKind.Background ? BackgroundMenus : ctx == ContextKind.Drive ? DriveMenus : FolderMenus;
+            var result = new List<ShellItem>();
+            var starred = new List<ActionSpec>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var id in favorites)
             {
-                if (favs >= Shell.MaxFavoritesPerContext) break;
+                if (starred.Count >= Shell.MaxFavoritesPerContext) break;
                 var s = cat.Find(id);
-                if (!Usable(s, ctx) || !top.Add(s.Id)) continue;
-                items.Add(Leaf(s, ctx));
-                favs++;
+                if (Usable(s, ctx) && seen.Add(s.Id)) starred.Add(s);
             }
-            int firstDefault = items.Count;
-            foreach (var id in layout.Flat)
+            foreach (var menu in layout)
             {
-                var s = cat.Find(id);
-                if (Usable(s, ctx) && top.Add(s.Id)) items.Add(Leaf(s, ctx));
-            }
-            if (favs > 0 && items.Count > firstDefault) items[firstDefault].SeparatorBefore = true;
-
-            var groups = new List<ShellItem>();
-            foreach (var g in layout.Groups)
-            {
-                var children = new List<ShellItem>();
-                foreach (var id in g.Ids)
+                var items = new List<ShellItem>();
+                bool separate = false;
+                if (menu.Suffix == Main)
                 {
-                    var s = cat.Find(id);
-                    if (Usable(s, ctx) && !top.Contains(s.Id) && children.Count < MaxPerGroup) children.Add(Leaf(s, ctx));
+                    if (ctx != ContextKind.File) items.Add(new ShellItem { Key = "open", Title = "Open in PS Tools", Open = true });
+                    items.AddRange(starred.Select(s => Leaf(s, ctx)));
+                    separate = starred.Count > 0;
                 }
-                if (children.Count > 0) groups.Add(Folder(g.Name, children));
+                foreach (var id in Split(menu.Ids))
+                {
+                    if (id == "|") { separate = items.Count > 0; continue; }
+                    var s = cat.Find(id);
+                    if (!Usable(s, ctx) || (menu.Suffix == Main && seen.Contains(s.Id))) continue;
+                    var leaf = Leaf(s, ctx);
+                    leaf.SeparatorBefore = separate;
+                    separate = false;
+                    items.Add(leaf);
+                }
+                if (items.Count > 0) result.Add(new ShellItem { Key = menu.Suffix, Title = menu.Title, Children = items });
             }
-            var recipes = cat.All.Where(s => s.Source == SpecSource.Recipe && s.Legacy != null && RecipeData.InMenu(s.Legacy.Id) && Usable(s, ctx) && !top.Contains(s.Id)).Take(MaxPerGroup).Select(s => Leaf(s, ctx)).ToList();
-            if (recipes.Count > 0) groups.Add(Folder("Recipes", recipes));
-            var mine = cat.All.Where(s => s.Source == SpecSource.User && Usable(s, ctx) && !top.Contains(s.Id)).Take(MaxPerGroup).Select(s => Leaf(s, ctx)).ToList();
-            if (mine.Count > 0) groups.Add(Folder("My actions", mine));
-            if (groups.Count > 0 && items.Count > 0) groups[0].SeparatorBefore = true;
-            items.AddRange(groups);
-            return items;
+            var mine = cat.All.Where(s => Usable(s, ctx) && !seen.Contains(s.Id) && (s.Source == SpecSource.User || (s.Source == SpecSource.Recipe && s.Legacy != null && RecipeData.InMenu(s.Legacy.Id)))).Take(MaxPerMenu).Select(s => Leaf(s, ctx)).ToList();
+            if (mine.Count > 0) result.Add(new ShellItem { Key = MineMenu, Title = "PS Tools: Mine", Children = mine });
+            return result;
         }
 
         public static string Describe(List<ShellItem> items)
@@ -210,7 +167,7 @@ namespace PSTools
             foreach (var i in items)
             {
                 if (i.SeparatorBefore) sb.AppendLine(indent + "------");
-                string note = i.Only.Length > 0 && !i.IsGroup ? "  (" + i.Only + ")" : "";
+                string note = i.Only.Length > 0 ? "  (" + i.Only + ")" : "";
                 if (i.Extended) note += "  (Shift)";
                 sb.AppendLine(indent + i.Title + note);
                 Describe(sb, i.Children, indent + "    ");
