@@ -49,10 +49,6 @@ public static class ShellMenu
     static extern void SHBindToParent(IntPtr pidl, ref Guid riid, out IShellFolder folder, out IntPtr child);
     [DllImport("shell32.dll", PreserveSig = false)]
     static extern void SHGetDesktopFolder(out IShellFolder folder);
-    [DllImport("shell32.dll")]
-    static extern int CDefFolderMenu_Create2(IntPtr pidlFolder, IntPtr hwnd, uint count, IntPtr[] pidls, IShellFolder folder, IntPtr callback, uint keys, IntPtr[] hkeys, out IntPtr menu);
-    [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
-    static extern int RegOpenKeyEx(IntPtr root, string sub, int options, int sam, out IntPtr key);
     [DllImport("user32.dll")] static extern IntPtr CreatePopupMenu();
     [DllImport("user32.dll")] static extern bool DestroyMenu(IntPtr menu);
     [DllImport("user32.dll")] static extern int GetMenuItemCount(IntPtr menu);
@@ -91,10 +87,9 @@ public static class ShellMenu
         IntPtr raw;
         desktop.BindToObject(full, IntPtr.Zero, ref fid, out raw);
         var folder = (IShellFolder)Marshal.GetObjectForIUnknown(raw);
-        IntPtr key;
-        if (RegOpenKeyEx(new IntPtr(unchecked((int)0x80000000)), "Directory\\Background", 0, 0x20019, out key) != 0) throw new Exception("no background key");
+        Guid mid = MenuId;
         IntPtr menu;
-        Marshal.ThrowExceptionForHR(CDefFolderMenu_Create2(full, IntPtr.Zero, 0, null, folder, IntPtr.Zero, 1, new[] { key }, out menu));
+        folder.CreateViewObject(IntPtr.Zero, ref mid, out menu);
         return Read(menu);
     }
 

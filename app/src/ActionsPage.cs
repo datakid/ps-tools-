@@ -82,7 +82,7 @@ namespace PSTools
         readonly V4Card card = new V4Card { ShowTitle = false, AccessibleName = "Action details card" };
         readonly ActionDetail detail = new ActionDetail();
         readonly FButton run = new FButton { Text = "Run", Kind = FButton.Look.Accent, AccessibleName = "Run" };
-        readonly FButton star = new FButton { Text = "Add to menu", AccessibleName = "Favorite" };
+        readonly FButton star = new FButton { Text = "Add favorite", AccessibleName = "Favorite" };
         readonly FButton console = new FButton { Text = "Run console", AccessibleName = "Open in Run console" };
         readonly FButton copy = new FButton { Text = "Copy", AccessibleName = "Copy command" };
         readonly FButton duplicate = new FButton { Text = "Duplicate", AccessibleName = "Duplicate as my action" };
@@ -235,7 +235,7 @@ namespace PSTools
             copy.Enabled = has && Code(s).Length > 0;
             duplicate.Enabled = has && Code(s).Length > 0;
             hide.Enabled = has;
-            star.Text = has && Settings.IsFavorite(s.Id) ? "Remove from menu" : "Add to menu";
+            star.Text = has && Settings.IsFavorite(s.Id) ? "Remove favorite" : "Add favorite";
             duplicate.Text = has && s.Source == SpecSource.User && s.SourceFile.Length > 0 ? "Edit file" : "Duplicate";
             DoLayout();
         }
