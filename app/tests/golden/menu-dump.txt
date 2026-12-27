@@ -102,20 +102,6 @@ HKCU\Software\Classes\Directory\shell\PSTools\shell\15open.vscode
   Icon = <DATA>\icons\v1-bE943.ico
 HKCU\Software\Classes\Directory\shell\PSTools\shell\15open.vscode\command
   (default) = "<EXE>" open.vscode "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16fix.force-delete
-  MUIVerb = Force delete
-  MultiSelectModel = Player
-  Extended = 
-  Icon = <DATA>\icons\v1-rE74D.ico
-HKCU\Software\Classes\Directory\shell\PSTools\shell\16fix.force-delete\command
-  (default) = "<EXE>" fix.force-delete "%1"
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17fix.take-ownership
-  MUIVerb = Take ownership
-  MultiSelectModel = Player
-  Extended = 
-  HasLUAShield = 
-HKCU\Software\Classes\Directory\shell\PSTools\shell\17fix.take-ownership\command
-  (default) = "<EXE>" fix.take-ownership "%1"
 HKCU\Software\Classes\Directory\shell\PSTools1Copy
   MUIVerb = PS Tools: Copy
   Icon = <DATA>\icons\v1-bE8C8.ico
@@ -863,20 +849,6 @@ HKCU\Software\Classes\*\shell\PSTools\shell\16inspect.locking
   Icon = <DATA>\icons\v1-bE72E.ico
 HKCU\Software\Classes\*\shell\PSTools\shell\16inspect.locking\command
   (default) = "<EXE>" inspect.locking "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\17fix.force-delete
-  MUIVerb = Force delete
-  MultiSelectModel = Player
-  Extended = 
-  Icon = <DATA>\icons\v1-rE74D.ico
-HKCU\Software\Classes\*\shell\PSTools\shell\17fix.force-delete\command
-  (default) = "<EXE>" fix.force-delete "%1"
-HKCU\Software\Classes\*\shell\PSTools\shell\18fix.take-ownership
-  MUIVerb = Take ownership
-  MultiSelectModel = Player
-  Extended = 
-  HasLUAShield = 
-HKCU\Software\Classes\*\shell\PSTools\shell\18fix.take-ownership\command
-  (default) = "<EXE>" fix.take-ownership "%1"
 HKCU\Software\Classes\*\shell\PSTools1Copy
   MUIVerb = PS Tools: Copy
   Icon = <DATA>\icons\v1-bE8C8.ico
