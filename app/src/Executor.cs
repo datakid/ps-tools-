@@ -65,6 +65,12 @@ namespace PSTools
             }
             if (s.Admin) { Program.Msg(s.Title + " needs administrator rights. Elevated script actions arrive with the Run console."); return; }
 
+            if (inputs == null && s.Inputs.Count > 0 && !TestSink.Active && !Program.Quiet)
+            {
+                inputs = AskInputs(s);
+                if (inputs == null) return;
+            }
+
             var batches = new List<string[]>();
             if (s.Multi == MultiMode.Each && paths.Length > 1) foreach (var p in paths) batches.Add(new[] { p });
             else if (s.Multi == MultiMode.Single) batches.Add(new[] { paths[0] });
@@ -106,6 +112,24 @@ namespace PSTools
                 return;
             }
             Deliver(s, output.ToString().Trim());
+        }
+
+        static Dictionary<string, string> AskInputs(ActionSpec s)
+        {
+            var values = new Dictionary<string, string>();
+            foreach (var i in s.Inputs)
+            {
+                string start = i.Default;
+                if (start.Length == 0 && i.Name == "from") start = DateTime.Today.AddDays(-7).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+                if (start.Length == 0 && i.Name == "to") start = DateTime.Today.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture);
+                string prompt = i.Label;
+                if (i.Type == "pick") prompt += " (" + string.Join(", ", i.Options.ToArray()) + ")";
+                if (i.Type == "bool") prompt += " (true or false)";
+                string v = Microsoft.VisualBasic.Interaction.InputBox(prompt, "PS Tools - " + s.Title, start).Trim();
+                if (v.Length == 0) return null;
+                values[i.Name] = v;
+            }
+            return values;
         }
 
         static void Deliver(ActionSpec s, string text)

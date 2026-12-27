@@ -234,6 +234,7 @@ public static class UiLint
             if (!IsTextual(c) || S(c, "text").Length == 0 || !Enabled(c)) continue;
             Rectangle b = Rectangle.Intersect(Box(c), new Rectangle(0, 0, pic.W, pic.H));
             if (b.Width < 16 || b.Height < 10) continue;
+            if (ClippedByAncestor(c, byId)) continue;
             var freq = new Dictionary<int, int>();
             for (int y = b.Top; y < b.Bottom; y++)
                 for (int x = b.Left; x < b.Right; x++)
@@ -254,6 +255,19 @@ public static class UiLint
             if (best > 1.2 && best < 4.5)
                 Add(rep, image, "contrast", S(c, "type") + " '" + Trim(S(c, "text")) + "' contrast " + best.ToString("0.0", CultureInfo.InvariantCulture) + ":1 (text #" + Hex(fg) + " on #" + Hex(bg) + ")");
         }
+    }
+
+    static bool ClippedByAncestor(Dictionary<string, object> c, Dictionary<int, Dictionary<string, object>> byId)
+    {
+        Rectangle box = Box(c);
+        Dictionary<string, object> p;
+        int pid = I(c, "parentId");
+        while (pid >= 0 && byId.TryGetValue(pid, out p))
+        {
+            if (!Box(p).Contains(box)) return true;
+            pid = I(p, "parentId");
+        }
+        return false;
     }
 
     static string Trim(string s)

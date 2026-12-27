@@ -21,16 +21,21 @@ namespace PSTools
 
         static readonly Target[] Kinds = { Target.Folder, Target.Background, Target.Drive, Target.File };
 
+        static IEnumerable<string> AllRoots()
+        {
+            return Roots.SelectMany(r => MenuLayout.Suffixes.Select(x => r + x));
+        }
+
         public static bool IsInstalled()
         {
-            foreach (var r in Roots)
+            foreach (var r in AllRoots())
                 using (var k = Registry.CurrentUser.OpenSubKey(r)) if (k != null) return true;
             return false;
         }
 
         public static string RegisteredExe()
         {
-            foreach (var r in Roots)
+            foreach (var r in AllRoots())
                 using (var k = Registry.CurrentUser.OpenSubKey(r))
                 {
                     if (k == null) continue;
@@ -48,13 +53,6 @@ namespace PSTools
         {
             string reg = RegisteredExe();
             return reg != null && !string.Equals(reg, System.Windows.Forms.Application.ExecutablePath, StringComparison.OrdinalIgnoreCase);
-        }
-
-        public static bool HealIfMoved()
-        {
-            if (!IsInstalled() || !PointsElsewhere()) return false;
-            try { Install(); return true; }
-            catch { return false; }
         }
 
         public static void Install()
@@ -95,9 +93,20 @@ namespace PSTools
             }
         }
 
-        static string ExtQuery(List<string> exts)
+        static void AddItems(List<RegEntry> plan, string shell, List<ShellItem> items, string exe, string arg)
         {
-            return string.Join(" OR ", exts.Select(e => "System.FileExtension:=\"." + e + "\"").ToArray());
+            for (int n = 0; n < items.Count; n++)
+            {
+                var item = items[n];
+                string key = shell + @"\" + n.ToString("D2") + item.Key;
+                var e = new RegEntry { Key = key, Optional = true }.Set("MUIVerb", item.Title).Set("MultiSelectModel", "Player");
+                if (item.SeparatorBefore) e.Set("CommandFlags", 0x20);
+                if (!string.IsNullOrEmpty(item.AppliesTo)) e.Set("AppliesTo", item.AppliesTo);
+                if (item.Extended) e.Set("Extended", "");
+                if (item.Shield) e.Set("HasLUAShield", "");
+                plan.Add(e);
+                plan.Add(new RegEntry { Key = key + @"\command", Optional = true }.Set("", "\"" + exe + "\" " + (item.Open ? "open" : item.Spec.Id) + " \"" + arg + "\""));
+            }
         }
 
         static List<RegEntry> BuildPlan(SettingsData state, string exe)
@@ -107,40 +116,32 @@ namespace PSTools
             for (int i = 0; i < Roots.Length; i++)
             {
                 var t = Kinds[i];
-                var ctx = ContextOf(t);
-                string root = Roots[i];
                 string arg = t == Target.Background ? "%V" : "%1";
-                plan.Add(new RegEntry { Key = root }
-                    .Set("MUIVerb", "PS Tools").Set("Icon", "\"" + exe + "\",0").Set("SubCommands", "").Set("MultiSelectModel", "Player"));
-                string shell = root + @"\shell";
-                plan.Add(new RegEntry { Key = shell + @"\00power" }.Set("MUIVerb", "Power menu...").Set("MultiSelectModel", "Player"));
-                plan.Add(new RegEntry { Key = shell + @"\00power\command" }.Set("", "\"" + exe + "\" " + (t == Target.Background ? "menu-bg" : "menu") + " \"" + arg + "\""));
-                int n = 0;
-                var seen = new HashSet<string>();
-                foreach (var fav in state.Favorites)
+                foreach (var menu in MenuLayout.For(ContextOf(t), state.Favorites, cat))
                 {
-                    if (n >= MaxFavoritesPerContext) break;
-                    var s = cat.Find(fav);
-                    if (s == null || !seen.Add(s.Id) || s.AppOnly || s.UserHidden || !s.AppliesTo(ctx)) continue;
-                    if (s.Legacy == null && !s.IsScript) continue;
-                    string key = shell + @"\" + (10 + n).ToString("D2") + s.Id;
-                    var e = new RegEntry { Key = key, Optional = true }.Set("MUIVerb", string.IsNullOrEmpty(s.Title) ? s.Id : s.Title);
-                    if (n == 0) e.Set("CommandFlags", 0x20);
-                    if (s.MatchExt.Count > 0) e.Set("AppliesTo", ExtQuery(s.MatchExt));
-                    else if (s.Legacy != null && !string.IsNullOrEmpty(s.Legacy.AppliesTo)) e.Set("AppliesTo", s.Legacy.AppliesTo);
-                    if (s.Extended) e.Set("Extended", "");
-                    e.Set("MultiSelectModel", "Player");
-                    plan.Add(e);
-                    plan.Add(new RegEntry { Key = key + @"\command", Optional = true }.Set("", "\"" + exe + "\" " + s.Id + " \"" + arg + "\""));
-                    n++;
-                }
-                if (t != Target.File)
-                {
-                    plan.Add(new RegEntry { Key = shell + @"\99open" }.Set("MUIVerb", "Open in PS Tools").Set("CommandFlags", 0x20));
-                    plan.Add(new RegEntry { Key = shell + @"\99open\command" }.Set("", "\"" + exe + "\" open \"" + arg + "\""));
+                    string root = Roots[i] + menu.Key;
+                    plan.Add(new RegEntry { Key = root }
+                        .Set("MUIVerb", menu.Title).Set("Icon", "\"" + exe + "\",0").Set("SubCommands", "").Set("MultiSelectModel", "Player"));
+                    AddItems(plan, root + @"\shell", menu.Children, exe, arg);
                 }
             }
             return plan;
+        }
+
+        static string StampPath { get { return Path.Combine(Journal.Dir, "menu.stamp"); } }
+
+        public static bool RefreshIfStale()
+        {
+            if (!IsInstalled()) return false;
+            try
+            {
+                Settings.EnsureLoaded();
+                string want = DumpMenu(Settings.Snapshot(), System.Windows.Forms.Application.ExecutablePath);
+                if (!PointsElsewhere() && File.Exists(StampPath) && File.ReadAllText(StampPath) == want) return false;
+                Install();
+                return true;
+            }
+            catch { return false; }
         }
 
         public static void RefreshIfInstalled()
@@ -186,11 +187,17 @@ namespace PSTools
                     try { Registry.CurrentUser.DeleteSubKeyTree(broken, false); } catch { }
                 }
             }
+            try
+            {
+                Directory.CreateDirectory(Journal.Dir);
+                File.WriteAllText(StampPath, DumpMenu(state, exe));
+            }
+            catch { }
         }
 
         public static void RemoveMenu()
         {
-            foreach (var r in Roots)
+            foreach (var r in AllRoots())
             {
                 Registry.CurrentUser.DeleteSubKeyTree(r, false);
                 PruneEmptyParents(r);
@@ -247,7 +254,7 @@ namespace PSTools
             var sb = new StringBuilder();
             sb.AppendLine("Explorer menu keys (HKCU):");
             bool any = false;
-            foreach (var r in Roots)
+            foreach (var r in AllRoots())
                 using (var k = Registry.CurrentUser.OpenSubKey(r)) if (k != null) { sb.AppendLine("  " + r); any = true; }
             if (!any) sb.AppendLine("  none");
             sb.AppendLine();

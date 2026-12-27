@@ -1,0 +1,286 @@
+param([Parameter(Mandatory = $true)][string]$Exe)
+
+$ErrorActionPreference = 'Stop'
+$Exe = (Resolve-Path $Exe).Path
+
+Add-Type -TypeDefinition @"
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+
+public static class ShellMenu
+{
+    [ComImport, Guid("000214E6-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IShellFolder
+    {
+        void ParseDisplayName(IntPtr hwnd, IntPtr bc, [MarshalAs(UnmanagedType.LPWStr)] string name, IntPtr eaten, out IntPtr pidl, IntPtr attributes);
+        void EnumObjects(IntPtr hwnd, int flags, out IntPtr list);
+        void BindToObject(IntPtr pidl, IntPtr bc, ref Guid riid, out IntPtr ppv);
+        void BindToStorage(IntPtr pidl, IntPtr bc, ref Guid riid, out IntPtr ppv);
+        [PreserveSig] int CompareIDs(IntPtr lparam, IntPtr a, IntPtr b);
+        void CreateViewObject(IntPtr hwnd, ref Guid riid, out IntPtr ppv);
+        void GetAttributesOf(uint count, [MarshalAs(UnmanagedType.LPArray)] IntPtr[] pidls, ref uint attributes);
+        void GetUIObjectOf(IntPtr hwnd, uint count, [MarshalAs(UnmanagedType.LPArray)] IntPtr[] pidls, ref Guid riid, IntPtr reserved, out IntPtr ppv);
+    }
+
+    [ComImport, Guid("BCFCE0A0-EC17-11D0-8D10-00A0C90F2719"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IContextMenu3
+    {
+        [PreserveSig] int QueryContextMenu(IntPtr menu, uint index, uint first, uint last, uint flags);
+        [PreserveSig] int InvokeCommand(IntPtr info);
+        [PreserveSig] int GetCommandString(IntPtr id, uint flags, IntPtr reserved, IntPtr name, uint max);
+        [PreserveSig] int HandleMenuMsg(uint msg, IntPtr w, IntPtr l);
+        [PreserveSig] int HandleMenuMsg2(uint msg, IntPtr w, IntPtr l, IntPtr result);
+    }
+
+    [ComImport, Guid("DFD3B6B5-C10C-4BE9-85F6-A66969F402F6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IExplorerBrowser
+    {
+        void Initialize(IntPtr parent, ref RECT rect, ref FOLDERSETTINGS settings);
+        void Destroy();
+        void SetRect(IntPtr defer, RECT rect);
+        void SetPropertyBag([MarshalAs(UnmanagedType.LPWStr)] string bag);
+        void SetEmptyText([MarshalAs(UnmanagedType.LPWStr)] string text);
+        void SetFolderSettings(ref FOLDERSETTINGS settings);
+        void Advise(IntPtr events, out uint cookie);
+        void Unadvise(uint cookie);
+        void SetOptions(uint options);
+        void GetOptions(out uint options);
+        void BrowseToIDList(IntPtr pidl, uint flags);
+        void BrowseToObject(IntPtr unknown, uint flags);
+        void FillFromObject(IntPtr unknown, uint flags);
+        void RemoveAll();
+        void GetCurrentView(ref Guid riid, out IntPtr view);
+    }
+
+    [ComImport, Guid("000214E3-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IShellView
+    {
+        void GetWindow(out IntPtr hwnd);
+        void ContextSensitiveHelp(bool enter);
+        [PreserveSig] int TranslateAccelerator(IntPtr msg);
+        void EnableModeless(bool enable);
+        void UIActivate(uint state);
+        void Refresh();
+        void CreateViewWindow(IntPtr previous, IntPtr settings, IntPtr browser, IntPtr rect, out IntPtr hwnd);
+        void DestroyViewWindow();
+        void GetCurrentInfo(IntPtr settings);
+        void AddPropertySheetPages(uint reserved, IntPtr add, IntPtr lparam);
+        void SaveViewState();
+        void SelectItem(IntPtr pidl, uint flags);
+        void GetItemObject(uint item, ref Guid riid, out IntPtr ppv);
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct RECT { public int left, top, right, bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct FOLDERSETTINGS { public uint mode, flags; }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    static extern IntPtr CreateWindowEx(int ex, string cls, string name, int style, int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
+    [DllImport("user32.dll")] static extern bool DestroyWindow(IntPtr hwnd);
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct MENUITEMINFO
+    {
+        public uint cbSize, fMask, fType, fState, wID;
+        public IntPtr hSubMenu, hbmpChecked, hbmpUnchecked, dwItemData, dwTypeData;
+        public uint cch;
+        public IntPtr hbmpItem;
+    }
+
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
+    static extern void SHParseDisplayName(string name, IntPtr bc, out IntPtr pidl, uint sfgao, out uint psfgao);
+    [DllImport("shell32.dll", PreserveSig = false)]
+    static extern void SHBindToParent(IntPtr pidl, ref Guid riid, out IShellFolder folder, out IntPtr child);
+    [DllImport("shell32.dll", PreserveSig = false)]
+    static extern void SHGetDesktopFolder(out IShellFolder folder);
+    [DllImport("user32.dll")] static extern IntPtr CreatePopupMenu();
+    [DllImport("user32.dll")] static extern bool DestroyMenu(IntPtr menu);
+    [DllImport("user32.dll")] static extern int GetMenuItemCount(IntPtr menu);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    static extern bool GetMenuItemInfo(IntPtr menu, uint item, bool byPosition, ref MENUITEMINFO info);
+
+    static readonly Guid FolderId = new Guid("000214E6-0000-0000-C000-000000000046");
+    static readonly Guid MenuId = new Guid("000214E4-0000-0000-C000-000000000046");
+
+    public static string[] ForItems(string[] paths)
+    {
+        var children = new IntPtr[paths.Length];
+        IShellFolder parent = null;
+        for (int i = 0; i < paths.Length; i++)
+        {
+            IntPtr full; uint attr;
+            SHParseDisplayName(paths[i], IntPtr.Zero, out full, 0, out attr);
+            Guid fid = FolderId;
+            IShellFolder folder;
+            SHBindToParent(full, ref fid, out folder, out children[i]);
+            if (parent == null) parent = folder;
+        }
+        Guid mid = MenuId;
+        IntPtr menu;
+        parent.GetUIObjectOf(IntPtr.Zero, (uint)children.Length, children, ref mid, IntPtr.Zero, out menu);
+        return Read(menu);
+    }
+
+    public static string[] ForBackground(string path)
+    {
+        IntPtr full; uint attr;
+        SHParseDisplayName(path, IntPtr.Zero, out full, 0, out attr);
+        IntPtr window = CreateWindowEx(0, "Static", "host", 0x00CF0000, 0, 0, 800, 600, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+        var browser = (IExplorerBrowser)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("71F96385-DDD6-48D3-A0C1-AE06E8B055FB")));
+        var rect = new RECT { right = 780, bottom = 560 };
+        var settings = new FOLDERSETTINGS { mode = 1 };
+        browser.Initialize(window, ref rect, ref settings);
+        browser.BrowseToIDList(full, 0);
+        Guid viewId = new Guid("000214E3-0000-0000-C000-000000000046");
+        IntPtr raw;
+        browser.GetCurrentView(ref viewId, out raw);
+        var view = (IShellView)Marshal.GetObjectForIUnknown(raw);
+        Guid mid = MenuId;
+        IntPtr menu;
+        view.GetItemObject(0, ref mid, out menu);
+        Site = view;
+        var lines = Read(menu);
+        Site = null;
+        browser.Destroy();
+        DestroyWindow(window);
+        return lines;
+    }
+
+    [ComImport, Guid("FC4801A3-2BA9-11CF-A229-00AA003D7352"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IObjectWithSite
+    {
+        void SetSite([MarshalAs(UnmanagedType.IUnknown)] object site);
+        void GetSite(ref Guid riid, out IntPtr site);
+    }
+
+    static object Site;
+
+    static string[] Read(IntPtr unknown)
+    {
+        var cm = (IContextMenu3)Marshal.GetObjectForIUnknown(unknown);
+        var withSite = cm as IObjectWithSite;
+        if (withSite != null && Site != null) withSite.SetSite(Site);
+        IntPtr menu = CreatePopupMenu();
+        var lines = new List<string>();
+        cm.QueryContextMenu(menu, 0, 1, 0x7FFF, 0);
+        int count = GetMenuItemCount(menu);
+        for (int i = 0; i < count; i++)
+        {
+            string text; IntPtr sub;
+            Item(menu, i, out text, out sub);
+            if (!text.StartsWith("PS Tools") || sub == IntPtr.Zero) continue;
+            cm.HandleMenuMsg(0x117, sub, (IntPtr)i);
+            Walk(cm, sub, text + " > ", lines);
+        }
+        DestroyMenu(menu);
+        return lines.ToArray();
+    }
+
+    static void Walk(IContextMenu3 cm, IntPtr menu, string prefix, List<string> lines)
+    {
+        int count = GetMenuItemCount(menu);
+        for (int i = 0; i < count; i++)
+        {
+            string text; IntPtr sub;
+            Item(menu, i, out text, out sub);
+            if (text.Length == 0) continue;
+            lines.Add(prefix + text);
+            if (sub == IntPtr.Zero) continue;
+            cm.HandleMenuMsg(0x117, sub, (IntPtr)i);
+            Walk(cm, sub, prefix + text + " > ", lines);
+        }
+    }
+
+    static void Item(IntPtr menu, int index, out string text, out IntPtr sub)
+    {
+        var info = new MENUITEMINFO();
+        info.cbSize = (uint)Marshal.SizeOf(typeof(MENUITEMINFO));
+        info.fMask = 0x4 | 0x40 | 0x100;
+        IntPtr buffer = Marshal.AllocHGlobal(1024);
+        Marshal.WriteInt16(buffer, 0);
+        info.dwTypeData = buffer;
+        info.cch = 511;
+        GetMenuItemInfo(menu, (uint)index, true, ref info);
+        text = (info.fType & 0x800) != 0 ? "" : (Marshal.PtrToStringUni(buffer) ?? "").Replace("&", "");
+        sub = info.hSubMenu;
+        Marshal.FreeHGlobal(buffer);
+    }
+}
+"@
+
+$root = Join-Path ([IO.Path]::GetTempPath()) ('pstools-shell-' + [guid]::NewGuid().ToString('N'))
+$data = Join-Path $root 'data'
+$work = Join-Path $root 'work'
+New-Item -ItemType Directory -Force $data, $work, (Join-Path $work 'sub') | Out-Null
+foreach ($n in 'a.txt', 'b.txt', 'c.png', 'd.zip', 'e.exe') { [IO.File]::WriteAllText((Join-Path $work $n), 'x') }
+
+function Run-Exe([string[]]$Arguments) {
+    $p = Start-Process -FilePath $Exe -ArgumentList $Arguments -Wait -PassThru -WindowStyle Hidden
+    if ($p.ExitCode -ne 0) { throw ('PSTools ' + ($Arguments -join ' ') + ' exited ' + $p.ExitCode) }
+}
+
+$script:failed = 0
+function Check([string]$Name, [bool]$Ok) {
+    if ($Ok) { Write-Host "PASS $Name" }
+    else { Write-Host "FAIL $Name"; Write-Host "::error title=Explorer menu::$Name"; $script:failed++ }
+}
+function Show([string]$Name, $Lines) {
+    Write-Host "== $Name"
+    $Lines | ForEach-Object { Write-Host "   $_" }
+    Write-Host ("::notice title=Explorer menu $Name::" + (($Lines -join '%0A') -replace "`r|`n", ''))
+}
+function Has($Lines, [string]$Entry) { return [bool]($Lines | Where-Object { $_ -eq $Entry -or $_.EndsWith(' > ' + $Entry) }) }
+
+try {
+    Run-Exe '--install', '--quiet', '--data-dir', "`"$data`""
+    $txt = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'a.txt')))
+    $png = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'c.png')))
+    $zip = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'd.zip')))
+    $bin = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'e.exe')))
+    $two = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'a.txt'), (Join-Path $work 'b.txt')))
+    $dir = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'sub')))
+    $back = [ShellMenu]::ForBackground($work)
+    $drive = [ShellMenu]::ForItems([string[]]@('C:\'))
+
+    Show 'text file' $txt
+    Show 'image' $png
+    Show 'two files' $two
+    Show 'folder' $dir
+    Show 'background' $back
+    Show 'drive' $drive
+
+    Check 'text file has Copy path and Zip' ((Has $txt 'Path (quoted)') -and (Has $txt 'Zip (skip build folders)'))
+    Check 'text file has no image or extract entries' (-not (Has $txt 'Convert to JPEG') -and -not (Has $txt 'Extract here (smart)'))
+    Check 'text file offers file contents and line endings' ((Has $txt 'File contents') -and (Has $txt 'Line endings to LF'))
+    Check 'image offers Convert to JPEG but not PNG to PNG' ((Has $png 'Convert to JPEG') -and -not (Has $png 'Convert to PNG'))
+    Check 'image hides text entries' (-not (Has $png 'File contents') -and -not (Has $png 'Line endings to LF'))
+    Check 'zip offers Extract here' (Has $zip 'Extract here (smart)')
+    Check 'program offers Unblock' (Has $bin 'Unblock selected files')
+    Check 'two files keep the menu' (Has $two 'SHA-256')
+    Check 'folder has the daily entries' ((Has $dir 'Open in PS Tools') -and (Has $dir 'Paste image as PNG') -and (Has $dir 'Tree (ASCII)'))
+    Check 'background has Undo last' (Has $back 'Undo last action')
+    Check 'drive offers no zip or paste' ((@($drive).Count -gt 0) -and -not (@($drive) -match 'Zip|Paste'))
+
+    $shown = @{ 'Directory\shell' = $dir; 'Directory\Background\shell' = $back; 'Drive\shell' = $drive; '*\shell' = $txt }
+    foreach ($base in $shown.Keys) {
+        $missing = @()
+        foreach ($menu in Get-ChildItem -LiteralPath ('Registry::HKEY_CURRENT_USER\Software\Classes\' + $base) | Where-Object { $_.PSChildName -like 'PSTools*' }) {
+            foreach ($item in Get-ChildItem -LiteralPath ($menu.PSPath + '\shell')) {
+                if (($null -ne $item.GetValue('AppliesTo')) -or ($null -ne $item.GetValue('Extended'))) { continue }
+                $want = $menu.GetValue('MUIVerb') + ' > ' + $item.GetValue('MUIVerb')
+                if (-not (@($shown[$base]) -contains $want)) { $missing += $want }
+            }
+        }
+        Check ("$base shows every registered entry " + ($missing -join ', ')) ($missing.Count -eq 0)
+    }
+}
+finally {
+    Run-Exe '--uninstall', '--quiet', '--data-dir', "`"$data`""
+    Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue
+}
+if ($script:failed -gt 0) { exit 1 }
+exit 0

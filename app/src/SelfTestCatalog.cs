@@ -384,20 +384,23 @@ namespace PSTools
             string[] lines = dump.Replace("\r", "").Split('\n');
             foreach (string root in new[] { "Directory\\shell\\PSTools", "Directory\\Background\\shell\\PSTools", "Drive\\shell\\PSTools", "*\\shell\\PSTools" })
                 if (!lines.Any(l => l == "HKCU\\Software\\Classes\\" + root)) problems.Add("root missing: " + root);
-            if (!dump.Contains("menu-bg \"%V\"")) problems.Add("background must use menu-bg and pass %V");
-            if (!dump.Contains("00power")) problems.Add("Power menu entry missing");
-            if (dump.Split(new[] { "99open" }, StringSplitOptions.None).Length - 1 != 6) problems.Add("Open in PS Tools must be written for folder, background and drive only (3 roots x key and command)");
-            foreach (string root in new[] { "Directory\\shell", "Directory\\Background\\shell", "Drive\\shell", "*\\shell" })
-            {
-                int favs = lines.Count(l => l.StartsWith("HKCU\\Software\\Classes\\" + root + "\\PSTools\\shell\\") && !l.EndsWith("\\command") && !l.EndsWith("00power") && !l.EndsWith("99open"));
-                if (favs > Shell.MaxFavoritesPerContext) problems.Add(root + " has " + favs + " favorites, cap is " + Shell.MaxFavoritesPerContext);
-            }
+            if (!dump.Contains("\"%V\"")) problems.Add("background must pass %V");
+            if (dump.Contains("00power")) problems.Add("the popup must not be in the Explorer menu");
+            if (lines.Count(l => l.EndsWith("shell\\00open")) != 3) problems.Add("Open in PS Tools must be first for folder, background and drive only");
             if (!dump.Contains("image.png")) problems.Add("image favorite missing");
-            int imageAt = Array.FindIndex(lines, l => l.Contains("\\shell\\PSTools\\shell\\1") && l.EndsWith("image.png"));
-            if (imageAt >= 0 && !lines.Skip(imageAt).Take(6).Any(l => l.Contains("AppliesTo = System.FileExtension"))) problems.Add("image favorite must carry an AppliesTo filter");
-            int multi = lines.Count(l => l.Trim() == "MultiSelectModel = Player");
-            if (multi < 8) problems.Add("MultiSelectModel=Player must be written on the root and every verb");
-            Report("Explorer menu: v4 registry layout (power menu, favorites, caps, filters)", problems, "");
+            int imageAt = Array.FindIndex(lines, l => l.Contains("\\*\\shell\\PSTools\\shell\\") && l.EndsWith("image.png"));
+            if (imageAt < 0 || !lines.Skip(imageAt).Take(6).Any(l => l.Contains("AppliesTo = System.FileExtension"))) problems.Add("image favorite must carry an AppliesTo filter");
+            var none = new string[0];
+            var back = MenuLayout.For(ContextKind.Background, none, ActionCatalog.Current);
+            var drive = MenuLayout.For(ContextKind.Drive, none, ActionCatalog.Current);
+            var file = MenuLayout.For(ContextKind.File, none, ActionCatalog.Current);
+            var folder = MenuLayout.For(ContextKind.Folder, none, ActionCatalog.Current);
+            if (!back[0].Children.Any(i => i.Key == "system.undo-last")) problems.Add("Undo last must be in the default background menu");
+            if (MenuLayout.Describe(drive).Contains("Zip") || MenuLayout.Describe(drive).Contains("Paste")) problems.Add("drive menu must not offer zip or paste");
+            if (file.Any(m => m.Children.Any(i => i.Open))) problems.Add("file menus must not offer Open in PS Tools");
+            foreach (var menu in back.Concat(drive).Concat(folder))
+                if (menu.Children.Count(i => !i.Extended) > MenuLayout.MaxPerMenu) problems.Add(menu.Title + " is over the Explorer limit");
+            Report("Explorer menu: native layout (favorites, submenus, filters)", problems, "");
         }
 
         static void CheckMigrationV4()

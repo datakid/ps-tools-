@@ -109,24 +109,21 @@ namespace PSTools
                 }
                 var spec = ActionCatalog.Current.Find(args[0]);
                 if (spec == null) { Msg("Unknown action: " + args[0]); return 1; }
-                Action a = spec.Legacy;
-                if (a == null)
-                {
-                    string[] scriptPaths = spec.Multi == MultiMode.Single ? new[] { path } : Collector.Gather(spec.Id, path);
-                    if (scriptPaths == null) return 0;
-                    Executor.Run(spec, scriptPaths);
-                    return 0;
-                }
-                string[] paths = a.Multi ? Collector.Gather(a.Id, path) : new[] { path };
+                string[] paths = Collector.Gather(spec.Id, path, 150, true);
                 if (paths == null) return 0;
-                Runner.Execute(a, paths, null);
+                if (spec.Multi == MultiMode.Single && paths.Length > 1) { Msg(spec.Title.TrimEnd('.', '\u2026') + " works on one item at a time.\n\nSelect a single item and try again."); return 0; }
+                using (Collector.Busy())
+                {
+                    if (spec.Legacy == null) Executor.Run(spec, paths);
+                    else Runner.Execute(spec.Legacy, paths, null);
+                }
                 return 0;
             }
 
             if (Quiet) { Msg("Nothing to do. Use an action id and a path, or --install, --uninstall, --status, --repair, --selftest, --dump-snippets."); return 1; }
 
             if (!Settings.Configured) new FirstRunForm().ShowDialog();
-            else if (Shell.HealIfMoved()) StartupNote = "The Explorer menu pointed at an old location and was re-created for this one.";
+            else if (Shell.RefreshIfStale()) StartupNote = "The Explorer menu was updated.";
 
             Application.Run(new MainForm(args.Length == 1 ? Clean(args[0]) : null));
             return 0;
