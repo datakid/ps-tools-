@@ -1,0 +1,13 @@
+screen 1024x768, work area 1024x720
+ok    main-home.dark.1.5.png  1024x720  printwindow  88 controls
+ok    main-actions.dark.1.5.png  1024x720  printwindow  88 controls
+ok    main-actions-detail.dark.1.5.png  1024x720  printwindow  88 controls
+ok    main-settings.dark.1.5.png  1024x720  printwindow  88 controls
+ok    popup-root.dark.1.5.png  630x566  printwindow  8 controls
+ok    popup-details.dark.1.5.png  630x677  printwindow  8 controls
+ok    popup-input.dark.1.5.png  630x482  printwindow  18 controls
+ok    cheatsheet.dark.1.5.png  1024x720  printwindow  12 controls
+ok    cheatsheet-search.dark.1.5.png  1024x720  printwindow  12 controls
+ok    cheatsheet-bash.dark.1.5.png  1024x720  printwindow  12 controls
+ok    dialog-info.dark.1.5.png  726x365  printwindow  3 controls
+11 screenshots, 0 failed, theme=dark, scale=1.5, font=Segoe UI Variable Text
