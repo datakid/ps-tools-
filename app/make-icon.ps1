@@ -1,7 +1,5 @@
 Add-Type -AssemblyName System.Drawing
 
-function New-Brush($hex) { New-Object Drawing.SolidBrush ([Drawing.ColorTranslator]::FromHtml($hex)) }
-
 function New-RoundPath($x, $y, $w, $h, $r) {
     $p = New-Object Drawing.Drawing2D.GraphicsPath
     $d = $r * 2
@@ -13,13 +11,15 @@ function New-RoundPath($x, $y, $w, $h, $r) {
     $p
 }
 
-function New-Pen($width) {
-    $pen = New-Object Drawing.Pen ([Drawing.Color]::White), $width
+function New-Pen($color, $width) {
+    $pen = New-Object Drawing.Pen $color, $width
     $pen.StartCap = [Drawing.Drawing2D.LineCap]::Round
     $pen.EndCap = [Drawing.Drawing2D.LineCap]::Round
     $pen.LineJoin = [Drawing.Drawing2D.LineJoin]::Round
     $pen
 }
+
+function New-Point($x, $y) { New-Object Drawing.PointF $x, $y }
 
 function Draw($size) {
     $bmp = New-Object Drawing.Bitmap $size, $size
@@ -29,32 +29,16 @@ function Draw($size) {
     $g.Clear([Drawing.Color]::Transparent)
     $g.ScaleTransform($size / 64.0, $size / 64.0)
 
-    $blue = New-Brush '#2f76e8'
-    $dark = New-Brush '#1d63d8'
-    $white = [Drawing.Brushes]::White
+    $tile = New-Object Drawing.Drawing2D.LinearGradientBrush (New-Point 0 0), (New-Point 0 64), ([Drawing.ColorTranslator]::FromHtml('#3a4060')), ([Drawing.ColorTranslator]::FromHtml('#181a28'))
+    $g.FillPath($tile, (New-RoundPath 0 0 64 64 15))
 
-    $g.FillPath($blue, (New-RoundPath 0 0 64 64 12))
-    $g.FillEllipse($white, 16, 15, 30, 30)
-    foreach ($angle in 0, 45, 90, 135, 180, 225, 270, 315) {
-        $state = $g.Save()
-        $g.TranslateTransform(31, 30)
-        $g.RotateTransform($angle)
-        $g.TranslateTransform(-31, -30)
-        $g.FillPath($white, (New-RoundPath 27.5 10 7 9 2))
-        $g.Restore($state)
-    }
-    $g.FillEllipse($dark, 21, 20, 20, 20)
+    $amber = New-Pen ([Drawing.ColorTranslator]::FromHtml('#ffb224')) 9
+    $g.DrawLines($amber, [Drawing.PointF[]]@((New-Point 13 19), (New-Point 27 32), (New-Point 13 45)))
 
-    $pen = New-Pen 2.6
-    $g.DrawLines($pen, [Drawing.PointF[]]@(
-        (New-Object Drawing.PointF 25.5, 26),
-        (New-Object Drawing.PointF 29.5, 30),
-        (New-Object Drawing.PointF 25.5, 34)))
-    $g.DrawLine($pen, 32, 34, 37.5, 34)
-
-    $g.FillEllipse($blue, 42.5, 42.5, 11, 11)
-    $g.DrawEllipse((New-Pen 3.2), 42.5, 42.5, 11, 11)
-    $g.DrawLine((New-Pen 3.6), 52, 52, 56.5, 56.5)
+    $white = New-Pen ([Drawing.Color]::White) 7
+    $g.DrawLine($white, 37, 20, 52, 20)
+    $g.DrawLine($white, 40, 32, 48, 32)
+    $g.DrawLine($white, 37, 44, 52, 44)
 
     $g.Dispose()
     $bmp

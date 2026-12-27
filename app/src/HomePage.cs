@@ -106,7 +106,7 @@ namespace PSTools
             bool dismissed = Settings.StartedDismissed;
             if (!dismissed)
             {
-                steps.Add(new PmRow { Title = "1. Try the Power menu", Secondary = "Ctrl+K", Glyph = "\uE721", Tag = (System.Action)(() => main.OpenPalette()) });
+                steps.Add(new PmRow { Title = "1. Search every action", Secondary = "Ctrl+K", Glyph = "\uE721", Tag = (System.Action)(() => main.OpenPalette()) });
                 steps.Add(new PmRow { Title = "2. Save a command as an action", Secondary = "Run console", Glyph = "\uE74E", Tag = (System.Action)(() => ActionLauncher.OpenConsole(main, main.Folder, "")) });
                 if (!Shell.IsInstalled()) steps.Add(new PmRow { Title = "3. Add PS Tools to the Explorer menu", Secondary = "Settings", Glyph = "\uE713", Tag = (System.Action)(() => main.ShowPage(MainForm.PageSettings)) });
             }

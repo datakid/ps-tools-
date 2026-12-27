@@ -132,7 +132,7 @@ namespace PSTools
             var split = new SplitContainer { Dock = DockStyle.Fill, FixedPanel = FixedPanel.Panel1 };
             Load += (s, e) => { try { split.SplitterDistance = UI.S(440); } catch { } };
             lv.Dock = DockStyle.Fill; lv.View = View.Details; lv.FullRowSelect = true; lv.HideSelection = false; lv.MultiSelect = false; lv.BorderStyle = BorderStyle.None;
-            lv.Columns.Add("Command", 290); lv.Columns.Add("Risk", 80); lv.Columns.Add("", 50);
+            lv.Columns.Add("Command", 290); lv.Columns.Add("Risk", 100); lv.Columns.Add("", 50);
             FList.Attach(lv, 30, null);
             lv.Resize += (s, e) => { if (lv.Columns.Count == 3) { lv.Columns[1].Width = UI.S(80); lv.Columns[2].Width = UI.S(50); lv.Columns[0].Width = Math.Max(UI.S(120), lv.ClientSize.Width - lv.Columns[1].Width - lv.Columns[2].Width); UI.HideHScroll(lv); } };
             lv.SelectedIndexChanged += (s, e) => Show_();
