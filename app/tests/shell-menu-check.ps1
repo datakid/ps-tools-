@@ -34,6 +34,54 @@ public static class ShellMenu
         [PreserveSig] int HandleMenuMsg2(uint msg, IntPtr w, IntPtr l, IntPtr result);
     }
 
+    [ComImport, Guid("DFD3B6B5-C10C-4BE9-85F6-A66969F402F6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IExplorerBrowser
+    {
+        void Initialize(IntPtr parent, ref RECT rect, ref FOLDERSETTINGS settings);
+        void Destroy();
+        void SetRect(IntPtr defer, RECT rect);
+        void SetPropertyBag([MarshalAs(UnmanagedType.LPWStr)] string bag);
+        void SetEmptyText([MarshalAs(UnmanagedType.LPWStr)] string text);
+        void SetFolderSettings(ref FOLDERSETTINGS settings);
+        void Advise(IntPtr events, out uint cookie);
+        void Unadvise(uint cookie);
+        void SetOptions(uint options);
+        void GetOptions(out uint options);
+        void BrowseToIDList(IntPtr pidl, uint flags);
+        void BrowseToObject(IntPtr unknown, uint flags);
+        void FillFromObject(IntPtr unknown, uint flags);
+        void RemoveAll();
+        void GetCurrentView(ref Guid riid, out IntPtr view);
+    }
+
+    [ComImport, Guid("000214E3-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IShellView
+    {
+        void GetWindow(out IntPtr hwnd);
+        void ContextSensitiveHelp(bool enter);
+        [PreserveSig] int TranslateAccelerator(IntPtr msg);
+        void EnableModeless(bool enable);
+        void UIActivate(uint state);
+        void Refresh();
+        void CreateViewWindow(IntPtr previous, IntPtr settings, IntPtr browser, IntPtr rect, out IntPtr hwnd);
+        void DestroyViewWindow();
+        void GetCurrentInfo(IntPtr settings);
+        void AddPropertySheetPages(uint reserved, IntPtr add, IntPtr lparam);
+        void SaveViewState();
+        void SelectItem(IntPtr pidl, uint flags);
+        void GetItemObject(uint item, ref Guid riid, out IntPtr ppv);
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct RECT { public int left, top, right, bottom; }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct FOLDERSETTINGS { public uint mode, flags; }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    static extern IntPtr CreateWindowEx(int ex, string cls, string name, int style, int x, int y, int w, int h, IntPtr parent, IntPtr menu, IntPtr instance, IntPtr param);
+    [DllImport("user32.dll")] static extern bool DestroyWindow(IntPtr hwnd);
+
     [StructLayout(LayoutKind.Sequential)]
     struct MENUITEMINFO
     {
@@ -81,21 +129,41 @@ public static class ShellMenu
     {
         IntPtr full; uint attr;
         SHParseDisplayName(path, IntPtr.Zero, out full, 0, out attr);
-        IShellFolder desktop;
-        SHGetDesktopFolder(out desktop);
-        Guid fid = FolderId;
+        IntPtr window = CreateWindowEx(0, "Static", "host", 0x00CF0000, 0, 0, 800, 600, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+        var browser = (IExplorerBrowser)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("71F96385-DDD6-48D3-A0C1-AE06E8B055FB")));
+        var rect = new RECT { right = 780, bottom = 560 };
+        var settings = new FOLDERSETTINGS { mode = 1 };
+        browser.Initialize(window, ref rect, ref settings);
+        browser.BrowseToIDList(full, 0);
+        Guid viewId = new Guid("000214E3-0000-0000-C000-000000000046");
         IntPtr raw;
-        desktop.BindToObject(full, IntPtr.Zero, ref fid, out raw);
-        var folder = (IShellFolder)Marshal.GetObjectForIUnknown(raw);
+        browser.GetCurrentView(ref viewId, out raw);
+        var view = (IShellView)Marshal.GetObjectForIUnknown(raw);
         Guid mid = MenuId;
         IntPtr menu;
-        folder.CreateViewObject(IntPtr.Zero, ref mid, out menu);
-        return Read(menu);
+        view.GetItemObject(0, ref mid, out menu);
+        Site = view;
+        var lines = Read(menu);
+        Site = null;
+        browser.Destroy();
+        DestroyWindow(window);
+        return lines;
     }
+
+    [ComImport, Guid("FC4801A3-2BA9-11CF-A229-00AA003D7352"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+    interface IObjectWithSite
+    {
+        void SetSite([MarshalAs(UnmanagedType.IUnknown)] object site);
+        void GetSite(ref Guid riid, out IntPtr site);
+    }
+
+    static object Site;
 
     static string[] Read(IntPtr unknown)
     {
         var cm = (IContextMenu3)Marshal.GetObjectForIUnknown(unknown);
+        var withSite = cm as IObjectWithSite;
+        if (withSite != null && Site != null) withSite.SetSite(Site);
         IntPtr menu = CreatePopupMenu();
         var lines = new List<string>();
         cm.QueryContextMenu(menu, 0, 1, 0x7FFF, 0);
