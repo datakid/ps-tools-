@@ -100,6 +100,7 @@ namespace PSTools
                 rec.Add(new PmRow { Title = e.Command.Replace("\r", " ").Replace("\n", " "), Tag = e, Secondary = "Run console", Glyph = "\uE756" });
             recent.MaxRows = 8;
             recent.SetRows(rec);
+            recent.Visible = rec.Count > 0;
 
             var steps = new List<PmRow>();
             bool dismissed = Settings.StartedDismissed;
