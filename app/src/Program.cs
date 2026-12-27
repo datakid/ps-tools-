@@ -112,21 +112,21 @@ namespace PSTools
                 Action a = spec.Legacy;
                 if (a == null)
                 {
-                    string[] scriptPaths = spec.Multi == MultiMode.Single ? new[] { path } : Collector.Gather(spec.Id, path);
+                    string[] scriptPaths = spec.Multi == MultiMode.Single ? new[] { path } : Collector.Gather(spec.Id, path, 150, true);
                     if (scriptPaths == null) return 0;
-                    Executor.Run(spec, scriptPaths);
+                    using (Collector.Busy()) Executor.Run(spec, scriptPaths);
                     return 0;
                 }
-                string[] paths = a.Multi ? Collector.Gather(a.Id, path) : new[] { path };
+                string[] paths = a.Multi ? Collector.Gather(a.Id, path, 150, true) : new[] { path };
                 if (paths == null) return 0;
-                Runner.Execute(a, paths, null);
+                using (Collector.Busy()) Runner.Execute(a, paths, null);
                 return 0;
             }
 
             if (Quiet) { Msg("Nothing to do. Use an action id and a path, or --install, --uninstall, --status, --repair, --selftest, --dump-snippets."); return 1; }
 
             if (!Settings.Configured) new FirstRunForm().ShowDialog();
-            else if (Shell.HealIfMoved()) StartupNote = "The Explorer menu pointed at an old location and was re-created for this one.";
+            else if (Shell.RefreshIfStale()) StartupNote = "The Explorer menu was updated.";
 
             Application.Run(new MainForm(args.Length == 1 ? Clean(args[0]) : null));
             return 0;

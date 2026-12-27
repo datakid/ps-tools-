@@ -1,6 +1,6 @@
 # PS Tools
 
-A small native Windows tool for the folder you are looking at. Right-click, open the PS Tools menu, type two or three letters, press Enter. It also has a console that runs PowerShell, PowerShell 7 or cmd with history and a safety check, a cheat sheet of 400 PowerShell commands written as tasks, and a folder of your own scripts that become menu items.
+A small native Windows tool for the folder you are looking at. Right-click and pick from a native PS Tools menu that shows only what fits what you clicked. It also has a console that runs PowerShell, PowerShell 7 or cmd with history and a safety check, a cheat sheet of 400 PowerShell commands written as tasks, and a folder of your own scripts that become menu items.
 
 One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already has). No installer, no background process, no administrator rights for the app itself.
 
@@ -12,9 +12,7 @@ One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already ha
 
 ![Home](docs/img/home.png)
 
-**Power menu.** Right-click in Explorer, open PS Tools, type a few letters, press Enter. Digits 1 to 9 pick a row, `?` shows details, Ctrl+D stars an action, Shift shows rare or risky ones. Inside the app, Ctrl+K opens the same menu.
-
-![Power menu](docs/img/power-menu.png)
+**Right-click menu.** Real Explorer submenus, no popup and nothing to start until you click an entry. Images get an Image menu, zips get Extract, text files get contents and line endings, programs and downloads get Unblock. Drives never offer zip or paste. Entries that need git, VS Code, Node, Python or FFmpeg appear only when the tool is installed. Starred actions move to the top, hidden actions disappear, and your recipes and script actions get their own submenus. Inside the app, Ctrl+K searches every action.
 
 **Actions.** The whole tree with search and a details card: what the action does, where its result goes, what it changes, and the PowerShell behind it. Run it, star it, copy the command, open it in the Run console, duplicate it as your own, or hide it.
 
@@ -36,7 +34,8 @@ One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already ha
 
 - It runs on Windows only. It uses WinForms, the registry and Explorer.
 - It has no installer and no background process. The app itself needs no administrator rights. Administrator actions show the exact script first and need UAC.
-- The Explorer menu is a fixed tree plus your favorites. Suggestions for the current folder show on the Home page and in the Power menu, not in the Explorer menu.
+- The Explorer menu filters by what you clicked (file type, folder, empty space, drive, number of items) and by installed tools. Native menus cannot look inside a folder, so Git entries also show in folders that are not repositories.
+- After installing a new tool such as git, open PS Tools once to refresh the menu.
 - Undo covers actions that change files: moves, renames, new folders, pasted and downloaded files, zips, extractions, converted images, links, timestamps, attributes and text rewrites. The history keeps the last 10 operations and at most 1 GB of backups. Scripts you run from the Run console or your own actions folder are not covered by Undo.
 - Deletions use the Recycle Bin, except force delete and build-folder delete, which say so.
 - Recipes can only chain actions that finish without opening a window or asking a question. Result lists, clipboard-paste actions, administrator actions and the System module are not offered as steps.

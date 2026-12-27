@@ -141,7 +141,7 @@ namespace PSTools
             var rows = specs.Select(s => ActionLauncher.RowFor(s, true, "")).ToList();
             favList.SetRows(rows, rows.Count > 0 ? 0 : -1);
             int shown = Math.Min(rows.Count, Shell.MaxFavoritesPerContext);
-            favCount.Text = rows.Count == 0 ? "No favorites yet. Press Ctrl+D on any action to add it." : "Favorites in menu: " + shown + " of " + Shell.MaxFavoritesPerContext + (rows.Count > shown ? "  (" + (rows.Count - shown) + " more are kept but not shown)" : "");
+            favCount.Text = rows.Count == 0 ? "No favorites yet. Press Ctrl+D on an action to move it to the top of the menu." : "Favorites in menu: " + shown + " of " + Shell.MaxFavoritesPerContext + (rows.Count > shown ? "  (" + (rows.Count - shown) + " more are kept but not shown)" : "");
             folderPath.Text = Path.Combine(Journal.Dir, "actions");
             var cat = ActionCatalog.Current;
             var probs = cat.UserProblems.ToList();
@@ -205,12 +205,7 @@ namespace PSTools
             try
             {
                 ContextKind kind = previewSeg.SelectedIndex == 1 ? ContextKind.Background : previewSeg.SelectedIndex == 2 ? ContextKind.File : ContextKind.Folder;
-                var paths = kind == ContextKind.Background ? new string[0] : kind == ContextKind.File ? new[] { Path.Combine(Environment.CurrentDirectory, "example.txt") } : new[] { Environment.CurrentDirectory };
-                var q = PowerMenuLauncher.QueryFor(kind, paths);
-                q.Shift = false;
-                if (kind == ContextKind.Background) q.BackgroundFolder = main.Folder;
-                var tree = MenuTree.Build(q);
-                preview.Text = MenuTree.Dump(tree);
+                preview.Text = MenuLayout.Describe(MenuLayout.For(kind, Settings.Favorites, ActionCatalog.Current));
             }
             catch (Exception ex) { preview.Text = "The preview could not be built: " + ex.Message; }
         }

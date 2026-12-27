@@ -14,7 +14,7 @@ $dataDir = Join-Path ([IO.Path]::GetTempPath()) ('pstools-menu-' + [guid]::NewGu
 New-Item -ItemType Directory -Path $dataDir | Out-Null
 
 $jobs = @(
-    @{ Name = 'menu-dump.txt'; Args = @('--dump-menu', '--exe', '<EXE>') },
+    @{ Name = 'menu-dump.txt'; Args = @('--dump-menu', '--exe', '<EXE>', '--tools', 'git,code') },
     @{ Name = 'tree-folder.txt'; Args = @('--dump-tree', '--ctx', 'folder', '--paths', 'C:\x\src', '--dirs', 'C:\x\src', '--tools', 'git,code') },
     @{ Name = 'tree-background.txt'; Args = @('--dump-tree', '--ctx', 'background', '--tools', 'git,code') },
     @{ Name = 'tree-file-image.txt'; Args = @('--dump-tree', '--ctx', 'file', '--paths', 'C:\x\a.png', '--tools', 'git,code') },

@@ -33,6 +33,35 @@ namespace PSTools
             return false;
         }
 
+        static string TempDir { get { return Path.Combine(Journal.Dir, "tmp"); } }
+
+        static string BusyPath(int pid) { return Path.Combine(TempDir, "busy-" + pid); }
+
+        sealed class BusyMarker : IDisposable
+        {
+            readonly string file;
+
+            public BusyMarker()
+            {
+                try
+                {
+                    Directory.CreateDirectory(TempDir);
+                    file = BusyPath(System.Diagnostics.Process.GetCurrentProcess().Id);
+                    File.WriteAllText(file, "");
+                }
+                catch { file = null; }
+            }
+
+            public void Dispose()
+            {
+                if (file == null) return;
+                try { File.Delete(file); Directory.Delete(TempDir); }
+                catch { }
+            }
+        }
+
+        public static IDisposable Busy() { return new BusyMarker(); }
+
         static int RecentPeers(string exeName, int seconds)
         {
             int count = 0;
@@ -41,7 +70,7 @@ namespace PSTools
                 int me = System.Diagnostics.Process.GetCurrentProcess().Id;
                 foreach (var p in System.Diagnostics.Process.GetProcessesByName(exeName))
                 {
-                    try { if (p.Id != me && (DateTime.Now - p.StartTime).TotalSeconds < seconds && !p.HasExited && p.MainWindowHandle == IntPtr.Zero) count++; }
+                    try { if (p.Id != me && !File.Exists(BusyPath(p.Id)) && (DateTime.Now - p.StartTime).TotalSeconds < seconds && !p.HasExited && p.MainWindowHandle == IntPtr.Zero) count++; }
                     catch { }
                     finally { p.Dispose(); }
                 }
@@ -52,7 +81,7 @@ namespace PSTools
 
         public static string[] Gather(string id, string path, int waitMs = 320, bool settle = false, int maxMs = 10000)
         {
-            string dir = Path.Combine(Journal.Dir, "tmp");
+            string dir = TempDir;
             Directory.CreateDirectory(dir);
             string mine = Path.Combine(dir, "p-" + id + "-" + Guid.NewGuid().ToString("N") + ".txt");
             File.WriteAllText(mine, path, Encoding.UTF8);

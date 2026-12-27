@@ -214,6 +214,14 @@ namespace PSTools
             return list;
         }
 
+        public static List<string> SeededFavorites()
+        {
+            var d = new SettingsData();
+            d.Enabled = DefaultEnabled();
+            FillDefaultPins(d);
+            return FavoritesFromPins(d).Where(x => !x.StartsWith("recipe.")).ToList();
+        }
+
         public static bool MigrateToV4(SettingsData d)
         {
             if (d.Schema >= SchemaVersion) return false;
@@ -350,7 +358,7 @@ namespace PSTools
             data.Enabled = SettingsData.DefaultEnabled();
             SettingsData.FillDefaultPins(data);
             data.Version = SettingsData.CurrentVersion;
-            SettingsData.MigrateToV4(data);
+            data.Schema = SettingsData.SchemaVersion;
         }
 
         public static SettingsData Snapshot()
@@ -416,6 +424,11 @@ namespace PSTools
                 {
                     BackupV3();
                     SettingsData.MigrateToV4(data);
+                    try { Save(); } catch { }
+                }
+                if (data.Favorites.Count > 0 && data.Favorites.SequenceEqual(SettingsData.SeededFavorites()))
+                {
+                    data.Favorites.Clear();
                     try { Save(); } catch { }
                 }
             }
