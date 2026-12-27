@@ -204,13 +204,13 @@ HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\13git.copy.branch
   MUIVerb = Branch name
   MultiSelectModel = Player
   CommandFlags = 0x20
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\13git.copy.branch\command
   (default) = "<EXE>" git.copy.branch "%1"
 HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\14git.copy.remote
   MUIVerb = Remote URL
   MultiSelectModel = Player
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\shell\PSTools1Copy\shell\14git.copy.remote\command
   (default) = "<EXE>" git.copy.remote "%1"
 HKCU\Software\Classes\Directory\shell\PSTools2More
@@ -302,13 +302,13 @@ HKCU\Software\Classes\Directory\shell\PSTools2More\shell\13git.status.repos
   MUIVerb = Git status of all repos below
   MultiSelectModel = Player
   CommandFlags = 0x20
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\shell\PSTools2More\shell\13git.status.repos\command
   (default) = "<EXE>" git.status.repos "%1"
 HKCU\Software\Classes\Directory\shell\PSTools2More\shell\14git.pull.repos
   MUIVerb = Pull all repos below
   MultiSelectModel = Player
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\shell\PSTools2More\shell\14git.pull.repos\command
   (default) = "<EXE>" git.pull.repos "%1"
 HKCU\Software\Classes\Directory\shell\PSTools2More\shell\15dev.serve
@@ -521,13 +521,13 @@ HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\13git.copy.b
   MUIVerb = Branch name
   MultiSelectModel = Player
   CommandFlags = 0x20
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\13git.copy.branch\command
   (default) = "<EXE>" git.copy.branch "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\14git.copy.remote
   MUIVerb = Remote URL
   MultiSelectModel = Player
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\Background\shell\PSTools1Copy\shell\14git.copy.remote\command
   (default) = "<EXE>" git.copy.remote "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools2More
@@ -619,13 +619,13 @@ HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\13git.status
   MUIVerb = Git status of all repos below
   MultiSelectModel = Player
   CommandFlags = 0x20
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\13git.status.repos\command
   (default) = "<EXE>" git.status.repos "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\14git.pull.repos
   MUIVerb = Pull all repos below
   MultiSelectModel = Player
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\14git.pull.repos\command
   (default) = "<EXE>" git.pull.repos "%V"
 HKCU\Software\Classes\Directory\Background\shell\PSTools2More\shell\15dev.serve
@@ -777,7 +777,7 @@ HKCU\Software\Classes\*\shell\PSTools\shell\03open.ps\command
 HKCU\Software\Classes\*\shell\PSTools\shell\04git.copy.branch
   MUIVerb = Branch name
   MultiSelectModel = Player
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\*\shell\PSTools\shell\04git.copy.branch\command
   (default) = "<EXE>" git.copy.branch "%1"
 HKCU\Software\Classes\*\shell\PSTools\shell\05copy.names.selected
@@ -981,13 +981,13 @@ HKCU\Software\Classes\*\shell\PSTools1Copy\shell\15git.copy.permalink
   MUIVerb = Permalink to this file
   MultiSelectModel = Player
   CommandFlags = 0x20
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\*\shell\PSTools1Copy\shell\15git.copy.permalink\command
   (default) = "<EXE>" git.copy.permalink "%1"
 HKCU\Software\Classes\*\shell\PSTools1Copy\shell\16git.copy.branch
   MUIVerb = Branch name
   MultiSelectModel = Player
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\*\shell\PSTools1Copy\shell\16git.copy.branch\command
   (default) = "<EXE>" git.copy.branch "%1"
 HKCU\Software\Classes\*\shell\PSTools2More
@@ -1088,13 +1088,13 @@ HKCU\Software\Classes\*\shell\PSTools2More\shell\14git.log.file
   MUIVerb = History of this file
   MultiSelectModel = Player
   CommandFlags = 0x20
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\*\shell\PSTools2More\shell\14git.log.file\command
   (default) = "<EXE>" git.log.file "%1"
 HKCU\Software\Classes\*\shell\PSTools2More\shell\15git.blame.file
   MUIVerb = Who changed this file?
   MultiSelectModel = Player
   AppliesTo = NOT (System.FileExtension:=".png" OR System.FileExtension:=".jpg" OR System.FileExtension:=".jpeg" OR System.FileExtension:=".bmp" OR System.FileExtension:=".gif" OR System.FileExtension:=".tif" OR System.FileExtension:=".tiff" OR System.FileExtension:=".webp" OR System.FileExtension:=".ico" OR System.FileExtension:=".zip" OR System.FileExtension:=".7z" OR System.FileExtension:=".rar" OR System.FileExtension:=".gz" OR System.FileExtension:=".tgz" OR System.FileExtension:=".tar" OR System.FileExtension:=".exe" OR System.FileExtension:=".dll" OR System.FileExtension:=".msi" OR System.FileExtension:=".iso" OR System.FileExtension:=".mp3" OR System.FileExtension:=".mp4" OR System.FileExtension:=".mkv" OR System.FileExtension:=".mov" OR System.FileExtension:=".avi" OR System.FileExtension:=".webm" OR System.FileExtension:=".wmv" OR System.FileExtension:=".flv" OR System.FileExtension:=".m4v" OR System.FileExtension:=".wav" OR System.FileExtension:=".flac" OR System.FileExtension:=".pdf" OR System.FileExtension:=".docx" OR System.FileExtension:=".xlsx" OR System.FileExtension:=".pptx" OR System.FileExtension:=".doc" OR System.FileExtension:=".xls" OR System.FileExtension:=".ppt" OR System.FileExtension:=".bin" OR System.FileExtension:=".sys")
-  Icon = <DATA>\icons\v1-bE8F1.ico
+  Icon = <DATA>\icons\v1-bF003.ico
 HKCU\Software\Classes\*\shell\PSTools2More\shell\15git.blame.file\command
   (default) = "<EXE>" git.blame.file "%1"

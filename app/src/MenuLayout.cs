@@ -66,6 +66,8 @@ namespace PSTools
 
         public static readonly string[] Suffixes = { Main, CopyMenu, MoreMenu, MineMenu };
 
+        static readonly HashSet<string> ShiftOnly = new HashSet<string> { "fix.force-delete", "fix.take-ownership" };
+
         static readonly string[] Images = { "png", "jpg", "jpeg", "bmp", "gif", "tif", "tiff" };
         static readonly string[] Binary = Split("png jpg jpeg bmp gif tif tiff webp ico zip 7z rar gz tgz tar exe dll msi iso mp3 mp4 mkv mov avi webm wmv flv m4v wav flac pdf docx xlsx pptx doc xls ppt bin sys");
         static readonly string[] Downloaded = Split("exe msi dll ps1 psm1 psd1 bat cmd vbs js zip 7z rar docx xlsx xlsm pptx pdf chm iso");
@@ -111,7 +113,7 @@ namespace PSTools
 
         static ShellItem Leaf(ActionSpec s, ContextKind ctx)
         {
-            var i = new ShellItem { Key = s.Id, Title = string.IsNullOrEmpty(s.Title) ? s.Id : s.Title, Spec = s, Extended = s.Extended, Shield = s.Admin };
+            var i = new ShellItem { Key = s.Id, Title = string.IsNullOrEmpty(s.Title) ? s.Id : s.Title, Spec = s, Extended = s.Extended || ShiftOnly.Contains(s.Id), Shield = s.Admin };
             Filter(s, ctx, out i.AppliesTo, out i.Only);
             return i;
         }

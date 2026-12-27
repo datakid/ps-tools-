@@ -331,6 +331,7 @@ try {
     Check 'program offers Unblock' (Has $bin 'Unblock selected files')
     Check 'two files keep the menu' (Has $two 'SHA-256')
     Check 'folder has the daily entries' ((Has $dir 'Open in PS Tools') -and (Has $dir 'Paste image as PNG') -and (Has $dir 'Tree (ASCII)'))
+    Check 'destructive entries need Shift' (-not (Has $dir 'Force delete') -and -not (Has $txt 'Take ownership'))
     Check 'background has Undo last' (Has $back 'Undo last action')
     Check 'drive offers no zip or paste' ((@($drive).Count -gt 0) -and -not (@($drive) -match 'Zip|Paste'))
 

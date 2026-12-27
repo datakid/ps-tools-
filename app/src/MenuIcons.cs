@@ -26,7 +26,7 @@ namespace PSTools
             "open.vscode E943", "open.notepad E70F", "open.admin E7EF", "open. E756",
             "system.undo-last E7A7", "system. E81C", "rename. E8AC", "organize. E8CB",
             "fix.unblock E785", "fix.touch E787", "fix.attr E713", "fix.eol E8D2", "fix.bom E8D2", "fix.force-delete !E74D", "fix.take-ownership EA18", "fix. E90F",
-            "clean. !E74D", "dev.clean !E74D", "dev. E943", "compare. E8AB", "links. E71B", "git. E8F1"
+            "clean. !E74D", "dev.clean !E74D", "dev. E943", "compare. E8AB", "links. E71B", "git. F003"
         };
 
         public static readonly Dictionary<string, string> MenuGlyphs = new Dictionary<string, string>
