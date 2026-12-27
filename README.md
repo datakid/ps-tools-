@@ -1,132 +1,54 @@
-# PS Tools
+# Pillbug · Pharmacy Inventory
 
-A small native Windows tool for the folder you are looking at. Right-click, open the PS Tools menu, type two or three letters, press Enter. It also has a console that runs PowerShell, PowerShell 7 or cmd with history and a safety check, a cheat sheet of 400 PowerShell commands written as tasks, and a folder of your own scripts that become menu items.
+A local-first pharmacy inventory demo built with vanilla HTML, CSS and JavaScript. It has no framework and no backend.
 
-One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already has). No installer, no background process, no administrator rights for the app itself.
+## Features
+- **Overview**: products, stock value at cost, 30-day revenue and margin, value at risk of expiring, a 14-day dispensing chart, items to reorder, items expiring soon, and recent activity
+- **Inventory**: search by name, generic name, SKU or lot. Filter by category and by status (low / out / expiring). Sort by any column. Export to CSV. Click a product to open a detail drawer that shows its batches and history, with edit, delete, receive, adjust and dispose actions
+- **Receive**: stock is stored in batches (lot, expiry, quantity, cost, supplier, reference). The same lot and expiry received again is merged using a weighted average cost. Expired lots are rejected. The sell price can be updated
+- **Dispense**: build an order with several products. Stock is always taken from the batch that expires first (FEFO). Expired stock is never dispensed. Quantities are checked against what is available
+- **Ledger**: a full audit trail of stock received, dispensed, returned, adjusted and disposed. Filter by type, search text and date range. Shows summary totals. A dispensed item can be returned to stock. Export to CSV
+- **Expiry**: tabs for Expired, ≤30 days, the warning window and All. Dispose one batch or dispose all expired batches in bulk. The sidebar shows a badge count
+- **Settings**: Light, Dark or System theme; currency; expiry warning window; JSON backup export; import by drag-and-drop (merge or replace); reload sample data; erase all data
 
-**Download:** https://github.com/datakid/ps-tools-/releases
+## Faster data entry (js/fields.js)
+- Every dropdown is themed and keyboard-driven: one floating menu layer serves selects, suggestion fields (category, supplier), the product search and the calendar. Menus flip above when there is no room below, stay inside drawers and dialogs instead of being clipped, and close on scroll-away, route change or Escape. Selects support arrows, Home/End, type-ahead, Enter and Space; a hidden native select keeps forms and change handlers unchanged
+- Custom date fields with a calendar that matches the app theme. You can also type dates directly: `t`, `y`, `+2y`, `-3d`, `+6m`, `12/27` (end of that month for expiry dates), `dec 27`, `311227`, `2027-05-03`. A hint under the field shows how your text was read
+- Quick-pick chips: +6 mo, +1 yr, +2 yr, +3 yr for expiry; Today and Yesterday for the received date
+- Product field that searches as you type (name, generic name or SKU). Use the arrow keys and Enter, scan a SKU, or pick "Create …"
+- Pressing Enter moves to the next field on the Receive form. Pressing Enter in the Dispense search adds the top match to the order
+- Ledger date presets: Today, 7d, 30d, 90d, All
 
-## The 30-second tour
+## Import / export (js/importer.js, SheetJS loaded only when needed from js/vendor)
+- Import CSV, TSV, XLSX, XLS or ODS files. If a file has several sheets, you choose one. The header row is detected automatically, and columns are matched to fields automatically (you can change the matches). A preview and a summary show what will be imported, and rows that can't be used are listed with the reason. You can choose whether existing products are updated or left alone. Excel date numbers and both European and US number formats are understood
+- Downloadable CSV import template
+- Export an Excel workbook with three sheets (Products, Batches, Ledger), a JSON backup, CSV files, and a purchase list of items to reorder
 
-**Home.** Pick the working folder (type it, Browse, or drop a folder on the window). Home shows what fits that folder, your favorites, what you ran recently, and a short get-started list.
+## Printing & purchase orders (js/print.js)
+- Receipts: 80 mm thermal format with pharmacy header, lot numbers, returns and a barcode of the reference. You can print one right after dispensing or from the Ledger
+- Labels: A4 3×8 sheet, Letter 3×10 sheet, or 50×25 mm and 38×25 mm roll labels. Each shows name, strength, generic name, lot, expiry, optional price and an optional barcode (SKU, or lot if there is no SKU). Print them from a batch, a receipt in the Ledger, or the recent receipts list
+- Purchase orders: "From reorder list" creates draft orders for low products, one per last supplier, and skips products already on an open order. Drafts can be edited (lines, quantities, costs, supplier, expected date, note). An order goes from draft to sent to part received or received, or can be cancelled. Printing gives an A4 purchase order. When a delivery arrives you enter lot and expiry per line and the stock is added to inventory
+- Pharmacy details (name, phone, address, receipt footer) are set in Settings
 
-![Home](docs/img/home.png)
+## Routes
+`#/dashboard`, `#/inventory`, `#/receive`, `#/dispense`, `#/orders`, `#/history`, `#/expiry`, `#/settings`
 
-**Power menu.** Right-click in Explorer, open PS Tools, type a few letters, press Enter. Digits 1 to 9 pick a row, `?` shows details, Ctrl+D stars an action, Shift shows rare or risky ones. Inside the app, Ctrl+K opens the same menu.
+## Data
+Everything is stored in `localStorage` under the key `pillbug.v1` as `{version, drugs[], batches[], tx[], settings}`.
+- drug: id, name, generic, strength, form, category, sku, unit, price, reorder, notes
+- batch: id, drugId, lot, expiry, qty, cost, supplier, received
+- tx: id, type (in/out/return/adjust/dispose), date, drugId, drugName, batchId, lot, qty, unitCost, unitPrice, ref, note, reversed
 
-![Power menu](docs/img/power-menu.png)
+## Stocktake (v3)
+- Stocktake lists every live batch with a counted-quantity box. Blind count hides expected quantities. Leave a box empty to skip a batch; Enter moves to the next box. Review shows the differences and their net value at cost; applying writes one adjustment per differing batch to the ledger (reference Stocktake) so the integrity check keeps reconciling. Invalid counts block applying, and counts outside the chosen category are ignored. Typed counts are kept as a draft in the browser, separate from your data, so a reload does not lose them; applying or clearing removes the draft
 
-**Actions.** The whole tree with search and a details card: what the action does, where its result goes, what it changes, and the PowerShell behind it. Run it, star it, copy the command, open it in the Run console, duplicate it as your own, or hide it.
+## Demand-based reordering (v3)
+- Suggested order quantity is recent daily sales (last 30 days, returns excluded) times the order cover in Settings, minus sellable stock, never below the reorder level. Products with no recent sales fall back to twice the reorder level minus stock
+- The Expiry view shows how many units of each batch are likely to stay unsold before expiry, assuming earlier-expiring batches sell first. It is shown for batches inside the expiry warning window
 
-![Actions](docs/img/actions.png)
-
-**Run console.** Type any command. Output streams in, Stop ends the whole process tree, Ctrl+R searches history, commands that change files are flagged before they run, and Save as action turns a command into a menu item with the folder filled in for you.
-
-![Run console](docs/img/run-console.png)
-
-**Cheat sheet.** 399 entries in 25 categories, plus tables that translate cmd and bash commands to PowerShell. Search by what you want to do or by the command you already know: typing `grep` finds Select-String. Try here opens the example in the Run console and never runs it for you.
-
-![Cheat sheet](docs/img/cheatsheet.png)
-
-**Settings.** Theme, the Explorer menu (install, remove, favorites with order, a preview of what Explorer will show), your actions folder with its problems list, Run console options, data and privacy, About.
-
-![Settings](docs/img/settings.png)
-
-## What it does not do
-
-- It runs on Windows only. It uses WinForms, the registry and Explorer.
-- It has no installer and no background process. The app itself needs no administrator rights. Administrator actions show the exact script first and need UAC.
-- The Explorer menu is a fixed tree plus your favorites. Suggestions for the current folder show on the Home page and in the Power menu, not in the Explorer menu.
-- Undo covers actions that change files: moves, renames, new folders, pasted and downloaded files, zips, extractions, converted images, links, timestamps, attributes and text rewrites. The history keeps the last 10 operations and at most 1 GB of backups. Scripts you run from the Run console or your own actions folder are not covered by Undo.
-- Deletions use the Recycle Bin, except force delete and build-folder delete, which say so.
-- Recipes can only chain actions that finish without opening a window or asking a question. Result lists, clipboard-paste actions, administrator actions and the System module are not offered as steps.
-- Saving recipes fails if the exe sits in a protected folder such as Program Files. Move it somewhere you can write to.
-
-## Privacy
-
-The app's own code makes one kind of network request: the download-link action, which fetches the address you copied. The local server action serves a folder on localhost only. The app reads your theme and accent colour from the registry. Commands you run yourself in the Run console, and the cheat sheet entries you choose to try, do whatever those commands do. The registry keys and folders the app writes are listed under Footprint and clean uninstall.
-
-## Built with
-
-- C# 5 and WinForms on the .NET Framework 4 that Windows already has. `app\build.cmd` compiles it with the `csc.exe` from that framework. No SDK is needed.
-- References only framework assemblies: System, System.Core, System.Drawing, System.Windows.Forms, Microsoft.VisualBasic, System.Web.Extensions, System.IO.Compression and System.IO.Compression.FileSystem. No NuGet packages.
-- Everything is drawn in code. No images or fonts ship with it, and the only runtime files are `actions.json`, `cheatsheet.json` and `commands.json`.
-
-## Install
-
-Download the zip from the releases page, unzip all of it into one folder and run `PSTools.exe`. `actions.json`, `cheatsheet.json` and `commands.json` must stay next to the exe. The first run shows one screen with two choices: add PS Tools to the Explorer menu, and (Windows 11) switch to the classic right-click menu so entries show without "Show more options". Check the download against `SHA256.txt`.
-
-The exe is not code-signed, so SmartScreen may warn the first time.
-
-## Build (Windows, no SDK)
-```
-cd app
-build.cmd          -> app\out\PSTools.exe, actions.json, cheatsheet.json, commands.json
-```
-Uses `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`. The source is C# 5 only: no string interpolation, no `?.`, no expression-bodied members. CI checks this by building with the real compiler.
-
-## Your own actions
-Drop a `.ps1`, `.cmd` or `.bat` file into `%LOCALAPPDATA%\PSTools\actions\` (Settings, Actions folder, Open folder). The folder structure is the menu path. A comment header sets the title, where it shows, what it outputs and how risky it is:
-
-```powershell
-<#
-@title   Git branch name
-@menu    Copy/Git
-@when    folder, background
-@output  clipboard
-@risk    safe
-@requires git
-#>
-git -C {dir} rev-parse --abbrev-ref HEAD
-```
-
-`{dir}`, `{path}`, `{clip}`, `{input:Label}` and the other placeholders are quoted for you. See [docs/USER_ACTIONS.md](docs/USER_ACTIONS.md) for every key, every placeholder and ten copy-paste examples. A bad file is skipped and listed under Settings, Actions folder, Problems.
-
-## Safety
-Each action has a risk level. Safe ones run at once. Ones that change files ask once and, for the built-in file actions, can be undone (**Undo last** or **Undo history**). Destructive ones always ask and show the exact script; Undo does not cover scripts. The Run console classifies what you type the same way and asks before running anything that changes files (turn that off in Settings, Run console). Everything in `actions.json`, `cheatsheet.json` and the built-in scripts is parsed with Windows PowerShell 5.1 in CI, and every cheat sheet entry marked safe is executed there.
-
-## Command line
-```
-PSTools.exe                         open the window
-PSTools.exe open "<folder>"         open the window on a folder
-PSTools.exe run "<folder>"          open the Run console in a folder
-PSTools.exe cheatsheet "<folder>"   open the Cheat sheet (--query text to start a search)
-PSTools.exe menu "<path>"           the Power menu for an item (what the Explorer entry runs)
-PSTools.exe menu-bg "<folder>"      the Power menu for empty space in a folder
-PSTools.exe <action-id> "<path>"    run one action
-PSTools.exe --install | --uninstall | --repair | --status
-PSTools.exe --list-actions [--json]
-PSTools.exe --dump-menu | --dump-tree | --dump-snippets
-PSTools.exe --risk-classify-json <file>   classify commands as safe, modifies or destructive
-PSTools.exe --selftest              internal checks, exit code 0 when all pass
-```
-
-## Footprint and clean uninstall
-Writes only:
-- `HKCU\Software\Classes\Directory\shell\PSTools`, `...\Directory\Background\shell\PSTools`, `...\Drive\shell\PSTools`, `...\*\shell\PSTools`
-- `%LOCALAPPDATA%\PSTools\` (settings, run history, undo data, your actions folder, temporary files)
-- only if you use them: the Explorer hidden-files and extensions values and the classic-menu key, tracked in `changes.txt` and restored by Full uninstall
-
-Settings, Remove Explorer menu removes only the menu. Full uninstall (or `--uninstall`) also removes the data folder and restores the Windows settings PS Tools changed. `PSTools.exe` itself stays until you delete it. If you move the exe, starting it from the new place repairs the menu entries, or run `--repair`. `app\tools\footprint-check.ps1` proves this on a machine: it snapshots, installs, runs an action, uninstalls and fails if anything differs.
-
-## Coming from v3
-First start migrates your settings and keeps a backup next to them. Your pinned items become favorites, recipes and undo history are untouched, and every v3 action id still works on the command line. The old presets and the separate menu preview window are gone; Settings shows a preview of the menu instead.
-
-## Testing
-CI (`.github/workflows/ci.yml`) builds with the real compiler on `windows-latest` and runs: the self-test, the action tests with golden files and undo checks, a parse of every command with Windows PowerShell 5.1, the cheat sheet check, a check that the example actions load, the footprint check, UI Automation scenarios (including a keyboard-only tour) and light and dark screenshots at 100% and 150% with a pixel lint and a diff against `app/tests/ui/baseline`. The UI gallery for each pull request is posted as a comment.
-
-## Project layout
-```
-app/src/            the program (Program.cs entry, MainWindow.cs, HomePage.cs, ActionsPage.cs, SettingsPage.cs,
-                    PowerMenu.cs, RunForm.cs, CheatSheetForm.cs, ActionCatalog.cs, Executor.cs, Shell.cs, Settings.cs ...)
-app/actions.json    actions that ship as data
-app/cheatsheet.json the cheat sheet
-app/commands.json   the command library
-app/tests/          check scripts and fixtures, UI scenarios and baselines
-app/tools/          footprint, layout and snippet checks
-docs/               USER_ACTIONS.md, examples, v4 planning documents and FINDINGS.md
-```
-
-## License
-
-MIT. See `LICENSE`.
+## Reliability (v2.5)
+- One commit boundary: every click action and form submit runs inside a guard. If it throws before saving, the in-memory state is restored to the last saved snapshot and nothing changes
+- A red banner appears if the browser refuses to save (storage full) and clears on the next successful save
+- Settings → Check integrity compares each batch's stock with the sum of its ledger entries and can record reconciling adjustments
+- Backup import validates products, batches, ledger entries and purchase orders, including references between them
+- Startup is deterministic: js/boot.js runs last, after every view and handler is registered
