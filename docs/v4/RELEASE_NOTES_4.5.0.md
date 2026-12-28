@@ -19,4 +19,5 @@
 ## Fixed
 - Show as table now asks before running a command that changes files, like Run does.
 - Editing a command while its confirmation is showing cancels that confirmation.
+- Preview now refuses commands that could switch preview off through default parameters.
 - Refine no longer offers columns from an earlier command after Show as table.

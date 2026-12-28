@@ -121,6 +121,12 @@ jobs:
         run: |
           app\tests\ci\run-logged.ps1 -Script app\tools\footprint-check.ps1 -Params @{ Exe = 'app\out\PSTools.exe' } -Log app\out\logs\footprint.txt
           exit $LASTEXITCODE
+      - name: Preview safety check
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: powershell
+        run: |
+          app\tests\preview-check.ps1 -Exe app\out\PSTools.exe
+          exit $LASTEXITCODE
       - name: Real Explorer menu check
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: powershell
