@@ -90,8 +90,9 @@ namespace PSTools
             try
             {
                 string script = RunEngine.BuildScript(r);
-                if (!string.IsNullOrEmpty(r.Dir) && System.IO.Directory.Exists(r.Dir))
-                    script = "[Environment]::CurrentDirectory = " + Placeholders.Quote(r.Dir, ActionShell.PowerShell) + "\n" + script;
+                string here = !string.IsNullOrEmpty(r.Dir) && System.IO.Directory.Exists(r.Dir) ? r.Dir : Environment.CurrentDirectory;
+                string quoted = Placeholders.Quote(here, ActionShell.PowerShell);
+                script = "[Environment]::CurrentDirectory = " + quoted + "\nSet-Location -LiteralPath " + quoted + "\n" + script;
                 p.StandardInput.WriteLine(Convert.ToBase64String(Encoding.UTF8.GetBytes(script)));
                 p.StandardInput.Close();
                 return p;
