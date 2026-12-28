@@ -125,7 +125,7 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: powershell
         run: |
-          app\tests\shell-menu-check.ps1 -Exe app\out\PSTools.exe
+          app\tests\shell-menu-check.ps1 -Exe app\out\PSTools.exe -Shots app\out\logs\menus
           exit $LASTEXITCODE
       - uses: actions/upload-artifact@v4
         if: always()

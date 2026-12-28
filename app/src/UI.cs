@@ -86,7 +86,7 @@ namespace PSTools
             Title = new Font(SemiFamily, 15f * s);
             Mono = new Font(Pick("Cascadia Mono", "Consolas"), 10f * s);
         }
-        public const string Version = "4.1.0";
+        public const string Version = "4.2.0";
 
         static string Pick(params string[] names)
         {
@@ -328,9 +328,10 @@ namespace PSTools
             };
             Walk(f);
             object seen;
-            if (scaleLayout && Scale > 1f && !scaledForms.TryGetValue(f, out seen))
+            bool done = scaledForms.TryGetValue(f, out seen);
+            if (!done) scaledForms.Add(f, new object());
+            if (scaleLayout && Scale > 1f && !done)
             {
-                scaledForms.Add(f, new object());
                 f.Scale(new SizeF(Scale, Scale));
                 ScaleColumns(f);
             }

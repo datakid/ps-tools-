@@ -37,7 +37,7 @@ namespace PSTools
             heading.Font = UI.Title;
             string[] lines =
             {
-                "Power menu. Right-click, open the PS Tools menu, type two or three letters and press Enter.",
+                "Right-click. PS Tools sits in Explorer's own menu and shows what fits the thing you clicked.",
                 "Run anything. A small console that shows output, keeps history and warns before it changes files.",
                 "Save commands as actions. Turn a command you ran into a menu entry, with the folder filled in for you."
             };

@@ -376,6 +376,7 @@ namespace PSTools
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
+            OnPaintBackground(e);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             var r = new RectangleF(0.5f, 0.5f, Width - 1f, Height - 1f);
             Color fill, stroke = Color.Transparent, fore = UI.Text;

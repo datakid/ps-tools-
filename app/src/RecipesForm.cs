@@ -13,7 +13,7 @@ namespace PSTools
         readonly ListView recipeList = new ListView();
         readonly TextBox name = new TextBox();
         readonly TextBox desc = new TextBox { Multiline = true };
-        readonly FToggle inMenu = new FCheck { Text = "Show in the right-click menu (Recipes submenu)", AutoSize = true };
+        readonly FToggle inMenu = new FCheck { Text = "Show in the right-click menu (under PS Tools: Mine)", AutoSize = true };
         readonly ListView steps = new ListView();
         readonly Label info = new Label { Dock = DockStyle.Bottom, Height = 78, ForeColor = UI.Muted };
         readonly Button addStep = Btn("Add steps...", 120), removeStep = Btn("Remove", 120), up = Btn("Move up", 120), down = Btn("Move down", 120);
@@ -57,7 +57,7 @@ namespace PSTools
 
             name.Dock = DockStyle.Top; name.Font = new Font("Segoe UI", 11f);
             name.TextChanged += (s, e) => { if (loading || Current == null) return; Current.Name = name.Text; recipeList.SelectedItems[0].Text = name.Text; MarkDirty(); };
-            desc.Dock = DockStyle.Top; desc.Height = 62; desc.ScrollBars = ScrollBars.Vertical;
+            desc.Dock = DockStyle.Top; desc.Height = 62; desc.ScrollBars = ScrollBars.None;
             desc.TextChanged += (s, e) => { if (loading || Current == null) return; Current.Desc = desc.Text; MarkDirty(); };
             inMenu.Dock = DockStyle.Top; inMenu.Height = 30; inMenu.Padding = new Padding(0, 6, 0, 0);
             inMenu.CheckedChanged += (s, e) => { if (loading || Current == null) return; Current.Menu = inMenu.Checked; MarkDirty(); };
@@ -149,7 +149,8 @@ namespace PSTools
             loading = true;
             var r = Current;
             bool has = r != null;
-            name.Enabled = desc.Enabled = inMenu.Enabled = steps.Enabled = has;
+            name.Enabled = inMenu.Enabled = has;
+            desc.ReadOnly = !has;
             name.Text = has ? r.Name : "";
             desc.Text = has ? r.Desc : "";
             inMenu.Checked = has && r.Menu;

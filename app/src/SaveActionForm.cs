@@ -323,7 +323,7 @@ namespace PSTools
                 ActionCatalog.Reset();
                 var spec = ActionCatalog.Current.Find(SavedId);
                 if (spec != null && favorite.Checked) { Settings.ToggleFavorite(spec.Id); Shell.RefreshIfInstalled(); }
-                Runner.Notify(this, "Saved. Right-click, PS Tools, Power menu: " + menu.Text.Trim().Replace("/", " > ") + " > " + title.Input.Text.Trim(), false);
+                Runner.Notify(this, "Saved. Right-click, PS Tools: Mine > " + title.Input.Text.Trim(), false);
                 DialogResult = DialogResult.OK;
                 Close();
             }

@@ -40,14 +40,14 @@ namespace PSTools
 
         static readonly Menu[] FileMenus =
         {
-            M(Main, "PS Tools", "copy.names.selected copy.path.quoted archive.zip-smart archive.extract archive.extract-tar | image.png image.jpg image.resize-1600 image.resize-800 image.strip media.compress-video media.to-mp3 media.gif fix.unblock open.notepad open.vscode | new.group-selected inspect.locking fix.force-delete fix.take-ownership"),
+            M(Main, "PS Tools", "copy.names.selected copy.path.quoted archive.zip-smart archive.extract archive.extract-tar | image.png image.jpg image.resize-1600 image.resize-800 image.strip media.compress-video media.to-mp3 media.gif fix.unblock open.notepad open.vscode | new.group-selected inspect.locking"),
             M(CopyMenu, "PS Tools: Copy", "copy.path copy.path.fwd copy.path.parent copy.path.wsl copy.path.uri copy.names.stem copy.size | copy.hash.sha256 copy.hash.verify copy.contents copy.contents.fenced copy.file.clipboard copy.datauri copy.image.clipboard image.dimensions | git.copy.permalink git.copy.branch"),
             M(MoreMenu, "PS Tools: More", "rename.lower rename.kebab rename.snake rename.number rename.date-prefix | fix.touch fix.attr.readonly-on fix.attr.readonly-off fix.eol.lf fix.eol.crlf fix.bom.remove | inspect.facts inspect.origin compare.mark | git.log.file git.blame.file")
         };
 
         static readonly Menu[] FolderMenus =
         {
-            M(Main, "PS Tools", "copy.names.selected new.download-clip new.paste-image new.paste-text archive.zip-smart search.here | new.dated-folder new.group-selected | open.ps open.terminal open.cmd open.vscode fix.force-delete fix.take-ownership"),
+            M(Main, "PS Tools", "copy.names.selected new.download-clip new.paste-image new.paste-text archive.zip-smart search.here | new.dated-folder new.group-selected | open.ps open.terminal open.cmd open.vscode"),
             M(CopyMenu, "PS Tools: Copy", FolderCopy),
             M(MoreMenu, "PS Tools: More", FolderMore)
         };
@@ -168,7 +168,6 @@ namespace PSTools
             {
                 if (i.SeparatorBefore) sb.AppendLine(indent + "------");
                 string note = i.Only.Length > 0 ? "  (" + i.Only + ")" : "";
-                if (i.Extended) note += "  (Shift)";
                 sb.AppendLine(indent + i.Title + note);
                 Describe(sb, i.Children, indent + "    ");
             }

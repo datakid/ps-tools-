@@ -1,16 +1,57 @@
-param([Parameter(Mandatory = $true)][string]$Exe)
+param([Parameter(Mandatory = $true)][string]$Exe, [string]$Shots)
 
 $ErrorActionPreference = 'Stop'
 $Exe = (Resolve-Path $Exe).Path
 
-Add-Type -TypeDefinition @"
+Add-Type -ReferencedAssemblies System.Windows.Forms, System.Drawing -TypeDefinition @"
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Windows.Forms;
 
 public static class ShellMenu
 {
+    public static string ShotDir = "", ShotName = "";
+
+    [DllImport("user32.dll")] static extern bool TrackPopupMenuEx(IntPtr menu, uint flags, int x, int y, IntPtr hwnd, IntPtr parameters);
+    [DllImport("user32.dll")] static extern bool EndMenu();
+    [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr hwnd);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string cls, string name);
+    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd, out Bounds bounds);
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct Bounds { public int left, top, right, bottom; }
+
+    static void Picture(IntPtr menu, string file)
+    {
+        using (var owner = new Form { Width = 10, Height = 10, StartPosition = FormStartPosition.Manual, Left = 0, Top = 0, FormBorderStyle = FormBorderStyle.None })
+        using (var timer = new Timer { Interval = 900 })
+        {
+            owner.Show();
+            SetForegroundWindow(owner.Handle);
+            timer.Tick += (s, e) =>
+            {
+                timer.Stop();
+                try
+                {
+                    Bounds r;
+                    IntPtr popup = FindWindow("#32768", null);
+                    if (popup != IntPtr.Zero && GetWindowRect(popup, out r) && r.right > r.left && r.bottom > r.top)
+                        using (var bmp = new Bitmap(r.right - r.left, r.bottom - r.top))
+                        {
+                            using (var g = Graphics.FromImage(bmp)) g.CopyFromScreen(r.left, r.top, 0, 0, bmp.Size);
+                            bmp.Save(file, ImageFormat.Png);
+                        }
+                }
+                finally { EndMenu(); }
+            };
+            timer.Start();
+            TrackPopupMenuEx(menu, 0, 20, 20, owner.Handle, IntPtr.Zero);
+        }
+    }
     [ComImport, Guid("000214E6-0000-0000-C000-000000000046"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     interface IShellFolder
     {
@@ -168,6 +209,7 @@ public static class ShellMenu
         var lines = new List<string>();
         cm.QueryContextMenu(menu, 0, 1, 0x7FFF, 0);
         int count = GetMenuItemCount(menu);
+        int pictures = 0;
         for (int i = 0; i < count; i++)
         {
             string text; IntPtr sub;
@@ -175,7 +217,9 @@ public static class ShellMenu
             if (!text.StartsWith("PS Tools") || sub == IntPtr.Zero) continue;
             cm.HandleMenuMsg(0x117, sub, (IntPtr)i);
             Walk(cm, sub, text + " > ", lines);
+            if (ShotDir.Length > 0) Picture(sub, System.IO.Path.Combine(ShotDir, "part-" + ShotName + "-" + (++pictures) + ".png"));
         }
+        if (ShotDir.Length > 0) Picture(menu, System.IO.Path.Combine(ShotDir, "part-" + ShotName + "-0.png"));
         DestroyMenu(menu);
         return lines.ToArray();
     }
@@ -223,6 +267,24 @@ function Run-Exe([string[]]$Arguments) {
     if ($p.ExitCode -ne 0) { throw ('PSTools ' + ($Arguments -join ' ') + ' exited ' + $p.ExitCode) }
 }
 
+function Join-MenuPictures([string]$Folder) {
+    Add-Type -AssemblyName System.Drawing
+    Get-ChildItem -LiteralPath $Folder -Filter 'part-*.png' | Group-Object { ($_.BaseName -split '-')[1] } | ForEach-Object {
+        $images = @($_.Group | Sort-Object Name | ForEach-Object { [Drawing.Image]::FromFile($_.FullName) })
+        $width = ($images | Measure-Object Width -Sum).Sum + 12 * ($images.Count + 1)
+        $height = ($images | Measure-Object Height -Maximum).Maximum + 24
+        $canvas = New-Object Drawing.Bitmap ([int]$width), ([int]$height)
+        $g = [Drawing.Graphics]::FromImage($canvas)
+        $g.Clear([Drawing.Color]::FromArgb(120, 130, 145))
+        $x = 12
+        foreach ($image in $images) { $g.DrawImage($image, $x, 12, $image.Width, $image.Height); $x += $image.Width + 12; $image.Dispose() }
+        $g.Dispose()
+        $canvas.Save((Join-Path $Folder ('menu-' + $_.Name + '.png')), [Drawing.Imaging.ImageFormat]::Png)
+        $canvas.Dispose()
+    }
+    Remove-Item -Path (Join-Path $Folder 'part-*.png') -Force
+}
+
 $script:failed = 0
 function Check([string]$Name, [bool]$Ok) {
     if ($Ok) { Write-Host "PASS $Name" }
@@ -237,14 +299,21 @@ function Has($Lines, [string]$Entry) { return [bool]($Lines | Where-Object { $_ 
 
 try {
     Run-Exe '--install', '--quiet', '--data-dir', "`"$data`""
-    $txt = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'a.txt')))
-    $png = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'c.png')))
-    $zip = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'd.zip')))
-    $bin = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'e.exe')))
-    $two = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'a.txt'), (Join-Path $work 'b.txt')))
-    $dir = [ShellMenu]::ForItems([string[]]@((Join-Path $work 'sub')))
+    if ($Shots) {
+        New-Item -ItemType Directory -Force $Shots | Out-Null
+        [ShellMenu]::ShotDir = (Resolve-Path $Shots).Path
+    }
+    function Items($Name, [string[]]$Paths) { [ShellMenu]::ShotName = $Name; return [ShellMenu]::ForItems($Paths) }
+    $txt = Items 'text' @((Join-Path $work 'a.txt'))
+    $png = Items 'image' @((Join-Path $work 'c.png'))
+    $zip = Items 'zip' @((Join-Path $work 'd.zip'))
+    $bin = Items 'program' @((Join-Path $work 'e.exe'))
+    $two = Items 'two' @((Join-Path $work 'a.txt'), (Join-Path $work 'b.txt'))
+    $dir = Items 'folder' @((Join-Path $work 'sub'))
+    [ShellMenu]::ShotName = 'background'
     $back = [ShellMenu]::ForBackground($work)
-    $drive = [ShellMenu]::ForItems([string[]]@('C:\'))
+    $drive = Items 'drive' @('C:\')
+    if ($Shots) { Join-MenuPictures ([ShellMenu]::ShotDir) }
 
     Show 'text file' $txt
     Show 'image' $png
@@ -262,8 +331,37 @@ try {
     Check 'program offers Unblock' (Has $bin 'Unblock selected files')
     Check 'two files keep the menu' (Has $two 'SHA-256')
     Check 'folder has the daily entries' ((Has $dir 'Open in PS Tools') -and (Has $dir 'Paste image as PNG') -and (Has $dir 'Tree (ASCII)'))
+    Check 'force delete and take ownership are not in the default menu' (-not (Has $dir 'Force delete') -and -not (Has $txt 'Take ownership'))
     Check 'background has Undo last' (Has $back 'Undo last action')
     Check 'drive offers no zip or paste' ((@($drive).Count -gt 0) -and -not (@($drive) -match 'Zip|Paste'))
+
+    $target = Join-Path $work 'a.txt'
+    $verb = Get-ChildItem -LiteralPath 'Registry::HKEY_CURRENT_USER\Software\Classes\*\shell\PSTools\shell' | Where-Object { $_.PSChildName -like '*copy.path.quoted' } | Select-Object -First 1
+    $command = (Get-Item -LiteralPath ($verb.PSPath + '\command')).GetValue('').Replace('%1', $target)
+    $split = $command.IndexOf('" ') + 1
+    $file = $command.Substring(1, $split - 2)
+    $arguments = $command.Substring($split + 1)
+    $expected = '"' + $target + '"'
+    $times = @(foreach ($i in 1..7) {
+        Set-Clipboard -Value 'stale'
+        $watch = [Diagnostics.Stopwatch]::StartNew()
+        $process = Start-Process -FilePath $file -ArgumentList $arguments -PassThru
+        while ($watch.ElapsedMilliseconds -lt 15000 -and ([string](Get-Clipboard -Raw)).Trim() -ne $expected) { Start-Sleep -Milliseconds 15 }
+        $watch.ElapsedMilliseconds
+        $process.WaitForExit(20000) | Out-Null
+    })
+    Check 'clicking Path (quoted) puts the quoted path on the clipboard' (([string](Get-Clipboard -Raw)).Trim() -eq $expected)
+    $sorted = @($times | Sort-Object)
+    Write-Host ('::notice title=Click to clipboard::median {0:N0} ms, fastest {1:N0} ms, slowest {2:N0} ms over {3} runs' -f $sorted[3], $sorted[0], $sorted[6], $sorted.Count)
+
+    $many = Join-Path $root 'many'
+    New-Item -ItemType Directory -Force $many | Out-Null
+    $paths = @(foreach ($i in 1..40) { $f = Join-Path $many ('file{0:D2}.txt' -f $i); [IO.File]::WriteAllText($f, 'x'); $f })
+    Set-Clipboard -Value 'stale'
+    $running = @(foreach ($p in $paths) { Start-Process -FilePath $file -ArgumentList ($arguments.Replace($target, $p)) -PassThru })
+    foreach ($r in $running) { $r.WaitForExit(30000) | Out-Null }
+    $lines = @((Get-Clipboard) | Where-Object { $_ })
+    Check ('40 selected files arrive as one copy, got ' + $lines.Count) ($lines.Count -eq 40)
 
     $shown = @{ 'Directory\shell' = $dir; 'Directory\Background\shell' = $back; 'Drive\shell' = $drive; '*\shell' = $txt }
     foreach ($base in $shown.Keys) {

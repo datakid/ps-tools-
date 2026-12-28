@@ -104,6 +104,8 @@ namespace PSTools
                 if (!string.IsNullOrEmpty(item.AppliesTo)) e.Set("AppliesTo", item.AppliesTo);
                 if (item.Extended) e.Set("Extended", "");
                 if (item.Shield) e.Set("HasLUAShield", "");
+                else if (item.Open) e.Set("Icon", "\"" + exe + "\",0");
+                else e.Set("Icon", MenuIcons.PathFor(MenuIcons.CodeFor(item.Spec)));
                 plan.Add(e);
                 plan.Add(new RegEntry { Key = key + @"\command", Optional = true }.Set("", "\"" + exe + "\" " + (item.Open ? "open" : item.Spec.Id) + " \"" + arg + "\""));
             }
@@ -120,8 +122,10 @@ namespace PSTools
                 foreach (var menu in MenuLayout.For(ContextOf(t), state.Favorites, cat))
                 {
                     string root = Roots[i] + menu.Key;
+                    string code;
                     plan.Add(new RegEntry { Key = root }
-                        .Set("MUIVerb", menu.Title).Set("Icon", "\"" + exe + "\",0").Set("SubCommands", "").Set("MultiSelectModel", "Player"));
+                        .Set("MUIVerb", menu.Title).Set("Icon", MenuIcons.MenuGlyphs.TryGetValue(menu.Key, out code) ? MenuIcons.PathFor(code) : "\"" + exe + "\",0")
+                        .Set("SubCommands", "").Set("MultiSelectModel", "Player"));
                     AddItems(plan, root + @"\shell", menu.Children, exe, arg);
                 }
             }
@@ -159,7 +163,7 @@ namespace PSTools
                 foreach (var v in e.Values)
                     sb.AppendLine("  " + (v.Name.Length == 0 ? "(default)" : v.Name) + " = " + (v.Value is int ? "0x" + ((int)v.Value).ToString("X") : (string)v.Value));
             }
-            return sb.ToString();
+            return sb.ToString().Replace(Journal.Dir, "<DATA>");
         }
 
         static void Write()
@@ -168,6 +172,7 @@ namespace PSTools
             var state = Settings.Snapshot();
             string exe = System.Windows.Forms.Application.ExecutablePath;
             var plan = BuildPlan(state, exe);
+            MenuIcons.Write(plan.SelectMany(e => e.Values).Where(v => v.Name == "Icon").Select(v => v.Value as string).Where(v => v != null && v.EndsWith(".ico")).Distinct().ToList());
             RemoveMenu();
             foreach (var e in plan)
             {

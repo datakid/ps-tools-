@@ -349,11 +349,13 @@ namespace PSTools
             int infoH = 0;
             if (info.Visible) { info.SetBounds(0, Height - UI.S(44), total, UI.S(44)); infoH = UI.S(44) + gap; }
             int bottom = Height - infoH;
-            int btnRows = 3;
+            bool tight = stacked && bottom - top < UI.S(340);
+            int cols = tight ? 3 : 2;
+            int btnRows = 6 / cols;
             int btnArea = btnRows * Tok.ButtonHeight + (btnRows - 1) * Tok.S2 + Tok.S3 * 2;
             if (stacked)
             {
-                int cardH = Math.Max(btnArea + UI.S(80), (bottom - top) * 48 / 100);
+                int cardH = tight ? btnArea : Math.Max(btnArea + UI.S(80), (bottom - top) * 48 / 100);
                 list.SetBounds(0, top, left, Math.Max(60, bottom - top - cardH - gap));
                 card.SetBounds(0, list.Bottom + gap, right, Math.Max(100, bottom - list.Bottom - gap));
             }
@@ -363,14 +365,16 @@ namespace PSTools
                 card.SetBounds(left + gap, y, right, Math.Max(100, bottom - y));
             }
             var inner = card.Inner;
-            int colW = (inner.Width - Tok.S2) / 2;
+            int colW = (inner.Width - Tok.S2 * (cols - 1)) / cols;
             var grid = new[] { run, star, console, copy, duplicate, hide };
             int firstY = card.Height - Tok.S3 - btnRows * Tok.ButtonHeight - (btnRows - 1) * Tok.S2;
             for (int i = 0; i < grid.Length; i++)
             {
-                int col = i % 2, rowIdx = i / 2;
+                int col = i % cols, rowIdx = i / cols;
                 grid[i].SetBounds(inner.X + col * (colW + Tok.S2), firstY + rowIdx * (Tok.ButtonHeight + Tok.S2), colW, Tok.ButtonHeight);
             }
+            detail.Visible = !tight;
+            if (tight && star.Text.EndsWith("favorite")) star.Text = star.Text.StartsWith("Remove") ? "Unfavorite" : "Favorite";
             detail.SetBounds(inner.X, Tok.S3, inner.Width, Math.Max(40, firstY - Tok.S3 - Tok.S2));
         }
     }
