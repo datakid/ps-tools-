@@ -54,9 +54,10 @@ namespace PSTools
         bool keepShell;
         bool runOnOpen, approvedOnOpen;
         bool pendingApproval;
+        bool active;
         string startContext = "background";
 
-        public bool Running { get { return session != null && !session.Finished; } }
+        public bool Running { get { return active; } }
 
         public string OutputText { get { return output.Text; } }
 
@@ -82,6 +83,7 @@ namespace PSTools
             {
                 if (!keepShell) { RunHistory.LastShell = ShellKey(); RunHistory.Save(); }
                 columns.Clear();
+                DropApproval();
                 UpdateButtons();
                 LayoutAll();
                 if (Visible) WarmShell.Prepare(CurrentShell);
@@ -95,7 +97,7 @@ namespace PSTools
             editor.Input.AccessibleName = "Command editor";
             editor.AccessibleName = "Command editor";
             editor.Input.Text = initialCommand ?? "";
-            editor.Input.TextChanged += (s, e) => { UpdateButtons(); LayoutAll(); ShowComplete(); };
+            editor.Input.TextChanged += (s, e) => { DropApproval(); UpdateButtons(); LayoutAll(); ShowComplete(); };
             editor.Input.KeyDown += OnEditorKeyDown;
             editor.Input.LostFocus += (s, e) => { if (!completeForm.ContainsFocus) completeForm.Hide(); };
 
@@ -180,6 +182,13 @@ namespace PSTools
             runOnOpen = false;
             if (approvedOnOpen) Begin(editor.Input.Text, WorkDir, false);
             else StartRun();
+        }
+
+        void DropApproval()
+        {
+            if (!pendingApproval) return;
+            pendingApproval = false;
+            info.Hide2();
         }
 
         void ApplyStage(string stage, bool runNow)
@@ -411,13 +420,15 @@ namespace PSTools
             if (i < 0) i = output.Find(t, 0, RichTextBoxFinds.None);
         }
 
-        public void StartRun()
+        public void StartRun() { StartRun(false); }
+
+        void StartRun(bool table)
         {
             if (Running) return;
             string script = editor.Input.Text;
             if (script.Trim().Length == 0) return;
             completeForm.Hide();
-            if (ChangeFolder(script)) return;
+            if (!table && ChangeFolder(script)) return;
             string dir = WorkDir;
             if (dir.Length > 0 && !Directory.Exists(dir)) { info.Show("The working folder does not exist: " + dir, true); LayoutAll(); return; }
             var risk = RiskScan.Classify(script, CurrentShell);
@@ -435,24 +446,26 @@ namespace PSTools
                 if (CurrentShell != ActionShell.Cmd) choices.Add(new KeyValuePair<string, System.Action>("Preview", StartPreview));
                 choices.AddRange(new[]
                 {
-                    new KeyValuePair<string, System.Action>("Run", () => { RunHistory.Approved.Add(approvalKey); pendingApproval = false; info.Hide2(); LayoutAll(); Begin(script, dir, false); }),
-                    new KeyValuePair<string, System.Action>("Run once", () => { pendingApproval = false; info.Hide2(); LayoutAll(); Begin(script, dir, false); }),
+                    new KeyValuePair<string, System.Action>("Run", () => { RunHistory.Approved.Add(approvalKey); pendingApproval = false; info.Hide2(); LayoutAll(); Begin(script, dir, table); }),
+                    new KeyValuePair<string, System.Action>("Run once", () => { pendingApproval = false; info.Hide2(); LayoutAll(); Begin(script, dir, table); }),
                     new KeyValuePair<string, System.Action>("Cancel", () => { pendingApproval = false; info.Hide2(); LayoutAll(); SetStatus("Not run", Tok.TextSecondary); })
                 });
                 info.Show("This command changes files: " + verbs + ".", true, choices.ToArray());
                 LayoutAll();
                 return;
             }
-            Begin(script, dir, false);
+            Begin(script, dir, table);
         }
 
         void Begin(string script, string dir, bool table, bool whatIf = false)
         {
             Flush();
+            active = true;
+            pendingApproval = false;
             tableMode = table;
             previewMode = whatIf;
             errors.Length = 0;
-            if (!table) columns.Clear();
+            if (!table || script != lastCommand) columns.Clear();
             lastCommand = script;
             historyIndex = -1;
             captured.Length = 0;
@@ -472,6 +485,7 @@ namespace PSTools
 
         void OnExit(string script, string shellKey, string dir, int code, long ms, bool stopped)
         {
+            active = false;
             pump.Stop();
             Flush();
             string time = (ms / 1000.0).ToString("0.00") + " s";
@@ -511,10 +525,7 @@ namespace PSTools
 
         void RunAsTable()
         {
-            if (Running) return;
-            string script = editor.Input.Text;
-            if (script.Trim().Length == 0 || CurrentShell == ActionShell.Cmd) return;
-            Begin(script, WorkDir, true);
+            if (CurrentShell != ActionShell.Cmd) StartRun(true);
         }
 
         void ShowIdleBanner()
