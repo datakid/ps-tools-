@@ -335,6 +335,19 @@ try {
     Check 'background has Undo last' (Has $back 'Undo last action')
     Check 'drive offers no zip or paste' ((@($drive).Count -gt 0) -and -not (@($drive) -match 'Zip|Paste'))
 
+    $target = Join-Path $work 'a.txt'
+    $verb = Get-ChildItem -LiteralPath 'Registry::HKEY_CURRENT_USER\Software\Classes\*\shell\PSTools\shell' | Where-Object { $_.PSChildName -like '*copy.path.quoted' } | Select-Object -First 1
+    $command = (Get-Item -LiteralPath ($verb.PSPath + '\command')).GetValue('').Replace('%1', $target)
+    $split = $command.IndexOf('" ') + 1
+    $times = @(foreach ($i in 1..7) {
+        Set-Clipboard -Value 'stale'
+        (Measure-Command { Start-Process -FilePath $command.Substring(1, $split - 2) -ArgumentList $command.Substring($split + 1) -Wait }).TotalMilliseconds
+    })
+    $copied = [string](Get-Clipboard -Raw)
+    Check 'clicking Path (quoted) puts the quoted path on the clipboard' ($copied.Trim() -eq ('"' + $target + '"'))
+    $sorted = @($times | Sort-Object)
+    Write-Host ('::notice title=Click to done::median {0:N0} ms, fastest {1:N0} ms, slowest {2:N0} ms over {3} runs' -f $sorted[3], $sorted[0], $sorted[6], $sorted.Count)
+
     $shown = @{ 'Directory\shell' = $dir; 'Directory\Background\shell' = $back; 'Drive\shell' = $drive; '*\shell' = $txt }
     foreach ($base in $shown.Keys) {
         $missing = @()

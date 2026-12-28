@@ -72,6 +72,8 @@ namespace PSTools
             Controls.Add(list); Controls.Add(top); Controls.Add(bar);
             UI.Apply(this);
             state.ForeColor = UI.Muted;
+            inside.AutoSize = false;
+            inside.Size = inside.GetPreferredSize(Size.Empty);
 
             pump.Tick += (s, e) => Pump();
             pump.Start();
