@@ -339,14 +339,20 @@ try {
     $verb = Get-ChildItem -LiteralPath 'Registry::HKEY_CURRENT_USER\Software\Classes\*\shell\PSTools\shell' | Where-Object { $_.PSChildName -like '*copy.path.quoted' } | Select-Object -First 1
     $command = (Get-Item -LiteralPath ($verb.PSPath + '\command')).GetValue('').Replace('%1', $target)
     $split = $command.IndexOf('" ') + 1
+    $file = $command.Substring(1, $split - 2)
+    $arguments = $command.Substring($split + 1)
+    $expected = '"' + $target + '"'
     $times = @(foreach ($i in 1..7) {
         Set-Clipboard -Value 'stale'
-        (Measure-Command { Start-Process -FilePath $command.Substring(1, $split - 2) -ArgumentList $command.Substring($split + 1) -Wait }).TotalMilliseconds
+        $watch = [Diagnostics.Stopwatch]::StartNew()
+        $process = Start-Process -FilePath $file -ArgumentList $arguments -PassThru
+        while ($watch.ElapsedMilliseconds -lt 15000 -and ([string](Get-Clipboard -Raw)).Trim() -ne $expected) { Start-Sleep -Milliseconds 15 }
+        $watch.ElapsedMilliseconds
+        $process.WaitForExit(20000) | Out-Null
     })
-    $copied = [string](Get-Clipboard -Raw)
-    Check 'clicking Path (quoted) puts the quoted path on the clipboard' ($copied.Trim() -eq ('"' + $target + '"'))
+    Check 'clicking Path (quoted) puts the quoted path on the clipboard' (([string](Get-Clipboard -Raw)).Trim() -eq $expected)
     $sorted = @($times | Sort-Object)
-    Write-Host ('::notice title=Click to done::median {0:N0} ms, fastest {1:N0} ms, slowest {2:N0} ms over {3} runs' -f $sorted[3], $sorted[0], $sorted[6], $sorted.Count)
+    Write-Host ('::notice title=Click to clipboard::median {0:N0} ms, fastest {1:N0} ms, slowest {2:N0} ms over {3} runs' -f $sorted[3], $sorted[0], $sorted[6], $sorted.Count)
 
     $shown = @{ 'Directory\shell' = $dir; 'Directory\Background\shell' = $back; 'Drive\shell' = $drive; '*\shell' = $txt }
     foreach ($base in $shown.Keys) {
