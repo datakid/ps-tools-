@@ -40,6 +40,7 @@ namespace PSTools
         public Func<string, bool> IsDirectory;
         public bool SelectionKindsKnown;
         public string BackgroundFolder;
+        public SearchPlan Plan;
     }
 
     static class Tools
@@ -320,29 +321,34 @@ namespace PSTools
             text = (text ?? "").Trim();
             var result = new List<MenuNode>();
             if (text.Length == 0) return result;
-            var all = q.Catalog.All.Where(s => Applies(s, q, true)).ToList();
-            var tree = Build(q);
-            var order = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            IndexOrder(tree, order);
-            string[] tokens = text.ToLowerInvariant().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            foreach (var s in all)
+            var plan = SearchPlan.For(q);
+            string whole = text.ToLowerInvariant();
+            string[] tokens = whole.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            Collect(q, plan, tokens, whole, false, result);
+            if (result.Count == 0) Collect(q, plan, tokens, whole, true, result);
+            return result.OrderByDescending(n => n.Score).ThenBy(n => n.Index).ThenBy(n => n.Title, StringComparer.OrdinalIgnoreCase).ToList();
+        }
+
+        static void Collect(MenuQuery q, SearchPlan plan, string[] tokens, string whole, bool typos, List<MenuNode> result)
+        {
+            foreach (var s in plan.Items)
             {
-                double score = Score(s, tokens, text.ToLowerInvariant());
+                if (s.UserHidden) continue;
+                double score = Score(s, tokens, whole, typos);
                 if (score < 0) continue;
                 int ri = -1;
                 for (int i = 0; i < q.Recent.Count; i++) if (string.Equals(q.Recent[i], s.Id, StringComparison.OrdinalIgnoreCase)) { ri = i; break; }
                 if (ri >= 0) score += 5 - ri;
                 int idx;
-                if (!order.TryGetValue(s.Id, out idx)) idx = 100000;
+                if (!plan.Order.TryGetValue(s.Id, out idx)) idx = 100000;
                 var n = ActionNode(s, q);
                 n.Score = score;
                 n.Index = idx;
                 result.Add(n);
             }
-            return result.OrderByDescending(n => n.Score).ThenBy(n => n.Index).ThenBy(n => n.Title, StringComparer.OrdinalIgnoreCase).ToList();
         }
 
-        static void IndexOrder(List<MenuNode> nodes, Dictionary<string, int> order)
+        internal static void IndexOrder(List<MenuNode> nodes, Dictionary<string, int> order)
         {
             foreach (var n in nodes)
             {
@@ -351,7 +357,7 @@ namespace PSTools
             }
         }
 
-        static string[] Words(string s)
+        internal static string[] Words(string s)
         {
             var words = new List<string>();
             var sb = new StringBuilder();
@@ -366,14 +372,16 @@ namespace PSTools
 
         public static double Score(ActionSpec s, string[] tokens, string whole)
         {
-            string title = s.Title.ToLowerInvariant();
-            string[] words = Words(s.Title);
+            return Score(s, tokens, whole, false);
+        }
+
+        static double Score(ActionSpec s, string[] tokens, string whole, bool typos)
+        {
+            var x = SearchText.Of(s);
+            string title = x.Title;
+            string[] words = x.Words;
             if (title == whole) return 120;
-            if (tokens.Length == 1 && whole.Length >= 2 && whole.Length <= 3)
-            {
-                string initials = string.Concat(words.Select(w => w.Substring(0, 1)).ToArray());
-                if (initials.StartsWith(whole, StringComparison.Ordinal)) return 100;
-            }
+            if (tokens.Length == 1 && whole.Length >= 2 && whole.Length <= 3 && x.Initials.StartsWith(whole, StringComparison.Ordinal)) return 100;
             double total = 0;
             foreach (string t in tokens)
             {
@@ -381,8 +389,9 @@ namespace PSTools
                 if (title.StartsWith(t, StringComparison.Ordinal)) best = 90;
                 else if (words.Any(w => w.StartsWith(t, StringComparison.Ordinal))) best = 80;
                 else if (title.Contains(t)) best = 60;
-                else if (s.Keywords.Any(k => k.ToLowerInvariant().Contains(t))) best = 40;
-                else if (s.Description.ToLowerInvariant().Contains(t)) best = 20;
+                else if (x.Keywords.Any(k => k.Contains(t))) best = 40;
+                else if (x.Description.Contains(t)) best = 20;
+                else if (typos && (words.Any(w => TextMatch.Close(t, w)) || x.Keywords.Any(k => TextMatch.Close(t, k)))) best = 30;
                 if (best < 0) return -1;
                 total += best;
             }

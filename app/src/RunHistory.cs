@@ -137,6 +137,70 @@ namespace PSTools
             "ipconfig", "netstat", "tasklist", "taskkill", "findstr", "where", "tree", "xcopy", "attrib", "icacls", "systeminfo"
         };
 
+        static readonly Dictionary<string, string> Parameters = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "Get-ChildItem", "Path LiteralPath Filter Include Exclude Recurse Depth File Directory Hidden Force Name" },
+            { "Get-Content", "Path LiteralPath TotalCount Tail Wait Raw Encoding" },
+            { "Select-String", "Pattern Path LiteralPath SimpleMatch CaseSensitive Context List NotMatch AllMatches" },
+            { "Sort-Object", "Property Descending Unique" },
+            { "Select-Object", "Property First Last Skip Unique ExpandProperty ExcludeProperty" },
+            { "Where-Object", "Property Value EQ NE GT LT GE LE Like NotLike Match NotMatch In" },
+            { "Group-Object", "Property NoElement AsHashTable" },
+            { "Measure-Object", "Property Sum Average Maximum Minimum Line Word Character" },
+            { "Copy-Item", "Path LiteralPath Destination Recurse Force Filter Include Exclude WhatIf" },
+            { "Move-Item", "Path LiteralPath Destination Force WhatIf" },
+            { "Remove-Item", "Path LiteralPath Recurse Force Include Exclude WhatIf" },
+            { "Rename-Item", "Path LiteralPath NewName WhatIf" },
+            { "New-Item", "Path Name ItemType Value Force WhatIf" },
+            { "Set-Content", "Path LiteralPath Value Encoding NoNewline WhatIf" },
+            { "Get-Process", "Name Id IncludeUserName FileVersionInfo" },
+            { "Stop-Process", "Name Id Force WhatIf" },
+            { "Get-Service", "Name DisplayName DependentServices RequiredServices" },
+            { "Get-FileHash", "Path LiteralPath Algorithm" },
+            { "Compress-Archive", "Path LiteralPath DestinationPath CompressionLevel Update Force" },
+            { "Expand-Archive", "Path LiteralPath DestinationPath Force" },
+            { "Invoke-WebRequest", "Uri OutFile Method Headers Body UseBasicParsing" },
+            { "Invoke-RestMethod", "Uri Method Headers Body OutFile" },
+            { "Test-NetConnection", "ComputerName Port InformationLevel TraceRoute" },
+            { "Export-Csv", "Path LiteralPath NoTypeInformation Append Delimiter Encoding" },
+            { "Import-Csv", "Path LiteralPath Delimiter Header Encoding" },
+            { "Get-WinEvent", "LogName MaxEvents FilterHashtable ProviderName" }
+        };
+
+        static readonly Dictionary<string, string> Short = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "gci", "Get-ChildItem" }, { "ls", "Get-ChildItem" }, { "dir", "Get-ChildItem" }, { "gc", "Get-Content" }, { "cat", "Get-Content" },
+            { "sls", "Select-String" }, { "sort", "Sort-Object" }, { "select", "Select-Object" }, { "where", "Where-Object" }, { "?", "Where-Object" },
+            { "group", "Group-Object" }, { "measure", "Measure-Object" }, { "cp", "Copy-Item" }, { "copy", "Copy-Item" }, { "mv", "Move-Item" },
+            { "move", "Move-Item" }, { "rm", "Remove-Item" }, { "del", "Remove-Item" }, { "ren", "Rename-Item" }, { "ps", "Get-Process" },
+            { "kill", "Stop-Process" }, { "iwr", "Invoke-WebRequest" }, { "irm", "Invoke-RestMethod" }
+        };
+
+        static IEnumerable<string> ParametersFor(string before)
+        {
+            int cut = before.LastIndexOfAny(new[] { '|', ';', '{', '(', '\n' });
+            string command = before.Substring(cut + 1).Split(new[] { ' ', '\t', '\r' }, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault();
+            if (command == null) return new string[0];
+            string full, names;
+            if (Short.TryGetValue(command, out full)) command = full;
+            return Parameters.TryGetValue(command, out names) ? names.Split(' ').Select(n => "-" + n) : new string[0];
+        }
+
+        public static string Nearest(string word)
+        {
+            if (string.IsNullOrEmpty(word) || word.Length < 4) return null;
+            string typed = word.ToLowerInvariant();
+            string best = null;
+            int score = 3;
+            foreach (string c in AllCommands())
+            {
+                if (Math.Abs(c.Length - typed.Length) > 2) continue;
+                int d = TextMatch.Distance(typed, c.ToLowerInvariant());
+                if (d > 0 && d < score) { score = d; best = c; }
+            }
+            return best;
+        }
+
         static List<string> everything;
 
         static List<string> AllCommands()
@@ -169,6 +233,7 @@ namespace PSTools
             string token = text.Substring(start, Math.Min(caret, text.Length) - start);
             var result = new List<string>();
             if (token.Length < 2) return result;
+            if (token[0] == '-') return ParametersFor(text.Substring(0, start)).Where(p => p.StartsWith(token, StringComparison.OrdinalIgnoreCase) && p.Length > token.Length).Take(8).ToList();
             bool pathy = token.Contains("\\") || token.Contains(".");
             if (pathy && !string.IsNullOrEmpty(dir) && Directory.Exists(dir))
             {

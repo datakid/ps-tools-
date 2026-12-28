@@ -96,10 +96,10 @@ namespace PSTools
             Problems.Add(new CatalogProblem { File = file, Line = line, Reason = reason });
         }
 
-        void Add(ActionSpec s, string file, int line)
+        void Add(ActionSpec s, string file, string text, string rawId)
         {
             string bad = SpecRules.Validate(s);
-            if (bad != null) { Problem(file, line, bad); return; }
+            if (bad != null) { Problem(file, LineOf(text, rawId), bad); return; }
             ActionSpec old;
             if (lookup.TryGetValue(s.Id, out old))
             {
@@ -109,7 +109,7 @@ namespace PSTools
                     All.Remove(old);
                     foreach (var key in lookup.Where(kv => kv.Value == old).Select(kv => kv.Key).ToList()) lookup.Remove(key);
                 }
-                else Problem(file, line, "id '" + s.Id + "' is already used as an alias of '" + old.Id + "'");
+                else Problem(file, LineOf(text, rawId), "id '" + s.Id + "' is already used as an alias of '" + old.Id + "'");
             }
             All.Add(s);
             lookup[s.Id] = s;
@@ -118,7 +118,7 @@ namespace PSTools
                 ActionSpec other;
                 if (lookup.TryGetValue(a, out other) && other != s)
                 {
-                    if (other.Id.Equals(a, StringComparison.OrdinalIgnoreCase)) { Problem(file, line, "alias '" + a + "' is the id of another action"); continue; }
+                    if (other.Id.Equals(a, StringComparison.OrdinalIgnoreCase)) { Problem(file, LineOf(text, rawId), "alias '" + a + "' is the id of another action"); continue; }
                     lookup[a] = s;
                 }
                 else lookup[a] = s;
@@ -210,7 +210,7 @@ namespace PSTools
                         s.Title = a.Label.Length > SpecRules.MaxTitleStrict ? a.Label.Substring(0, SpecRules.MaxTitleStrict - 3) + "..." : a.Label;
                     }
                 }
-                Add(s, "builtin:" + a.Id, 0);
+                Add(s, "builtin:" + a.Id, null, null);
             }
         }
 
@@ -248,6 +248,7 @@ namespace PSTools
 
         static int LineOf(string text, string id)
         {
+            if (text == null || id == null) return 0;
             int i = text.IndexOf("\"" + id + "\"", StringComparison.Ordinal);
             if (i < 0) return 0;
             int line = 1;
@@ -355,7 +356,7 @@ namespace PSTools
                 string id = Str(d, "id") ?? "?";
                 string shown = source == SpecSource.Shipped ? name : path;
                 if (s == null) { Problem(shown, LineOf(text, id), id + ": " + error); continue; }
-                Add(s, shown, LineOf(text, id));
+                Add(s, shown, text, id);
             }
         }
 
@@ -402,7 +403,7 @@ namespace PSTools
                 s.Description = note.Length > 0 ? desc + " " + note : desc;
                 s.PopupHidden = true;
                 s.Multi = MultiMode.Single;
-                Add(s, "commands.json", LineOf(text, rawId));
+                Add(s, "commands.json", text, rawId);
             }
         }
 
@@ -468,7 +469,7 @@ namespace PSTools
             if (h.Keys.TryGetValue("keywords", out v)) s.Keywords = ScriptHeader.List(v);
             if (h.Keys.TryGetValue("aliases", out v)) s.Aliases = ScriptHeader.List(v);
             if (h.Keys.TryGetValue("ext", out v)) s.MatchExt = ScriptHeader.List(v).Select(x => x.TrimStart('.').ToLowerInvariant()).ToList();
-            Add(s, file, 0);
+            Add(s, file, null, null);
         }
 
         void ApplyOverrides(CatalogOverrides o)

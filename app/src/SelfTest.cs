@@ -59,6 +59,8 @@ namespace PSTools
             CheckRiskScan();
             CheckRunTools();
             CheckCheatSheet();
+            CheckConsoleHelp();
+            CheckPreview();
             Console.WriteLine();
             Console.WriteLine(passes + " passed, " + failures + " failed, " + warnings + " warnings in " + clock.ElapsedMilliseconds + " ms");
             return failures == 0 ? 0 : 1;

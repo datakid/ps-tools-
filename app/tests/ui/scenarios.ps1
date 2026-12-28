@@ -391,6 +391,24 @@ else {
 }
 Stop-All
 
+$env = New-Env 'run-preview'
+$previewDir = Join-Path $work 'preview-target'
+New-Item -ItemType Directory -Path $previewDir | Out-Null
+$keep = Join-Path $previewDir 'keep.txt'
+[IO.File]::WriteAllText($keep, 'keep')
+$p = Start-Run $env 'ps' 'Remove-Item keep.txt' $previewDir
+$win = Find-Window 'PS Tools Run console' 15000
+if (-not $win) { Add-Result 'run-preview' $false 'Run console did not open' }
+else {
+    Start-Sleep -Milliseconds 500
+    Send-Keys $win '^+{ENTER}'
+    $status = Wait-Status $win 'Preview only|No preview|Exit' 20000
+    $text = Get-OutputText $win
+    Snap $win '7d-run-preview'
+    Add-Result 'run-preview' (($status -match 'Preview only') -and ($text -match 'keep\.txt') -and (Test-Path -LiteralPath $keep)) ('status: ' + $status + '; file still there: ' + (Test-Path -LiteralPath $keep))
+}
+Stop-All
+
 $env = New-Env 'run-idle'
 $p = Start-Run $env 'ps' 'Start-Sleep -Seconds 40' $folder
 $win = Find-Window 'PS Tools Run console' 15000

@@ -11,6 +11,7 @@ namespace PSTools
     {
         readonly MainForm main;
         readonly Label title = new Label { Text = "Home", AutoSize = false, AccessibleName = "Home title" };
+        readonly FButton ask = new FButton { Text = "Search or run a command   Ctrl+K", Glyph = Fx.Search, AccessibleName = "Search or run a command" };
         readonly V4Card folderCard = new V4Card { Title = "Working folder", AccessibleName = "Working folder" };
         readonly FSearchBox folderField = new FSearchBox("Folder path") { ShowGlyph = false, AccessibleName = "Working folder path" };
         public TextBox FolderBox { get { return folderField.Input; } }
@@ -33,6 +34,8 @@ namespace PSTools
             title.Font = UI.Title;
             canvas.Location = Point.Empty;
             canvas.Controls.Add(title);
+            canvas.Controls.Add(ask);
+            ask.Click += (s, e) => main.OpenPalette();
             folderField.Input.AccessibleName = "Working folder path";
             folderCard.Controls.Add(folderField);
             folderCard.Controls.Add(browse);
@@ -129,7 +132,9 @@ namespace PSTools
             int pad = Tok.S4;
             int w = Math.Max(UI.S(160), ContentWidth - Tok.S2);
             int gap = Tok.S3;
-            title.SetBounds(0, 0, w, UI.S(40));
+            int askW = Math.Min(ask.GetPreferredSize(Size.Empty).Width, Math.Max(UI.S(64), w - UI.S(100)));
+            title.SetBounds(0, 0, Math.Max(UI.S(60), w - askW - Tok.S2), UI.S(40));
+            ask.SetBounds(w - askW, UI.S(4), askW, UI.S(32));
             int y = UI.S(48);
             var fi0 = Rectangle.Empty;
             int btnW = UI.S(104);

@@ -14,13 +14,13 @@ One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already ha
 
 ![Home](docs/img/home.png)
 
-**Right-click menu.** Real Explorer menus, no popup and nothing to start until you click an entry: PS Tools for daily actions, PS Tools: Copy and PS Tools: More for the rest. Images get convert and resize, zips get Extract, text files get contents and line endings, programs and downloads get Unblock. Drives never offer zip or paste. Entries that need git, VS Code, Node, Python or FFmpeg appear only when the tool is installed. Starred actions move to the top of PS Tools, hidden actions disappear, and your recipes and script actions appear under PS Tools: Mine. Explorer shows at most 16 entries per menu. Inside the app, Ctrl+K searches every action.
+**Right-click menu.** Real Explorer menus, no popup and nothing to start until you click an entry: PS Tools for daily actions, PS Tools: Copy and PS Tools: More for the rest. Images get convert and resize, zips get Extract, text files get contents and line endings, programs and downloads get Unblock. Drives never offer zip or paste. Entries that need git, VS Code, Node, Python or FFmpeg appear only when the tool is installed. Starred actions move to the top of PS Tools, hidden actions disappear, and your recipes and script actions appear under PS Tools: Mine. Explorer shows at most 16 entries per menu. Inside the app, Ctrl+K searches every action and the cheat sheet, forgives small typos, and runs a command when you start with `>`, for example `> git status`.
 
 **Actions.** The whole tree with search and a details card: what the action does, where its result goes, what it changes, and the PowerShell behind it. Run it, star it, copy the command, open it in the Run console, duplicate it as your own, or hide it.
 
 ![Actions](docs/img/actions.png)
 
-**Run console.** Type any command. Output streams in, Stop ends the whole process tree, Ctrl+R searches history, commands that change files are flagged before they run, and Save as action turns a command into a menu item with the folder filled in for you.
+**Run console.** Type any command and press Enter. Shift+Enter starts a new line, and `cd` changes the working folder. Preview (Ctrl+Shift+Enter) shows what a PowerShell command would change without changing it, and refuses commands it cannot preview. Refine sorts, filters, counts or saves the results without typing. A mistyped or bash command gets a suggested PowerShell version. Output streams in, Stop ends the whole process tree, Ctrl+R searches history, commands that change files are flagged before they run, and Save as action turns a command into a menu item with the folder filled in for you.
 
 ![Run console](docs/img/run-console.png)
 
@@ -35,7 +35,7 @@ One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already ha
 ## What it does not do
 
 - It runs on Windows only. It uses WinForms, the registry and Explorer.
-- It has no installer and no background process. The app itself needs no administrator rights. Administrator actions show the exact script first and need UAC.
+- It has no installer and no background process. While a PS Tools window is open it may keep one idle PowerShell process ready so commands start faster; it ends with the app. The app itself needs no administrator rights. Administrator actions show the exact script first and need UAC.
 - The Explorer menu filters by what you clicked (file type, folder, empty space, drive, number of items) and by installed tools. Native menus cannot look inside a folder, so Git entries also show in folders that are not repositories.
 - Explorer cannot hide single-item actions when several items are selected; PS Tools tells you instead of running them.
 - After installing a new tool such as git, open PS Tools once to refresh the menu.
