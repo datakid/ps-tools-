@@ -6,6 +6,8 @@ One `PSTools.exe` (C# and WinForms on the .NET Framework that Windows already ha
 
 **Download:** https://github.com/datakid/ps-tools-/releases
 
+![The PS Tools menus on a right-clicked folder](docs/img/menu.png)
+
 ## The 30-second tour
 
 **Home.** Pick the working folder (type it, Browse, or drop a folder on the window). Home shows what fits that folder, your favorites, what you ran recently, and a short get-started list.

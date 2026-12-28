@@ -354,6 +354,15 @@ try {
     $sorted = @($times | Sort-Object)
     Write-Host ('::notice title=Click to clipboard::median {0:N0} ms, fastest {1:N0} ms, slowest {2:N0} ms over {3} runs' -f $sorted[3], $sorted[0], $sorted[6], $sorted.Count)
 
+    $many = Join-Path $root 'many'
+    New-Item -ItemType Directory -Force $many | Out-Null
+    $paths = @(foreach ($i in 1..40) { $f = Join-Path $many ('file{0:D2}.txt' -f $i); [IO.File]::WriteAllText($f, 'x'); $f })
+    Set-Clipboard -Value 'stale'
+    $running = @(foreach ($p in $paths) { Start-Process -FilePath $file -ArgumentList ($arguments.Replace($target, $p)) -PassThru })
+    foreach ($r in $running) { $r.WaitForExit(30000) | Out-Null }
+    $lines = @((Get-Clipboard) | Where-Object { $_ })
+    Check ('40 selected files arrive as one copy, got ' + $lines.Count) ($lines.Count -eq 40)
+
     $shown = @{ 'Directory\shell' = $dir; 'Directory\Background\shell' = $back; 'Drive\shell' = $drive; '*\shell' = $txt }
     foreach ($base in $shown.Keys) {
         $missing = @()
