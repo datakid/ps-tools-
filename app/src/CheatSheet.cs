@@ -53,12 +53,27 @@ namespace PSTools
         public string Error = "";
 
         static CheatSheetData current;
+        static readonly object loading = new object();
 
         public static string DefaultPath { get { return Path.Combine(Program.ExeDir, "cheatsheet.json"); } }
 
         public static CheatSheetData Current
         {
-            get { if (current == null) current = Load(DefaultPath); return current; }
+            get
+            {
+                lock (loading)
+                {
+                    if (current == null) current = Load(DefaultPath);
+                    return current;
+                }
+            }
+        }
+
+        public static CheatSheetData Loaded { get { return current; } }
+
+        public static void Preload()
+        {
+            System.Threading.ThreadPool.QueueUserWorkItem(state => { var ready = Current; });
         }
 
         public static void Reset() { current = null; }

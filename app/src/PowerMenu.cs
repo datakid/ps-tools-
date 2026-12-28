@@ -62,7 +62,7 @@ namespace PSTools
             TopMost = !options.Harness;
 
             header = new HeaderBar(this);
-            search = new FSearchBox("Type to search actions");
+            search = new FSearchBox("Search actions, or type > to run a command");
             search.Input.TextChanged += (s, e) => { stack.Clear(); stackSelection.Clear(); Rebuild(0); };
             search.Input.KeyDown += OnSearchKeyDown;
             list.Activated += (s, e) => ActivateSelected();
@@ -107,6 +107,9 @@ namespace PSTools
                 if (!options.Harness) { TakeForeground(); RetryForeground(); }
                 search.Input.Focus();
                 search.Input.SelectionStart = search.Input.TextLength;
+                if (options.Harness) return;
+                CheatSheetData.Preload();
+                WarmShell.PrepareAny();
             };
             Deactivate += (s, e) => { if (!options.Harness && !finished) CloseMenu(); };
             if (options.Location.HasValue) Location = options.Location.Value;
@@ -230,10 +233,12 @@ namespace PSTools
             var rows = new List<PmRow>();
             string text = search.Input.Text.Trim();
             var favs = new HashSet<string>(query.Favorites, StringComparer.OrdinalIgnoreCase);
-            if (text.Length > 0)
+            if (text.StartsWith(">")) AddCommandRows(rows, text.Substring(1).Trim());
+            else if (text.Length > 0)
             {
                 foreach (var n in MenuTree.Search(query, text))
                     rows.Add(ActionRow(n, favs, true));
+                AddCheatRows(rows, text);
             }
             else
             {
@@ -264,6 +269,29 @@ namespace PSTools
             UpdateDetails();
             footer.Folder = SelectedFolder();
             footer.Invalidate();
+        }
+
+        static string OneLine(string s) { return s.Replace("\r", " ").Replace("\n", " "); }
+
+        static void AddCommandRows(List<PmRow> rows, string command)
+        {
+            if (command.Length > 0) rows.Add(new PmRow { Title = command, Secondary = "Run", Glyph = "\uE756", Tag = command, Risk = RiskScan.Classify(command, ActionShell.PowerShell).Risk });
+            else rows.Add(new PmRow { Title = "Type a command, for example > git status", Header = true });
+            var past = RunHistory.All.Where(e => e.Command != command && e.Command.IndexOf(command, StringComparison.OrdinalIgnoreCase) >= 0).Take(8).ToList();
+            if (past.Count == 0) return;
+            rows.Add(new PmRow { Title = "Run before", Header = true });
+            foreach (var e in past) rows.Add(new PmRow { Title = OneLine(e.Command), Glyph = "\uE81C", Tag = e });
+        }
+
+        void AddCheatRows(List<PmRow> rows, string text)
+        {
+            var sheet = CheatSheetData.Loaded;
+            if (options.Harness || sheet == null || text.Length < 3) return;
+            var hits = sheet.Search(text, null).Take(5).ToList();
+            if (hits.Count == 0) return;
+            rows.Add(new PmRow { Title = "PowerShell commands", Header = true });
+            foreach (var e in hits)
+                rows.Add(new PmRow { Title = e.Title, Secondary = OneLine(e.Command), Glyph = "\uE756", Tag = e, Admin = e.Admin, Risk = e.Risk == "destructive" ? Risk.Destructive : e.Risk == "modifies" ? Risk.Modifies : Risk.Safe });
         }
 
         static PmRow ActionRow(MenuNode n, HashSet<string> favs, bool withPath)
@@ -341,7 +369,14 @@ namespace PSTools
         void ActivateSelected()
         {
             var r = list.SelectedRow;
-            if (r == null || r.Node == null) return;
+            if (r == null) { if (emptyOn) RunTypedText(); return; }
+            string typed = r.Tag as string;
+            if (typed != null) { OpenConsole(typed, null, true); return; }
+            var past = r.Tag as RunEntry;
+            if (past != null) { OpenConsole(past.Command, past.Shell, true); return; }
+            var cheat = r.Tag as CheatEntry;
+            if (cheat != null) { OpenConsole(cheat.RunText, cheat.NeedsPwsh && RunEngine.FindPwsh() != null ? "pwsh" : "ps", false); return; }
+            if (r.Node == null) return;
             if (r.Folder) { Drill(r.Node); return; }
             RunSpec(r.Node.Spec);
         }
@@ -459,11 +494,19 @@ namespace PSTools
             return p;
         }
 
-        void OpenConsole(string commandText)
+        void OpenConsole(string commandText) { OpenConsole(commandText, null, false); }
+
+        void OpenConsole(string commandText, string shellKey, bool runNow)
         {
             string dir = WorkFolderForConsole();
             string ctx = ContextName();
-            ToRun = () => Executor.ShowForm(new RunForm(dir, commandText, ctx));
+            ToRun = () =>
+            {
+                var f = new RunForm(dir, commandText, ctx);
+                if (shellKey != null) f.UseShell(shellKey == "cmd" ? ActionShell.Cmd : shellKey == "pwsh" ? ActionShell.Pwsh : ActionShell.PowerShell);
+                if (runNow) f.RunWhenOpen(false);
+                Executor.ShowForm(f);
+            };
             CloseMenu();
         }
 

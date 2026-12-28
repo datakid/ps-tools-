@@ -86,6 +86,15 @@ namespace PSTools
                 if (!Program.Ask("Run \"" + s.Title + "\"?\n\n" + note)) return;
             }
 
+            if (s.Output == ActionOutput.Console && batches.Count == 1 && !TestSink.Active && !Program.Quiet)
+            {
+                var console = new RunForm(WorkDir(batches[0]), firstScript, "background");
+                console.UseShell(s.Shell);
+                console.RunWhenOpen(true);
+                ShowForm(console);
+                return;
+            }
+
             var output = new StringBuilder();
             foreach (var batch in batches)
             {

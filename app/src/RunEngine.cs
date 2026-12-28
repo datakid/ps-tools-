@@ -18,6 +18,8 @@ namespace PSTools
         public string Dir;
         public string[] Paths = new string[0];
         public bool AsTable;
+        public bool WhatIf;
+        public bool Probe;
     }
 
     class RunSession
@@ -63,9 +65,24 @@ namespace PSTools
     {
         static readonly Regex Ansi = new Regex("\\x1B\\[[0-9;?]*[ -/]*[@-~]", RegexOptions.Compiled);
 
-        public static string StripAnsi(string s) { return Ansi.Replace(s ?? "", ""); }
+        public const string PropsMarker = "##PST-PROPS##";
+
+        static string pwshPath;
+        static bool pwshKnown;
+
+        public static string StripAnsi(string s)
+        {
+            if (string.IsNullOrEmpty(s)) return "";
+            return s.IndexOf('\u001b') < 0 ? s : Ansi.Replace(s, "");
+        }
 
         public static string FindPwsh()
+        {
+            if (!pwshKnown) { pwshPath = LocatePwsh(); pwshKnown = true; }
+            return pwshPath;
+        }
+
+        static string LocatePwsh()
         {
             try
             {
@@ -93,11 +110,25 @@ namespace PSTools
             sb.AppendLine("$Dir = " + Lit(r.Dir ?? ""));
             sb.AppendLine("$global:__pstFailed = $false");
             sb.AppendLine("function __PstErr($e) { $global:__pstFailed = $true; [Console]::Error.WriteLine((($e | Out-String).TrimEnd())) }");
+            if (r.WhatIf) sb.Append(PreviewGuard.Script(r.Script));
             if (!r.AsTable)
             {
+                if (r.Probe)
+                {
+                    sb.AppendLine("$global:__pstTypes = @{}");
+                    sb.AppendLine("function __PstProps($o) {");
+                    sb.AppendLine("  if ($null -eq $o -or $o -is [string] -or $o -is [ValueType] -or $global:__pstTypes.Count -ge 5) { return }");
+                    sb.AppendLine("  $t = $o.GetType().FullName");
+                    sb.AppendLine("  if ($global:__pstTypes.ContainsKey($t)) { return }");
+                    sb.AppendLine("  $global:__pstTypes[$t] = $true");
+                    sb.AppendLine("  if ($t -like 'Microsoft.PowerShell.Commands.Internal.Format*') { return }");
+                    sb.AppendLine("  $n = @(foreach ($p in $o.PSObject.Properties) { if ($p.Name -notlike 'PS*') { $p.Name } })");
+                    sb.AppendLine("  [Console]::Out.WriteLine('" + PropsMarker + "' + ($n -join '|'))");
+                    sb.AppendLine("}");
+                }
                 sb.AppendLine("& {");
                 sb.AppendLine(r.Script);
-                sb.AppendLine("} 2>&1 | ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { __PstErr $_ } else { $_ } }");
+                sb.AppendLine("} 2>&1 | ForEach-Object { if ($_ -is [System.Management.Automation.ErrorRecord]) { __PstErr $_ } else { " + (r.Probe ? "if ($_ -isnot [string]) { __PstProps $_ }; " : "") + "$_ } }");
             }
             else
             {
@@ -117,20 +148,34 @@ namespace PSTools
             return sb.ToString();
         }
 
-        public static ProcessStartInfo BuildStart(RunRequest r, out string tempFile)
+        static ProcessStartInfo BaseStart(string dir)
         {
-            tempFile = null;
             var psi = new ProcessStartInfo
             {
                 UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true,
                 StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8
             };
-            if (!string.IsNullOrEmpty(r.Dir) && Directory.Exists(r.Dir)) psi.WorkingDirectory = r.Dir;
+            if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir)) psi.WorkingDirectory = dir;
             psi.EnvironmentVariables["NO_COLOR"] = "1";
             psi.EnvironmentVariables["PSTOOLS_DATA"] = Journal.Dir;
             psi.EnvironmentVariables["PSTOOLS_EXE"] = System.Windows.Forms.Application.ExecutablePath;
+            return psi;
+        }
+
+        public static ProcessStartInfo ShellStart(ActionShell shell, string script, string dir)
+        {
+            var psi = BaseStart(dir);
+            psi.FileName = shell == ActionShell.Pwsh ? (FindPwsh() ?? "pwsh.exe") : "powershell.exe";
+            psi.Arguments = "-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -InputFormat None -OutputFormat Text -EncodedCommand " + Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
+            return psi;
+        }
+
+        public static ProcessStartInfo BuildStart(RunRequest r, out string tempFile)
+        {
+            tempFile = null;
             if (r.Shell == ActionShell.Cmd)
             {
+                var psi = BaseStart(r.Dir);
                 string tmp = Path.Combine(Journal.Dir, "tmp");
                 Directory.CreateDirectory(tmp);
                 tempFile = Path.Combine(tmp, "run-" + Guid.NewGuid().ToString("N") + ".cmd");
@@ -143,28 +188,29 @@ namespace PSTools
                 psi.Arguments = "/d /c \"" + tempFile + "\"";
                 return psi;
             }
-            string exe = r.Shell == ActionShell.Pwsh ? (FindPwsh() ?? "pwsh.exe") : "powershell.exe";
-            psi.FileName = exe;
-            psi.Arguments = "-NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -InputFormat None -OutputFormat Text -EncodedCommand " + Convert.ToBase64String(Encoding.Unicode.GetBytes(BuildScript(r)));
-            return psi;
+            return ShellStart(r.Shell, BuildScript(r), r.Dir);
         }
 
         public static RunSession Start(RunRequest r, Action<string, bool> onLine, Action<int, long, bool> onExit)
         {
-            string temp;
+            string temp = null;
             var session = new RunSession();
-            ProcessStartInfo psi;
-            try { psi = BuildStart(r, out temp); }
-            catch (Exception ex) { onLine("Could not prepare the command: " + ex.Message, true); onExit(-1, 0, false); session.Finished = true; return session; }
+            ProcessStartInfo psi = null;
+            Process ready = WarmShell.Take(r);
+            if (ready == null)
+            {
+                try { psi = BuildStart(r, out temp); }
+                catch (Exception ex) { onLine("Could not prepare the command: " + ex.Message, true); onExit(-1, 0, false); session.Finished = true; return session; }
+            }
             session.TempFile = temp;
             try
             {
-                var p = new Process { StartInfo = psi, EnableRaisingEvents = true };
+                var p = ready ?? new Process { StartInfo = psi, EnableRaisingEvents = true };
                 p.OutputDataReceived += (o, e) => { if (e.Data != null) { session.LastOutput = DateTime.UtcNow; onLine(StripAnsi(e.Data), false); } };
                 p.ErrorDataReceived += (o, e) => { if (e.Data != null) { session.LastOutput = DateTime.UtcNow; onLine(StripAnsi(e.Data), true); } };
-                p.Start();
+                if (ready == null) p.Start();
                 session.Process = p;
-                try { p.StandardInput.Close(); } catch { }
+                if (ready == null) { try { p.StandardInput.Close(); } catch { } }
                 p.BeginOutputReadLine();
                 p.BeginErrorReadLine();
                 var waiter = new Thread(() =>
@@ -175,6 +221,7 @@ namespace PSTools
                     session.Finished = true;
                     if (temp != null) { try { File.Delete(temp); } catch { } }
                     onExit(code, session.Watch.ElapsedMilliseconds, session.Stopped);
+                    if (WarmShell.Keep) WarmShell.Prepare(r.Shell);
                 }) { IsBackground = true };
                 waiter.Start();
             }
@@ -182,7 +229,7 @@ namespace PSTools
             {
                 session.Finished = true;
                 if (temp != null) { try { File.Delete(temp); } catch { } }
-                onLine("Could not start " + psi.FileName + ": " + ex.Message, true);
+                onLine("Could not start " + (psi == null ? "PowerShell" : psi.FileName) + ": " + ex.Message, true);
                 onExit(-1, 0, false);
             }
             return session;
@@ -203,7 +250,6 @@ namespace PSTools
                 exitCode = -1;
                 return sb.ToString();
             }
-            Thread.Sleep(50);
             exitCode = code;
             lock (gate) return sb.ToString();
         }

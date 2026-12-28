@@ -91,7 +91,7 @@ namespace PSTools
                 home.SetFolderText(Directory.Exists(p) ? p : Path.GetDirectoryName(p));
             };
             KeyDown += OnKey;
-            Shown += (s, e) => { LayoutPages(); StartScan(); home.FolderBox.Focus(); home.FolderBox.Select(home.FolderBox.TextLength, 0); };
+            Shown += (s, e) => { LayoutPages(); StartScan(); home.FolderBox.Focus(); home.FolderBox.Select(home.FolderBox.TextLength, 0); WarmShell.Keep = true; WarmShell.PrepareDefault(); CheatSheetData.Preload(); };
             Resize += (s, e) => LayoutPages();
             FormClosing += (s, e) => SaveWindow();
 

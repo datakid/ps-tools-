@@ -62,6 +62,7 @@ namespace PSTools
         public string PsNote = "";
         public Action Legacy;
         public ActionTest Test;
+        public SearchText Index;
 
         public string[] MenuParts
         {

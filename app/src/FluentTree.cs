@@ -724,6 +724,9 @@ namespace PSTools
         [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
         static extern int SetWindowTheme(IntPtr hwnd, string app, string idList);
 
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        static extern IntPtr SendMessage(IntPtr hwnd, int msg, IntPtr wp, IntPtr lp);
+
         public int MaxLines = 20000;
         public bool Trimmed;
         int lineCount;
@@ -764,6 +767,56 @@ namespace PSTools
             lineCount++;
             if (lineCount > MaxLines) Trim();
             SelectionStart = TextLength;
+            ScrollToCaret();
+        }
+
+        public void AppendLines(List<KeyValuePair<string, bool>> items)
+        {
+            if (items.Count == 0) return;
+            int i = Math.Max(0, items.Count - MaxLines);
+            bool held = IsHandleCreated;
+            if (held) SendMessage(Handle, 0x000B, IntPtr.Zero, IntPtr.Zero);
+            try
+            {
+                if (i > 0)
+                {
+                    ClearAll();
+                    AppendText("(older output trimmed)\n");
+                    Trimmed = true;
+                }
+                var block = new System.Text.StringBuilder();
+                while (i < items.Count)
+                {
+                    bool error = items[i].Value;
+                    block.Length = 0;
+                    while (i < items.Count && items[i].Value == error)
+                    {
+                        block.Append(items[i].Key).Append('\n');
+                        lineCount++;
+                        i++;
+                    }
+                    SelectionStart = TextLength;
+                    SelectionLength = 0;
+                    SelectionColor = error ? Tok.RiskDestructive : Tok.Text;
+                    AppendText(block.ToString());
+                }
+                while (lineCount > MaxLines)
+                {
+                    int before = lineCount;
+                    Trim();
+                    if (lineCount == before) break;
+                }
+                SelectionStart = TextLength;
+                SelectionLength = 0;
+            }
+            finally
+            {
+                if (held)
+                {
+                    SendMessage(Handle, 0x000B, (IntPtr)1, IntPtr.Zero);
+                    Invalidate();
+                }
+            }
             ScrollToCaret();
         }
 

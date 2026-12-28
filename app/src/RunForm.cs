@@ -5,6 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
 namespace PSTools
@@ -15,8 +16,10 @@ namespace PSTools
         readonly FButton browse = new FButton { Text = "Browse..." };
         readonly FSegment shell = new FSegment();
         readonly FSearchBox editor = new FSearchBox("Type a command, for example Get-ChildItem -Recurse -Filter *.py") { ShowGlyph = false };
-        readonly FButton run = new FButton { Text = "Run  Ctrl+Enter", Kind = FButton.Look.Accent };
+        readonly FButton run = new FButton { Text = "Run  Enter", Kind = FButton.Look.Accent };
         readonly FButton stop = new FButton { Text = "Stop", Visible = false };
+        readonly FButton preview = new FButton { Text = "Preview", Visible = false, AccessibleName = "Preview" };
+        readonly FButton refine = new FButton { Text = "Refine", Visible = false, AccessibleName = "Refine results" };
         readonly FButton save = new FButton { Text = "Save as action..." };
         readonly FButton history = new FButton { Text = "History  Ctrl+R" };
         readonly FButton terminal = new FButton { Text = "Open in terminal" };
@@ -32,7 +35,13 @@ namespace PSTools
         readonly FConsole output = new FConsole();
         readonly System.Windows.Forms.Timer ticker = new System.Windows.Forms.Timer { Interval = 1000 };
         readonly System.Windows.Forms.Timer clock = new System.Windows.Forms.Timer { Interval = 200 };
-        readonly List<string> lines = new List<string>();
+        readonly System.Windows.Forms.Timer pump = new System.Windows.Forms.Timer { Interval = 40 };
+        readonly ToolTip tips = new ToolTip();
+        readonly object queueGate = new object();
+        List<KeyValuePair<string, bool>> queue = new List<KeyValuePair<string, bool>>();
+        readonly List<string> columns = new List<string>();
+        readonly StringBuilder errors = new StringBuilder();
+        static readonly Regex FolderChange = new Regex("^\\s*(?:cd|chdir|sl|set-location)(?:\\s+/d)?\\s+(?:\"([^\"]+)\"|'([^']+)'|([^;|&<>\\r\\n\"'$%*`]+?))\\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
         readonly StringBuilder captured = new StringBuilder();
         readonly Form completeForm = new Form();
         readonly FTreeList completeList = new FTreeList();
@@ -40,6 +49,10 @@ namespace PSTools
         string lastCommand = "";
         int historyIndex = -1;
         bool tableMode;
+        bool previewMode;
+        bool completeTouched;
+        bool keepShell;
+        bool runOnOpen, approvedOnOpen;
         bool pendingApproval;
         string startContext = "background";
 
@@ -54,7 +67,7 @@ namespace PSTools
             AccessibleName = "PS Tools Run console";
             Font = UI.Font;
             ClientSize = new Size(UI.S(900), UI.S(620));
-            MinimumSize = new Size(UI.S(700), UI.S(480));
+            MinimumSize = new Size(UI.S(780), UI.S(480));
             StartPosition = FormStartPosition.CenterScreen;
             KeyPreview = true;
 
@@ -65,7 +78,14 @@ namespace PSTools
             shell.AccessibleName = "Shell";
             if (RunEngine.FindPwsh() == null) shell.Disabled.Add(1);
             shell.SelectedIndex = RunHistory.LastShell == "cmd" ? 2 : RunHistory.LastShell == "pwsh" && RunEngine.FindPwsh() != null ? 1 : 0;
-            shell.SelectedChanged += (s, e) => { RunHistory.LastShell = ShellKey(); RunHistory.Save(); UpdateButtons(); };
+            shell.SelectedChanged += (s, e) =>
+            {
+                if (!keepShell) { RunHistory.LastShell = ShellKey(); RunHistory.Save(); }
+                columns.Clear();
+                UpdateButtons();
+                LayoutAll();
+                if (Visible) WarmShell.Prepare(CurrentShell);
+            };
 
             editor.Input.Multiline = true;
             editor.Input.AcceptsReturn = true;
@@ -83,6 +103,12 @@ namespace PSTools
             stop.AccessibleName = "Stop";
             run.Click += (s, e) => StartRun();
             stop.Click += (s, e) => StopRun();
+            preview.Click += (s, e) => StartPreview();
+            refine.Click += (s, e) => Refine.Menu(columns, ApplyStage).Show(refine, new Point(0, refine.Height));
+            pump.Tick += (s, e) => Flush();
+            tips.SetToolTip(preview, "Show what this command would change, without changing it (Ctrl+Shift+Enter)");
+            tips.SetToolTip(refine, "Sort, filter, count or save these results");
+            tips.SetToolTip(run, "Enter runs a one-line command. Shift+Enter starts a new line.");
             save.Click += (s, e) => OpenSave();
             history.Click += (s, e) => OpenHistory();
             terminal.Click += (s, e) => OpenTerminal();
@@ -106,7 +132,7 @@ namespace PSTools
             completeList.Dock = DockStyle.Fill;
             completeList.Activated += (s, e) => AcceptComplete();
 
-            foreach (Control c in new Control[] { dirBox, browse, shell, editor, run, stop, save, history, terminal, info, copyAll, copyCmd, asTable, wrap, find, clear, status, findBox, output })
+            foreach (Control c in new Control[] { dirBox, browse, shell, editor, run, stop, preview, refine, save, history, terminal, info, copyAll, copyCmd, asTable, wrap, find, clear, status, findBox, output })
                 Controls.Add(c);
 
             UI.Apply(this, false);
@@ -116,8 +142,9 @@ namespace PSTools
             findBox.RefreshTheme();
             output.RefreshTheme();
             Resize += (s, e) => LayoutAll();
-            Shown += (s, e) => { LayoutAll(); editor.Input.Focus(); editor.Input.SelectionStart = editor.Input.TextLength; ticker.Start(); clock.Start(); };
+            Shown += (s, e) => { LayoutAll(); editor.Input.Focus(); editor.Input.SelectionStart = editor.Input.TextLength; ticker.Start(); clock.Start(); OnOpened(); };
             FormClosing += (s, e) => { if (Running) session.Stop(); completeForm.Dispose(); };
+            FormClosed += (s, e) => { ticker.Dispose(); clock.Dispose(); pump.Dispose(); tips.Dispose(); };
             UpdateButtons();
             LayoutAll();
         }
@@ -132,6 +159,118 @@ namespace PSTools
 
         public void SetShell(int index) { shell.SelectedIndex = index; }
 
+        public void UseShell(ActionShell kind)
+        {
+            keepShell = true;
+            shell.SelectedIndex = kind == ActionShell.Cmd ? 2 : kind == ActionShell.Pwsh ? 1 : 0;
+            keepShell = false;
+        }
+
+        public void RunWhenOpen(bool alreadyApproved)
+        {
+            runOnOpen = true;
+            approvedOnOpen = alreadyApproved;
+        }
+
+        void OnOpened()
+        {
+            CheatSheetData.Preload();
+            WarmShell.Keep = true;
+            if (!runOnOpen) { WarmShell.Prepare(CurrentShell); return; }
+            runOnOpen = false;
+            if (approvedOnOpen) Begin(editor.Input.Text, WorkDir, false);
+            else StartRun();
+        }
+
+        void ApplyStage(string stage, bool runNow)
+        {
+            if (Running) return;
+            string before = lastCommand;
+            string next = Refine.Append(before, stage);
+            editor.Input.Text = next;
+            completeForm.Hide();
+            editor.Input.Focus();
+            int at = runNow ? -1 : next.LastIndexOf("*" + Refine.Blank + "*", StringComparison.Ordinal);
+            if (at >= 0) editor.Input.Select(at + 1, Refine.Blank.Length);
+            else editor.Input.SelectionStart = editor.Input.TextLength;
+            if (runNow && Refine.CanRepeat(before)) StartRun();
+            else SetStatus("Ready. Press Run", Tok.TextSecondary);
+        }
+
+        void StartPreview()
+        {
+            string script = editor.Input.Text;
+            if (Running || script.Trim().Length == 0 || CurrentShell == ActionShell.Cmd) return;
+            if (WorkDir.Length > 0 && !Directory.Exists(WorkDir)) { info.Show("The working folder does not exist: " + WorkDir, true); LayoutAll(); return; }
+            pendingApproval = false;
+            Begin(script, WorkDir, false, true);
+        }
+
+        bool ChangeFolder(string script)
+        {
+            var m = FolderChange.Match(script);
+            if (!m.Success) return false;
+            string p = m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Success ? m.Groups[2].Value : m.Groups[3].Value;
+            p = p.Trim();
+            if (p.Length == 0) return false;
+            try
+            {
+                string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+                string here = WorkDir.Length > 0 ? WorkDir : Environment.CurrentDirectory;
+                if (p == "~") p = home;
+                else if (p.StartsWith("~\\") || p.StartsWith("~/")) p = Path.Combine(home, p.Substring(2));
+                else if (p.Length == 2 && p[1] == ':') p += "\\";
+                else if ((p[0] == '\\' || p[0] == '/') && !p.StartsWith("\\\\")) p = Path.Combine(Path.GetPathRoot(here), p.TrimStart('\\', '/'));
+                string full = Path.GetFullPath(Path.Combine(here, p));
+                if (!Directory.Exists(full)) return false;
+                dirBox.Input.Text = Fs.Full(full);
+            }
+            catch { return false; }
+            editor.Input.Text = "";
+            info.Hide2();
+            SetStatus("Folder changed", Tok.TextSecondary);
+            LayoutAll();
+            return true;
+        }
+
+        bool EnterRuns()
+        {
+            string t = editor.Input.Text.TrimEnd();
+            if (t.Length == 0 || t.IndexOf('\n') >= 0 || t.EndsWith("|") || t.EndsWith("`")) return false;
+            return t.Count(c => c == '{') <= t.Count(c => c == '}') && t.Count(c => c == '(') <= t.Count(c => c == ')');
+        }
+
+        void Post(System.Action work)
+        {
+            try { if (!IsDisposed && IsHandleCreated) BeginInvoke(work); }
+            catch (InvalidOperationException) { }
+        }
+
+        void Flush()
+        {
+            List<KeyValuePair<string, bool>> batch;
+            lock (queueGate)
+            {
+                if (queue.Count == 0) return;
+                batch = queue;
+                queue = new List<KeyValuePair<string, bool>>();
+            }
+            var shown = new List<KeyValuePair<string, bool>>(batch.Count);
+            foreach (var line in batch)
+            {
+                if (!line.Value && line.Key.StartsWith(RunEngine.PropsMarker, StringComparison.Ordinal))
+                {
+                    foreach (string name in line.Key.Substring(RunEngine.PropsMarker.Length).Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries))
+                        if (!columns.Contains(name)) columns.Add(name);
+                    continue;
+                }
+                if (line.Value && errors.Length < 8000) errors.AppendLine(line.Key);
+                if (tableMode && !line.Value) captured.AppendLine(line.Key);
+                else shown.Add(line);
+            }
+            output.AppendLines(shown);
+        }
+
         void UpdateButtons()
         {
             bool hasText = editor.Input.Text.Trim().Length > 0;
@@ -140,6 +279,9 @@ namespace PSTools
             asTable.Enabled = hasText && !Running && CurrentShell != ActionShell.Cmd;
             stop.Visible = Running;
             run.Visible = !Running;
+            bool ps = CurrentShell != ActionShell.Cmd;
+            preview.Visible = hasText && ps && !Running && RiskScan.Classify(editor.Input.Text, CurrentShell).Risk != Risk.Safe;
+            refine.Visible = ps && !Running && columns.Count > 0;
         }
 
         void SetStatus(string text, Color c)
@@ -164,7 +306,7 @@ namespace PSTools
             editor.SetBounds(pad, y, w, editorH);
             y += editorH + Tok.S2;
             int x = pad;
-            foreach (var b in new[] { run, stop, save, history, terminal })
+            foreach (var b in new[] { run, stop, preview, refine, save, history, terminal })
             {
                 if (!b.Visible && b != stop && b != run) continue;
                 var size = b.GetPreferredSize(Size.Empty);
@@ -200,12 +342,13 @@ namespace PSTools
         {
             if (completeForm.Visible)
             {
-                if (e.KeyCode == Keys.Tab || (e.KeyCode == Keys.Enter && !e.Control)) { AcceptComplete(); e.SuppressKeyPress = true; return; }
-                if (e.KeyCode == Keys.Down) { completeList.Move(1); e.SuppressKeyPress = true; return; }
-                if (e.KeyCode == Keys.Up) { completeList.Move(-1); e.SuppressKeyPress = true; return; }
+                if (e.KeyCode == Keys.Tab || (e.KeyCode == Keys.Enter && !e.Control && !e.Shift && completeTouched)) { AcceptComplete(); e.SuppressKeyPress = true; return; }
+                if (e.KeyCode == Keys.Down) { completeTouched = true; completeList.Move(1); e.SuppressKeyPress = true; return; }
+                if (e.KeyCode == Keys.Up) { completeTouched = true; completeList.Move(-1); e.SuppressKeyPress = true; return; }
                 if (e.KeyCode == Keys.Escape) { completeForm.Hide(); e.SuppressKeyPress = true; return; }
             }
             if (e.KeyCode == Keys.Enter && e.Control) { StartRun(); e.SuppressKeyPress = true; }
+            else if (e.KeyCode == Keys.Enter && !e.Shift && !e.Alt && EnterRuns()) { StartRun(); e.SuppressKeyPress = true; }
             else if (e.KeyCode == Keys.Escape && Running) { StopRun(); e.SuppressKeyPress = true; }
             else if (e.KeyCode == Keys.R && e.Control) { OpenHistory(); e.SuppressKeyPress = true; }
             else if (e.KeyCode == Keys.F && e.Control) { ToggleFind(); e.SuppressKeyPress = true; }
@@ -225,6 +368,7 @@ namespace PSTools
         void ShowComplete()
         {
             if (!editor.Input.Focused) return;
+            completeTouched = false;
             var list = RunComplete.Suggest(editor.Input.Text, editor.Input.SelectionStart, WorkDir);
             if (list.Count == 0) { completeForm.Hide(); return; }
             completeList.SetRows(list.Select(t => new PmRow { Title = t }), 0);
@@ -272,6 +416,8 @@ namespace PSTools
             if (Running) return;
             string script = editor.Input.Text;
             if (script.Trim().Length == 0) return;
+            completeForm.Hide();
+            if (ChangeFolder(script)) return;
             string dir = WorkDir;
             if (dir.Length > 0 && !Directory.Exists(dir)) { info.Show("The working folder does not exist: " + dir, true); LayoutAll(); return; }
             var risk = RiskScan.Classify(script, CurrentShell);
@@ -285,45 +431,51 @@ namespace PSTools
             {
                 string verbs = string.Join(", ", risk.Verbs.ToArray());
                 pendingApproval = true;
-                info.Show("This command changes files: " + verbs + ".", true,
+                var choices = new List<KeyValuePair<string, System.Action>>();
+                if (CurrentShell != ActionShell.Cmd) choices.Add(new KeyValuePair<string, System.Action>("Preview", StartPreview));
+                choices.AddRange(new[]
+                {
                     new KeyValuePair<string, System.Action>("Run", () => { RunHistory.Approved.Add(approvalKey); pendingApproval = false; info.Hide2(); LayoutAll(); Begin(script, dir, false); }),
                     new KeyValuePair<string, System.Action>("Run once", () => { pendingApproval = false; info.Hide2(); LayoutAll(); Begin(script, dir, false); }),
-                    new KeyValuePair<string, System.Action>("Cancel", () => { pendingApproval = false; info.Hide2(); LayoutAll(); SetStatus("Not run", Tok.TextSecondary); }));
+                    new KeyValuePair<string, System.Action>("Cancel", () => { pendingApproval = false; info.Hide2(); LayoutAll(); SetStatus("Not run", Tok.TextSecondary); })
+                });
+                info.Show("This command changes files: " + verbs + ".", true, choices.ToArray());
                 LayoutAll();
                 return;
             }
             Begin(script, dir, false);
         }
 
-        void Begin(string script, string dir, bool table)
+        void Begin(string script, string dir, bool table, bool whatIf = false)
         {
+            Flush();
             tableMode = table;
+            previewMode = whatIf;
+            errors.Length = 0;
+            if (!table) columns.Clear();
             lastCommand = script;
             historyIndex = -1;
             captured.Length = 0;
             if (!table) { output.ClearAll(); info.Hide2(); }
-            var req = new RunRequest { Shell = CurrentShell, Script = script, Dir = dir, AsTable = table };
+            var req = new RunRequest { Shell = CurrentShell, Script = script, Dir = dir, AsTable = table, WhatIf = whatIf, Probe = !table && !whatIf && CurrentShell != ActionShell.Cmd };
             SetStatus("Running...", Tok.TextSecondary);
+            pump.Start();
             UpdateButtons();
             LayoutAll();
             string shellKey = ShellKey();
             session = RunEngine.Start(req,
-                (line, err) => BeginInvoke(new System.Action(() => OnLine(line, err))),
-                (code, ms, stopped) => BeginInvoke(new System.Action(() => OnExit(script, shellKey, dir, code, ms, stopped))));
+                (line, err) => { lock (queueGate) queue.Add(new KeyValuePair<string, bool>(line, err)); },
+                (code, ms, stopped) => Post(() => OnExit(script, shellKey, dir, code, ms, stopped)));
             UpdateButtons();
             LayoutAll();
         }
 
-        void OnLine(string line, bool err)
-        {
-            if (tableMode) { captured.AppendLine(line); return; }
-            output.AppendLine(line, err);
-        }
-
         void OnExit(string script, string shellKey, string dir, int code, long ms, bool stopped)
         {
+            pump.Stop();
+            Flush();
             string time = (ms / 1000.0).ToString("0.00") + " s";
-            if (tableMode)
+            if (tableMode && !stopped)
             {
                 string text;
                 var table = RunEngine.ParseTable(captured.ToString(), out text);
@@ -331,11 +483,23 @@ namespace PSTools
                 else output.AppendLine(text ?? "", false);
             }
             if (stopped) SetStatus("Stopped", Tok.RiskModifies);
+            else if (previewMode) SetStatus(code == PreviewGuard.BlockedExit ? "No preview, nothing was run" : "Preview only, nothing changed", Tok.TextSecondary);
             else if (code == 0) SetStatus("\u25CF Exit 0 \u00B7 " + time, UI.Dark ? Color.FromArgb(108, 203, 95) : Color.FromArgb(15, 123, 15));
             else SetStatus("\u25CF Exit " + code + " \u00B7 " + time, Tok.RiskDestructive);
-            if (!tableMode) RunHistory.Add(script, shellKey, dir, code);
+            if (!tableMode && !previewMode) RunHistory.Add(script, shellKey, dir, code);
             info.Hide2();
             session.Finished = true;
+            var hint = stopped || previewMode || code == 0 || shellKey == "cmd" ? null : CommandHint.For(script, errors.ToString());
+            if (hint != null)
+                info.Show(hint.Message, false, new KeyValuePair<string, System.Action>(hint.Button, () =>
+                {
+                    editor.Input.Text = hint.Text;
+                    info.Hide2();
+                    completeForm.Hide();
+                    LayoutAll();
+                    editor.Input.Focus();
+                    editor.Input.SelectionStart = editor.Input.TextLength;
+                }));
             UpdateButtons();
             LayoutAll();
         }
@@ -398,6 +562,7 @@ namespace PSTools
         {
             if (keyData == Keys.Escape && Running) { StopRun(); return true; }
             if (keyData == (Keys.Control | Keys.Enter)) { StartRun(); return true; }
+            if (keyData == (Keys.Control | Keys.Shift | Keys.Enter)) { StartPreview(); return true; }
             if (keyData == (Keys.Control | Keys.S) && editor.Input.Text.Trim().Length > 0) { OpenSave(); return true; }
             return base.ProcessCmdKey(ref msg, keyData);
         }
