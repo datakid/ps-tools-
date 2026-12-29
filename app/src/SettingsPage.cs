@@ -111,7 +111,7 @@ namespace PSTools
             };
             confirm.CheckedChanged += (s, e) => { if (!loading) Settings.ConfirmModifies = confirm.Checked; };
             importHistory.Click += (s, e) => ImportHistory();
-            clearHistory.Click += (s, e) => { if (Program.Ask("Clear the Run console history?")) { RunHistory.Clear(); Refresh2(); main.FavoritesChanged(); } };
+            clearHistory.Click += (s, e) => { if (Program.AskDanger("Clear the Run console history?")) { RunHistory.Clear(); Refresh2(); main.FavoritesChanged(); } };
             openData.Click += (s, e) => OpenDir(Journal.Dir, true);
             uninstall.Click += (s, e) => FullUninstall();
             github.Click += (s, e) => { try { Process.Start("https://github.com/datakid/ps-tools-"); } catch { } };
@@ -243,7 +243,7 @@ namespace PSTools
 
         void FullUninstall()
         {
-            if (!Program.Ask("Remove the Explorer menu, delete PS Tools' settings, undo data and temporary files, and restore any Windows settings it changed?\n\nPSTools.exe itself stays until you delete it.")) return;
+            if (!Program.AskDanger("Remove the Explorer menu, delete PS Tools' settings, undo data and temporary files, and restore any Windows settings it changed?\n\nPSTools.exe itself stays until you delete it.")) return;
             Program.Msg(Shell.UninstallAll());
             Refresh2();
         }

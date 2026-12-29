@@ -212,7 +212,7 @@ namespace PSTools
             {
                 c.Report(Path.GetFileName(d));
                 long sum = 0; int count = 0;
-                foreach (var f in Fs.Files(d, true)) { c.Check(); try { sum += new FileInfo(f).Length; count++; } catch { } }
+                foreach (var f in Fs.Files(d, true, true)) { c.Check(); try { sum += new FileInfo(f).Length; count++; } catch { } }
                 raw.Add(new KeyValuePair<long, string[]>(sum, new[] { Path.GetFileName(d), Fs.Size(sum), count.ToString("N0"), d }));
             }
             long fileSum = 0; foreach (var f in Fs.Files(root, false)) try { fileSum += new FileInfo(f).Length; } catch { }

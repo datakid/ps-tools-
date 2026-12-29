@@ -158,6 +158,13 @@ namespace PSTools
             return FDialog.Show(text, "PS Tools", FDialog.Kind.Question, true);
         }
 
+        public static bool AskDanger(string text)
+        {
+            if (TestSink.Active) { TestSink.Dialogs.Add("ASK: " + text); return true; }
+            if (Quiet) { Console.WriteLine(text + "\n(confirmation needed, so nothing was run in --quiet mode)"); return false; }
+            return FDialog.Show(text, "PS Tools", FDialog.Kind.Question, true, true);
+        }
+
         public static string ExeDir { get { return Path.GetDirectoryName(Application.ExecutablePath); } }
     }
 }

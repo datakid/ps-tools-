@@ -147,7 +147,7 @@ namespace PSTools
                 Hint = "Asks for a port number and shows which process owns it, with a button to end that process.",
                 Run = (paths, c) =>
                 {
-                    string port = Interaction.InputBox("Port number:", "What is using a port", "3000");
+                    string port = FPrompt.Show("Port number:", "What is using a port", "3000");
                     port = (port ?? "").Trim();
                     if (port.Length == 0) return null;
                     int exit;

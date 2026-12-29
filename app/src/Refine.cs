@@ -88,12 +88,28 @@ namespace PSTools
             return (s ?? "").Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "";
         }
 
+        static string Head(string s)
+        {
+            return string.Join(" ", (s ?? "").Split(new[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries).Take(2).ToArray());
+        }
+
+        static CommandHint BadOption(string script, string flat)
+        {
+            if (flat.IndexOf("NamedParameterNotFound", StringComparison.Ordinal) < 0 && flat.IndexOf("PositionalParameterNotFound", StringComparison.Ordinal) < 0) return null;
+            var sheet = CheatSheetData.Current;
+            var all = sheet.Bash.Concat(sheet.Cmd).Where(t => !t.To.TrimStart().StartsWith("#")).ToList();
+            var hit = all.FirstOrDefault(t => string.Equals(t.From.Trim(), script.Trim(), StringComparison.OrdinalIgnoreCase))
+                ?? all.FirstOrDefault(t => string.Equals(Head(t.From), Head(script), StringComparison.OrdinalIgnoreCase));
+            if (hit == null) return null;
+            return new CommandHint { Message = "PowerShell does not take those options. Similar: " + hit.To, Button = "Use this example", Text = hit.To };
+        }
+
         public static CommandHint For(string script, string errors)
         {
             string flat = Regex.Replace(errors ?? "", @"\s+", " ");
             var m = Term.Match(flat);
             if (!m.Success && flat.IndexOf("CommandNotFoundException", StringComparison.Ordinal) >= 0) m = Missing.Match(flat);
-            if (!m.Success) return null;
+            if (!m.Success) return BadOption(script, flat);
             string word = m.Groups[1].Value.Trim();
             var sheet = CheatSheetData.Current;
             var same = sheet.Bash.Concat(sheet.Cmd)

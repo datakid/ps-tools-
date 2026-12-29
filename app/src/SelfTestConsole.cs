@@ -34,6 +34,26 @@ namespace PSTools
             Report("Run console: typo search, parameters, refine and hints", problems, "");
         }
 
+        static void CheckVcsFolders()
+        {
+            var problems = new List<string>();
+            string root = Path.Combine(Path.GetTempPath(), "pstools-vcs-" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                Directory.CreateDirectory(Path.Combine(root, ".git", "refs", "tags"));
+                Directory.CreateDirectory(Path.Combine(root, "empty"));
+                File.WriteAllText(Path.Combine(root, ".git", "config"), "x");
+                File.WriteAllText(Path.Combine(root, "a.txt"), "x");
+                if (Fs.Files(root, true).Count() != 1) problems.Add("recursive file lists must skip .git");
+                if (Fs.DirsDeepestFirst(root).Count != 1) problems.Add("empty folder removal must skip .git");
+                if (Fs.Files(root, true, true).Count() != 2) problems.Add("sizes and snapshots must still see .git");
+                if (Fs.DirsDeepestFirst(root, true).Count != 4) problems.Add("snapshots must still copy .git folders");
+            }
+            catch (Exception ex) { problems.Add(ex.Message); }
+            finally { try { Directory.Delete(root, true); } catch { } }
+            Report("Git folders: recursive tools stay out", problems, "file lists and folder cleanup");
+        }
+
         static void CheckPreview()
         {
             if (Environment.OSVersion.Platform != PlatformID.Win32NT) { Line("WARN", "Run console: preview", "skipped, needs Windows"); return; }

@@ -241,7 +241,7 @@ namespace PSTools
         void DeleteRecipe()
         {
             var r = Current; if (r == null) return;
-            if (!Program.Ask("Delete the recipe \"" + r.Name + "\"?")) return;
+            if (!Program.AskDanger("Delete the recipe \"" + r.Name + "\"?")) return;
             items.Remove(r);
             MarkDirty();
             Fill(null);

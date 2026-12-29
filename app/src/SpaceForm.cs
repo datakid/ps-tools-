@@ -412,7 +412,7 @@ namespace PSTools
 
         void Recycle(SpaceNode n)
         {
-            if (!Program.Ask("Move to the Recycle Bin?\n\n" + n.Path + "\n" + Fs.Size(n.Size) + (n.IsDir ? "   " + n.Files.ToString("N0") + " files" : "")
+            if (!Program.AskDanger("Move to the Recycle Bin?\n\n" + n.Path + "\n" + Fs.Size(n.Size) + (n.IsDir ? "   " + n.Files.ToString("N0") + " files" : "")
                 + "\n\nYou can restore it from the Recycle Bin.")) return;
             try { Fs.Recycle(n.Path); }
             catch (Exception ex) { Program.Fail("Could not move it to the Recycle Bin:\n" + ex.Message); return; }

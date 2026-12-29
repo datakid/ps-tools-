@@ -88,7 +88,7 @@ namespace PSTools
                         c.Report(NameOf(p));
                         long bytes = 0; int count = 0;
                         if (Directory.Exists(p))
-                            foreach (var f in Fs.Files(p, true)) { c.Check(); try { bytes += new FileInfo(f).Length; count++; } catch { } }
+                            foreach (var f in Fs.Files(p, true, true)) { c.Check(); try { bytes += new FileInfo(f).Length; count++; } catch { } }
                         else { try { bytes = new FileInfo(p).Length; count = 1; } catch { } }
                         all += bytes;
                         lines.Add(NameOf(p) + ": " + Fs.Size(bytes) + " (" + bytes.ToString("N0") + " bytes)" + (Directory.Exists(p) ? ", " + count.ToString("N0") + " files" : ""));

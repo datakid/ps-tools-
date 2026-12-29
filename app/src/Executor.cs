@@ -83,7 +83,8 @@ namespace PSTools
             if (s.Risk != Risk.Safe)
             {
                 string note = s.Risk == Risk.Destructive ? "This cannot be undone.\n\n" + firstScript : "It may change files.";
-                if (!Program.Ask("Run \"" + s.Title + "\"?\n\n" + note)) return;
+                string question = "Run \"" + s.Title + "\"?\n\n" + note;
+                if (!(s.Risk == Risk.Destructive ? Program.AskDanger(question) : Program.Ask(question))) return;
             }
 
             if (s.Output == ActionOutput.Console && batches.Count == 1 && !TestSink.Active && !Program.Quiet)
@@ -134,7 +135,7 @@ namespace PSTools
                 string prompt = i.Label;
                 if (i.Type == "pick") prompt += " (" + string.Join(", ", i.Options.ToArray()) + ")";
                 if (i.Type == "bool") prompt += " (true or false)";
-                string v = Microsoft.VisualBasic.Interaction.InputBox(prompt, "PS Tools - " + s.Title, start).Trim();
+                string v = FPrompt.Show(prompt, "PS Tools - " + s.Title, start).Trim();
                 if (v.Length == 0) return null;
                 values[i.Name] = v;
             }

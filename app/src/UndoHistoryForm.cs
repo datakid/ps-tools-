@@ -130,7 +130,7 @@ namespace PSTools
 
         void DoClear()
         {
-            if (!Program.Ask("Delete the whole undo history and its backups?\n\nThe changes stay as they are, but they can no longer be undone.")) return;
+            if (!Program.AskDanger("Delete the whole undo history and its backups?\n\nThe changes stay as they are, but they can no longer be undone.")) return;
             Journal.ClearHistory();
             Reload();
         }

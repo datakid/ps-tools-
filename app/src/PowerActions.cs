@@ -32,7 +32,7 @@ namespace PSTools
         public static string Ask(string prompt, string def)
         {
             if (TestSink.Active) return TestSink.InputIn.Length > 0 ? TestSink.InputIn : def;
-            return Microsoft.VisualBasic.Interaction.InputBox(prompt, "PS Tools", def);
+            return FPrompt.Show(prompt, "PS Tools", def);
         }
 
         static string SafeName(string s)
@@ -240,7 +240,7 @@ namespace PSTools
                     var files = new List<string>();
                     foreach (string p in paths)
                     {
-                        if (Directory.Exists(p)) files.AddRange(Directory.GetFiles(p, "*", SearchOption.AllDirectories));
+                        if (Directory.Exists(p)) files.AddRange(Fs.Files(p, true));
                         else files.Add(p);
                     }
                     return RenameWith(files.Where(f => Path.GetExtension(f) != Path.GetExtension(f).ToLowerInvariant()).ToArray(), "Lower-case extensions",
