@@ -11,7 +11,7 @@ namespace PSTools
 
         readonly Kind kind;
 
-        FDialog(string text, string title, Kind k, bool cancel)
+        FDialog(string text, string title, Kind k, bool cancel, bool danger)
         {
             kind = k;
             Text = title; Font = UI.Font; FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false; ShowInTaskbar = false;
@@ -38,7 +38,7 @@ namespace PSTools
 
             int y = 26 + Math.Max(44, shown) + 26;
             var ok = new FButton { Text = "OK", Width = 112, Height = 34, DialogResult = DialogResult.OK };
-            UI.Primary(ok);
+            if (!danger) UI.Primary(ok);
             ok.Location = new Point(480 - 26 - 112, y);
             Controls.Add(ok);
             AcceptButton = ok;
@@ -48,6 +48,12 @@ namespace PSTools
                 no.Location = new Point(480 - 26 - 112 - 10 - 112, y);
                 Controls.Add(no);
                 CancelButton = no;
+                if (danger)
+                {
+                    UI.Primary(no);
+                    AcceptButton = no;
+                    ActiveControl = no;
+                }
             }
             else CancelButton = ok;
             ClientSize = new Size(480, y + 34 + 24);
@@ -68,7 +74,7 @@ namespace PSTools
                 g.DrawString(mark, f, b, new RectangleF(1, 1, 38, 38), fmt);
         }
 
-        public static bool Show(string text, string title, Kind kind, bool cancel)
+        public static bool Show(string text, string title, Kind kind, bool cancel, bool danger = false)
         {
             IWin32Window owner = null;
             try
@@ -77,7 +83,7 @@ namespace PSTools
                 if (f != null && f.Visible && !f.InvokeRequired) owner = f;
             }
             catch { }
-            using (var d = new FDialog(text, title, kind, cancel))
+            using (var d = new FDialog(text, title, kind, cancel, danger))
             {
                 d.StartPosition = owner != null ? FormStartPosition.CenterParent : FormStartPosition.CenterScreen;
                 return d.ShowDialog(owner) == DialogResult.OK;

@@ -83,7 +83,7 @@ namespace PSTools
             if (s.Risk != Risk.Safe)
             {
                 string note = s.Risk == Risk.Destructive ? "This cannot be undone.\n\n" + firstScript : "It may change files.";
-                if (!Program.Ask("Run \"" + s.Title + "\"?\n\n" + note)) return;
+                if (!Program.AskDanger("Run \"" + s.Title + "\"?\n\n" + note)) return;
             }
 
             if (s.Output == ActionOutput.Console && batches.Count == 1 && !TestSink.Active && !Program.Quiet)

@@ -41,14 +41,14 @@ namespace PSTools
                 string script;
                 try { script = a.Script(paths); }
                 catch (Exception ex) { Program.Msg(ex.Message); return; }
-                if (!Program.Ask(a.Label + "\n\nThis runs in an elevated PowerShell window (Windows will ask for permission):\n\n" + script.Trim())) return;
+                if (!Program.AskDanger(a.Label + "\n\nThis runs in an elevated PowerShell window (Windows will ask for permission):\n\n" + script.Trim())) return;
                 try { Launch.Console(script, true, false); }
                 catch (Win32Exception) { }
                 catch (Exception ex) { Program.Msg(ex.Message); }
                 return;
             }
 
-            if (a.Confirm != null && !Program.Ask(string.Format(a.Confirm, what))) return;
+            if (a.Confirm != null && !Program.AskDanger(string.Format(a.Confirm, what))) return;
 
             Result result = null; Exception error = null;
             var ctx = new Ctx { ClipboardText = ClipText() };

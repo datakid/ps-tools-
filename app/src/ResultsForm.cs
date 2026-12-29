@@ -177,7 +177,7 @@ namespace PSTools
         {
             var ticked = rows.Where(row => row[0] == "x").ToList();
             if (ticked.Count == 0) { Program.Msg("Nothing ticked."); return; }
-            if (!Program.Ask("Send " + ticked.Count + " items to the Recycle Bin?")) return;
+            if (!Program.AskDanger("Send " + ticked.Count + " items to the Recycle Bin?")) return;
             int ok = 0;
             foreach (var row in ticked)
                 try { Fs.Recycle(row[r.PathColumn]); rows.Remove(row); ok++; } catch { }
@@ -189,7 +189,7 @@ namespace PSTools
         {
             var ticked = rows.Where(row => row[0] == "x").ToList();
             if (ticked.Count == 0) { Program.Msg("Nothing ticked."); return; }
-            if (!Program.Ask("PERMANENTLY delete " + ticked.Count + " folders?\nThey skip the Recycle Bin. These folders can be rebuilt, but this cannot be undone.")) return;
+            if (!Program.AskDanger("PERMANENTLY delete " + ticked.Count + " folders?\nThey skip the Recycle Bin. These folders can be rebuilt, but this cannot be undone.")) return;
             Cursor = Cursors.WaitCursor;
             int ok = 0;
             foreach (var row in ticked)
@@ -209,7 +209,7 @@ namespace PSTools
         {
             if (lv.SelectedItems.Count == 0) { Program.Msg("Select a row first."); return; }
             var row = (string[])lv.SelectedItems[0].Tag;
-            if (!Program.Ask((r.RowActionText ?? "Run") + " for the selected row?")) return;
+            if (!Program.AskDanger((r.RowActionText ?? "Run") + " for the selected row?")) return;
             string msg = r.RowAction(row);
             Program.Msg(msg);
             rows.Remove(row);

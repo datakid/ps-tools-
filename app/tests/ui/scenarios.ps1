@@ -409,6 +409,38 @@ else {
 }
 Stop-All
 
+$env = New-Env 'run-double-enter'
+$doubleDir = Join-Path $work 'double-target'
+New-Item -ItemType Directory -Path $doubleDir | Out-Null
+$victim = Join-Path $doubleDir 'keep.txt'
+[IO.File]::WriteAllText($victim, 'keep')
+$p = Start-Run $env 'ps' 'Remove-Item keep.txt' $doubleDir
+$win = Find-Window 'PS Tools Run console' 15000
+if (-not $win) { Add-Result 'run-double-enter' $false 'Run console did not open' }
+else {
+    Start-Sleep -Milliseconds 800
+    Send-Keys $win '{ENTER}'
+    Start-Sleep -Milliseconds 700
+    [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+    Start-Sleep -Seconds 3
+    Add-Result 'run-double-enter' (Test-Path -LiteralPath $victim) ('file still there after Enter, Enter: ' + (Test-Path -LiteralPath $victim))
+}
+Stop-All
+
+$env = New-Env 'run-bash-option'
+$p = Start-Run $env 'ps' 'ls -la' $folder
+$win = Find-Window 'PS Tools Run console' 15000
+if (-not $win) { Add-Result 'run-bash-option' $false 'Run console did not open' }
+else {
+    Start-Sleep -Milliseconds 800
+    Send-Keys $win '{ENTER}'
+    [void](Wait-Status $win 'Exit' 20000)
+    Start-Sleep -Milliseconds 700
+    Snap $win '7e-run-bash-option'
+    Add-Result 'run-bash-option' ([bool](Find-Named $win 'Use this example' ([System.Windows.Automation.ControlType]::Button))) 'ls -la offers a PowerShell example'
+}
+Stop-All
+
 $env = New-Env 'run-idle'
 $p = Start-Run $env 'ps' 'Start-Sleep -Seconds 40' $folder
 $win = Find-Window 'PS Tools Run console' 15000
