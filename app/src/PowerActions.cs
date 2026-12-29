@@ -32,7 +32,7 @@ namespace PSTools
         public static string Ask(string prompt, string def)
         {
             if (TestSink.Active) return TestSink.InputIn.Length > 0 ? TestSink.InputIn : def;
-            return Microsoft.VisualBasic.Interaction.InputBox(prompt, "PS Tools", def);
+            return FPrompt.Show(prompt, "PS Tools", def);
         }
 
         static string SafeName(string s)

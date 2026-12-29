@@ -135,7 +135,7 @@ namespace PSTools
                 string prompt = i.Label;
                 if (i.Type == "pick") prompt += " (" + string.Join(", ", i.Options.ToArray()) + ")";
                 if (i.Type == "bool") prompt += " (true or false)";
-                string v = Microsoft.VisualBasic.Interaction.InputBox(prompt, "PS Tools - " + s.Title, start).Trim();
+                string v = FPrompt.Show(prompt, "PS Tools - " + s.Title, start).Trim();
                 if (v.Length == 0) return null;
                 values[i.Name] = v;
             }
