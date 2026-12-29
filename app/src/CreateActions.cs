@@ -184,7 +184,7 @@ namespace PSTools
                     if (Fs.IsInside(dest, src)) throw new Exception("The destination would be inside the source.");
                     Directory.CreateDirectory(dest);
                     int n = 0; long bytes = 0;
-                    foreach (var f in Fs.Files(src, true).ToList())
+                    foreach (var f in Fs.Files(src, true, true).ToList())
                     {
                         c.Check();
                         string rel = f.Substring(src.Length).TrimStart('\\');
@@ -193,7 +193,7 @@ namespace PSTools
                         try { File.Copy(f, to); n++; bytes += new FileInfo(to).Length; } catch { }
                         if (n % 50 == 0) c.Report("Copied " + n + " files");
                     }
-                    foreach (var d in Fs.DirsDeepestFirst(src))
+                    foreach (var d in Fs.DirsDeepestFirst(src, true))
                     {
                         string to = Path.Combine(dest, d.Substring(src.Length).TrimStart('\\'));
                         if (!Directory.Exists(to)) try { Directory.CreateDirectory(to); } catch { }

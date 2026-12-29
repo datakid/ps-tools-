@@ -26,7 +26,13 @@ namespace PSTools
         [DllImport("mpr.dll", CharSet = CharSet.Unicode)]
         static extern int WNetGetConnection(string local, StringBuilder remote, ref int length);
 
-        public static IEnumerable<string> Files(string root, bool recurse)
+        public static bool IsVcs(string dir)
+        {
+            string name = Path.GetFileName(dir);
+            return name.Equals(".git", StringComparison.OrdinalIgnoreCase) || name.Equals(".hg", StringComparison.OrdinalIgnoreCase) || name.Equals(".svn", StringComparison.OrdinalIgnoreCase);
+        }
+
+        public static IEnumerable<string> Files(string root, bool recurse, bool all = false)
         {
             var stack = new Stack<string>();
             stack.Push(root);
@@ -40,11 +46,11 @@ namespace PSTools
                 try { subs = Directory.GetDirectories(dir); } catch { }
                 if (subs == null) continue;
                 foreach (var s in subs)
-                    if (!IsLink(s)) stack.Push(s);
+                    if (!IsLink(s) && (all || !IsVcs(s))) stack.Push(s);
             }
         }
 
-        public static List<string> DirsDeepestFirst(string root)
+        public static List<string> DirsDeepestFirst(string root, bool all = false)
         {
             var list = new List<string>();
             var stack = new Stack<string>();
@@ -54,7 +60,7 @@ namespace PSTools
                 string[] subs = null;
                 try { subs = Directory.GetDirectories(stack.Pop()); } catch { }
                 if (subs == null) continue;
-                foreach (var s in subs) if (!IsLink(s)) { list.Add(s); stack.Push(s); }
+                foreach (var s in subs) if (!IsLink(s) && (all || !IsVcs(s))) { list.Add(s); stack.Push(s); }
             }
             list.Sort((a, b) => b.Length.CompareTo(a.Length));
             return list;

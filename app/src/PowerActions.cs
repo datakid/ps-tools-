@@ -240,7 +240,7 @@ namespace PSTools
                     var files = new List<string>();
                     foreach (string p in paths)
                     {
-                        if (Directory.Exists(p)) files.AddRange(Directory.GetFiles(p, "*", SearchOption.AllDirectories));
+                        if (Directory.Exists(p)) files.AddRange(Fs.Files(p, true));
                         else files.Add(p);
                     }
                     return RenameWith(files.Where(f => Path.GetExtension(f) != Path.GetExtension(f).ToLowerInvariant()).ToArray(), "Lower-case extensions",

@@ -35,6 +35,8 @@ namespace PSTools
             }
 
             string what = Actions.Describe(paths);
+            var spec = ActionCatalog.Current.Find(a.Id);
+            bool destructive = spec != null && spec.Risk == Risk.Destructive;
 
             if (a.Script != null)
             {
@@ -48,7 +50,11 @@ namespace PSTools
                 return;
             }
 
-            if (a.Confirm != null && !Program.AskDanger(string.Format(a.Confirm, what))) return;
+            if (a.Confirm != null)
+            {
+                string question = string.Format(a.Confirm, what);
+                if (!(destructive ? Program.AskDanger(question) : Program.Ask(question))) return;
+            }
 
             Result result = null; Exception error = null;
             var ctx = new Ctx { ClipboardText = ClipText() };

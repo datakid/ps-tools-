@@ -61,6 +61,7 @@ namespace PSTools
             CheckCheatSheet();
             CheckConsoleHelp();
             CheckPreview();
+            CheckVcsFolders();
             Console.WriteLine();
             Console.WriteLine(passes + " passed, " + failures + " failed, " + warnings + " warnings in " + clock.ElapsedMilliseconds + " ms");
             return failures == 0 ? 0 : 1;
