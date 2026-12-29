@@ -1,0 +1,13 @@
+screen 1024x768, work area 1024x720
+ok    main-home.light.1.5.png  1024x720  printwindow  89 controls
+ok    main-actions.light.1.5.png  1024x720  printwindow  89 controls
+ok    main-actions-detail.light.1.5.png  1024x720  printwindow  89 controls
+ok    main-settings.light.1.5.png  1024x720  printwindow  89 controls
+ok    popup-root.light.1.5.png  630x566  printwindow  8 controls
+ok    popup-details.light.1.5.png  630x677  printwindow  8 controls
+ok    popup-input.light.1.5.png  630x482  printwindow  18 controls
+ok    cheatsheet.light.1.5.png  1024x720  printwindow  12 controls
+ok    cheatsheet-search.light.1.5.png  1024x720  printwindow  12 controls
+ok    cheatsheet-bash.light.1.5.png  1024x720  printwindow  12 controls
+FAIL  dialog-info: MissingMethodException: Constructor on type 'PSTools.FDialog' not found.
+10 screenshots, 1 failed, theme=light, scale=1.5, font=Segoe UI Variable Text
