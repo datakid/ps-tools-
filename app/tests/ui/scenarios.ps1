@@ -441,8 +441,9 @@ else {
         Start-Sleep -Milliseconds 800
         $parent = Find-Named ([System.Windows.Automation.AutomationElement]::RootElement) 'Sort, largest first' $null
         if ($parent) {
-            $parent.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
-            Start-Sleep -Milliseconds 800
+            [System.Windows.Forms.SendKeys]::SendWait('{DOWN}{DOWN}{RIGHT}')
+            Start-Sleep -Milliseconds 900
+            Snap $win '7f-run-refine-order'
             $condition = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::MenuItem)
             $names = @($parent.FindAll('Descendants', $condition) | ForEach-Object { $_.Current.Name })
         }
