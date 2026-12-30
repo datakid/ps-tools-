@@ -427,6 +427,36 @@ else {
 }
 Stop-All
 
+$env = New-Env 'run-refine-order'
+$mixed = Join-Path $work 'mixed-target'
+New-Item -ItemType Directory -Path (Join-Path $mixed 'sub') | Out-Null
+[IO.File]::WriteAllText((Join-Path $mixed 'file.txt'), 'x')
+$p = Start-Run $env 'ps' 'Get-ChildItem' $mixed
+$win = Find-Window 'PS Tools Run console' 15000
+if (-not $win) { Add-Result 'run-refine-order' $false 'Run console did not open' }
+else {
+    Start-Sleep -Milliseconds 800
+    Send-Keys $win '{ENTER}'
+    [void](Wait-Status $win 'Exit' 20000)
+    Start-Sleep -Milliseconds 700
+    $names = @()
+    if (Click-Button $win 'Refine results') {
+        Start-Sleep -Milliseconds 800
+        $parent = Find-Named ([System.Windows.Automation.AutomationElement]::RootElement) 'Sort, largest first' $null
+        if ($parent) {
+            [System.Windows.Forms.SendKeys]::SendWait('{DOWN}{DOWN}{RIGHT}')
+            Start-Sleep -Milliseconds 900
+            Snap $win '7f-run-refine-order'
+            $condition = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::MenuItem)
+            $names = @($parent.FindAll('Descendants', $condition) | ForEach-Object { $_.Current.Name })
+        }
+    }
+    $lead = (@($names) | Select-Object -First 3) -join ', '
+    Add-Result 'run-refine-order' ($lead -eq 'Name, Length, LastWriteTime') ('first sort columns: ' + $lead)
+    Write-Host ('::notice title=Refine columns::' + $lead)
+}
+Stop-All
+
 $env = New-Env 'run-bash-option'
 $p = Start-Run $env 'ps' 'ls -la' $folder
 $win = Find-Window 'PS Tools Run console' 15000
