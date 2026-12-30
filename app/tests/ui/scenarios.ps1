@@ -428,7 +428,10 @@ else {
 Stop-All
 
 $env = New-Env 'run-refine-order'
-$p = Start-Run $env 'ps' 'Get-ChildItem' $folder
+$mixed = Join-Path $work 'mixed-target'
+New-Item -ItemType Directory -Path (Join-Path $mixed 'sub') | Out-Null
+[IO.File]::WriteAllText((Join-Path $mixed 'file.txt'), 'x')
+$p = Start-Run $env 'ps' 'Get-ChildItem' $mixed
 $win = Find-Window 'PS Tools Run console' 15000
 if (-not $win) { Add-Result 'run-refine-order' $false 'Run console did not open' }
 else {
