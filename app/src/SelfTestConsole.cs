@@ -24,6 +24,10 @@ namespace PSTools
             if (Refine.Append("Get-Process", "Sort-Object CPU") != "Get-Process | Sort-Object CPU") problems.Add("a stage must be added with a pipe");
             if (!Refine.Append("$a = 1; Get-Process", "Sort-Object CPU").StartsWith("& {")) problems.Add("several statements must be grouped before adding a stage");
             if (!Refine.CanRepeat("Get-Process | Sort-Object CPU")) problems.Add("a read-only command must be repeatable");
+            var files = Refine.Ordered(new List<string> { "Mode", "VersionInfo", "FullName", "LastWriteTime", "Name", "Length" });
+            if (files[0] != "Name" || files[1] != "Length" || files[2] != "LastWriteTime" || files.Count != 6) problems.Add("file columns must lead with Name, Length and LastWriteTime");
+            var other = new List<string> { "Zed", "Name" };
+            if (string.Join(",", Refine.Ordered(other).ToArray()) != "Zed,Name") problems.Add("other data must keep its own column order");
             foreach (string c in new[] { "Remove-Item a.txt", "Get-ChildItem | Remove-Item", "Get-Date > a.txt", "git status" })
                 if (Refine.CanRepeat(c)) problems.Add("'" + c + "' must not be repeated without asking");
 

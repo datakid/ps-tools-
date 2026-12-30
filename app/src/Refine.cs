@@ -39,6 +39,18 @@ namespace PSTools
             return RiskScan.Classify(c, ActionShell.PowerShell).Risk == Risk.Safe;
         }
 
+        public static List<string> Ordered(List<string> found)
+        {
+            var has = new HashSet<string>(found, StringComparer.OrdinalIgnoreCase);
+            string lead = null;
+            if (has.Contains("FullName") && has.Contains("LastWriteTime")) lead = "Name Length LastWriteTime Extension FullName CreationTime";
+            else if (has.Contains("ProcessName") && has.Contains("Id")) lead = "Name Id CPU WorkingSet StartTime Path";
+            else if (has.Contains("ServiceName") && has.Contains("Status")) lead = "Name DisplayName Status StartType";
+            if (lead == null) return found;
+            var first = lead.Split(' ').Where(has.Contains).ToList();
+            return first.Concat(found.Where(c => !first.Contains(c, StringComparer.OrdinalIgnoreCase))).ToList();
+        }
+
         static void Each(ContextMenuStrip menu, string title, List<string> columns, Func<string, string> stage, Action<string, bool> apply, bool run)
         {
             var parent = new ToolStripMenuItem(title);
@@ -57,7 +69,7 @@ namespace PSTools
 
         public static ContextMenuStrip Menu(List<string> found, Action<string, bool> apply)
         {
-            var columns = found.Take(MaxColumns).ToList();
+            var columns = Ordered(found).Take(MaxColumns).ToList();
             var menu = new ContextMenuStrip();
             Fx.ThemeMenu(menu);
             Each(menu, "Only rows where", columns, c => "Where-Object { $_." + c + " -like '*" + Blank + "*' }", apply, false);
